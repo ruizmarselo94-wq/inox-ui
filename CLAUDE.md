@@ -239,3 +239,13 @@ Si una clase necesita comportamiento JS (modal open/close, drawer, toast queue),
 - Roles ARIA correctos en modales (`role="dialog"`, `aria-modal="true"`)
 - Imágenes decorativas: `aria-hidden="true"` o `alt=""`
 - Responsive mobile-first — sin romper en viewport estrecho
+
+## Third-party skills
+
+Third-party skills live in `.agents/skills/`, pinned by commit in
+`skills-lock.json` and linked from `.claude/skills/`, so an update arrives as a
+reviewable diff. `modern-web-guidance` (GoogleChrome, Apache-2.0): read its
+`guides/` from disk; the `npx` it asks for downloads a package, and downloads
+need Marcelo's OK. The same skill, at the same commit, is in Didimio, Neodimio
+and RustKnight. None of it reaches a consumer: `files` in `package.json` leaves
+it out of the package.
