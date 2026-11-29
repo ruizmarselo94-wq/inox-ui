@@ -13,6 +13,8 @@ export type { ToastContext } from './toast.svelte.js';
 
 // ── Shell ─────────────────────────────────────────────────────────────────────
 export { useShell, provideShell } from './shell.svelte.js';
+export { useForm } from './form.svelte.js';
+export type { Form, FormOptions, Faults, Explained } from './form.svelte.js';
 export type { ShellContext } from './shell.svelte.js';
 
 // ── Primitivos ────────────────────────────────────────────────────────────────
@@ -52,3 +54,4 @@ export { default as IxStatCard }  from './components/data/IxStatCard.svelte';
 // ── Feedback ──────────────────────────────────────────────────────────────────
 export { default as IxToast }         from './components/IxToast.svelte';
 export { default as IxToastProvider } from './components/IxToastProvider.svelte';
+export { default as IxAlert }         from './components/IxAlert.svelte';

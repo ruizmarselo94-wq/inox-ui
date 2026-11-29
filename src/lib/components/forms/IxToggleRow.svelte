@@ -9,6 +9,8 @@
     id?: string;
     name?: string;
     class?: string;
+    /** Por qué no se pudo cambiar: va debajo de la fila y se anuncia. */
+    error?: string;
     onchange?: (checked: boolean) => void;
   }
 
@@ -20,6 +22,7 @@
     id,
     name,
     class: extraClass = '',
+    error,
     onchange,
   }: Props = $props();
 
@@ -31,9 +34,19 @@
     <span class="ix-toggle-row__text">
       <span class="ix-toggle-row__title">{label}</span>
       {#if description}
-        <span class="ix-toggle-row__desc">{description}</span>
+        <span class="ix-toggle-row__desc" id="{rowId}-desc">{description}</span>
       {/if}
     </span>
-    <IxToggle id={rowId} {name} {disabled} bind:checked {onchange} />
+    <IxToggle
+      id={rowId}
+      {name}
+      {disabled}
+      bind:checked
+      {onchange}
+      describedby={[description ? `${rowId}-desc` : '', error ? `${rowId}-error` : ''].filter(Boolean).join(' ') || undefined}
+    />
   </label>
+  {#if error}
+    <span class="ix-field__error" id="{rowId}-error" role="alert">{error}</span>
+  {/if}
 </div>
