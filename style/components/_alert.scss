@@ -1,0 +1,17 @@
+// ── Alert ─────────────────────────────────────────────────────
+// El aviso de un formulario o de una pantalla, para lo que no es de un campo:
+// la falta de un campo va debajo de él (.ix-field__error).
+// Tokens: --ix-color-danger/danger-bg/danger-border, --ix-r-md, --ix-font-ui
+// Ejemplo:
+//   <p class="ix-alert" role="alert">No se pudo guardar. Probá de nuevo.</p>
+.ix-alert {
+  margin: 0;
+  padding: var(--ix-sp-2) var(--ix-sp-3);
+  background: var(--ix-color-danger-bg);
+  border: 1px solid var(--ix-color-danger-border);
+  border-radius: var(--ix-r-md);
+  color: var(--ix-color-danger);
+  font-family: var(--ix-font-ui);
+  font-size: var(--ix-font-size-hint, var(--ix-font-size-sm));
+  line-height: 1.4;
+}

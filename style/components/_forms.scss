@@ -1,7 +1,7 @@
 // ── Forms ─────────────────────────────────────────────────────
 // Campo de formulario completo: label + control + hint/error.
 // Controles: .ix-input, .ix-select (con flecha custom), .ix-textarea.
-// Modificadores: .ix-input--error, :disabled (auto), :focus (auto).
+// Modificadores: [aria-invalid="true"] o .ix-input--error, :disabled (auto), :focus (auto).
 // Slots auxiliares: .ix-label, .ix-req (asterisco en color primario — señal de importancia, no de error),
 //   .ix-field__hint, .ix-field__error.
 // Tokens: --ix-color-surface-alt/text/text-muted/border/border-focus/danger,
@@ -55,7 +55,11 @@
     outline-offset: 1px;
   }
   &:disabled { opacity: 0.5; cursor: not-allowed; }
-  &.ix-input--error { border-color: var(--ix-color-danger); }
+  // El borde sigue a aria-invalid, que es lo que ya marcan los componentes:
+  // lo que se ve y lo que oye un lector de pantalla no pueden separarse.
+  // La clase queda para quien usa solo el CSS.
+  &.ix-input--error,
+  &[aria-invalid='true'] { border-color: var(--ix-color-danger); }
 }
 .ix-select { appearance: none; cursor: pointer; padding-right: calc(var(--ix-sp-3) + 20px); }
 

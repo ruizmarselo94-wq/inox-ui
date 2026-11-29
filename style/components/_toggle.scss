@@ -83,10 +83,12 @@
 //       </span>
 //       <IxToggle />
 //     </label>
+//     <span class="ix-field__error" role="alert">error</span>   ← solo con `error`
 //   </div>
 .ix-toggle-row {
   display: flex;
-  align-items: center;
+  flex-direction: column;
+  gap: 4px;
   padding: var(--ix-sp-3) 0;
 }
 .ix-toggle-row__label {

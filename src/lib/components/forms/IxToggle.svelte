@@ -5,6 +5,8 @@
     id?: string;
     name?: string;
     class?: string;
+    /** El id de lo que explica el interruptor: su descripción, su falta. */
+    describedby?: string;
     onchange?: (checked: boolean) => void;
   }
 
@@ -14,6 +16,7 @@
     id,
     name,
     class: extraClass = '',
+    describedby,
     onchange,
   }: Props = $props();
 
@@ -37,6 +40,7 @@
     bind:checked
     onchange={handleChange}
     aria-checked={checked}
+    aria-describedby={describedby}
   />
   <span class="ix-toggle__track" aria-hidden="true">
     <span class="ix-toggle__thumb"></span>
