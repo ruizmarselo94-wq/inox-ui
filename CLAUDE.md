@@ -65,7 +65,7 @@ El porqué de cada regla está en el vault de Lantano, `convenciones-git`,
 - Tokens CSS: `--ix-*` — ejemplo: `--ix-sp-4`, `--ix-color-primary`, `--ix-r-md`
 - Inox UI **no define colores**. Los tokens `--ix-color-*` son variables vacías. Cada producto consumidor los llena en su propio archivo de tema.
 
-## Componentes disponibles (19)
+## Componentes disponibles (20)
 
 **Primitivos** (`src/lib/components/primitives/`):
 - `IxAvatar` — avatar con foto + fallback a inicial, props: `name`, `src?`, `size?` (`sm | md | lg`), `alt?`. Muestra la foto si carga; cae a la inicial sobre gradiente de marca si no hay `src` o la imagen falla (`onerror`)
@@ -83,7 +83,7 @@ El porqué de cada regla está en el vault de Lantano, `convenciones-git`,
 - `IxInput` — campo de texto, props: `label`, `type`, `placeholder`, `error`, `disabled`, `required`
 - `IxSelect` — selector nativo estilizado
 - `IxToggle` — interruptor booleano
-- `IxToggleRow` — fila con label + descripción + toggle
+- `IxToggleRow` — fila con label + descripción + toggle; `error` va debajo de la fila
 
 **Layout** (`src/lib/components/layout/`):
 - `IxShell` — contenedor raíz de la app (sidebar + topbar + contenido)
@@ -99,11 +99,13 @@ El porqué de cada regla está en el vault de Lantano, `convenciones-git`,
 **Feedback**:
 - `IxToast` — notificación flotante individual
 - `IxToastProvider` — contenedor de toasts, debe wrappear la app raíz
+- `IxAlert` — el aviso de un formulario o de una pantalla, para lo que no es de un campo; sin `message` no ocupa lugar
 
 ## Composables (contexto Svelte)
 
 - `provideShell(opts)` / `useShell()` — estado del shell (tema, colapsado, drawer mobile)
 - `provideToast()` / `useToast()` — cola de toasts
+- `useForm({ check, explain })` — el estado de un formulario que se valida al guardar: las faltas propias y las del servidor juntas, el foco en la primera, un solo envío a la vez. No usa contexto: uno por formulario. Inox UI muestra la falta, no decide qué es válido; la regla vive en el backend de cada producto (vault: `ingenieria/stacks/formularios.md`)
 
 ## Clases CSS principales
 

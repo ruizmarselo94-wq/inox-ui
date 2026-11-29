@@ -52,8 +52,27 @@ atrás: compila sin errores y su CSS solo suma reglas.
 - Lo demás es aditivo. `--ix-font-input` y `--ix-font-chrome` caen en
   `--ix-font-mono` si no se definen, `.ix-tabular-nums` no se aplica sola, y
   el tercer modo de tema deja el valor por defecto del shell en `'dark'`.
+- **Un campo con error se ve con el borde rojo.** No hay nada que hacer: los
+  campos que ya recibían `error` lo muestran solos. Si un consumidor dibujaba
+  su propio borde rojo sobre ellos, ahora lo dibujan los dos.
 
 ### Added
+- **La pieza de formularios**: `useForm` junta las faltas propias de la
+  pantalla y las del servidor, las muestra todas a la vez —cada una en su
+  campo—, lleva el foco a la primera, ignora un segundo envío mientras se
+  guarda sin deshabilitar el botón, y le quita a un campo la falta del
+  servidor cuando se lo corrige, por su `name`. Si el servidor marca un campo
+  que la pantalla no muestra, la falta pasa al aviso del formulario: ninguna
+  se pierde. No conoce el cliente HTTP de nadie: cada producto le pasa una vez
+  cómo leer sus errores (`explain`). Es el modelo de Rails y Django —la regla
+  en el servidor, las faltas juntas y por campo— sin una librería de
+  validación: Inox UI muestra la falta, no decide qué es válido.
+- **`IxAlert`**: el aviso de un formulario o de una pantalla, para lo que no es
+  de un campo. Sin `message` no ocupa lugar, así que va fijo arriba del
+  formulario. Clase `.ix-alert` para quien usa solo el CSS.
+- **`IxToggleRow error`**: por qué no se pudo cambiar un interruptor, debajo
+  de la fila, anunciado y atado al interruptor con `aria-describedby`, igual
+  que la descripción (`IxToggle describedby`).
 - **Esqueletos de carga**: `IxSkeleton` (una barra), `IxSkeletonText` (líneas
   de un párrafo) e `IxSkeletonTable` (los encabezados reales y filas del mismo
   alto que las verdaderas), y `.ix-appear`, un fundido de 120 ms para el
@@ -153,6 +172,12 @@ atrás: compila sin errores y su CSS solo suma reglas.
   no elige por el producto: le da el control.
 
 ### Fixed
+- **El borde rojo de un campo con error no se veía nunca.** `IxInput`,
+  `IxSelect` e `IxInputTel` marcaban el envoltorio con `.ix-field--error` y el
+  estilo esperaba `.ix-input--error` en el control, así que la falta se veía
+  solo como el texto de abajo. Ahora el borde sigue a `aria-invalid`, que los
+  tres ya ponían: lo que se ve y lo que oye un lector de pantalla no pueden
+  separarse. `.ix-input--error` sigue valiendo para quien usa solo el CSS.
 - **`IxBarChart` entra siempre en su lugar.** Cada rótulo vivía dentro de su
   columna y le imponía su ancho: desde unas 13 barras a 1024 px, o 10 en un
   celular, las últimas quedaban fuera de la tarjeta. Ahora las barras se
