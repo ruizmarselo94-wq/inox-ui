@@ -100,6 +100,9 @@ atrás: compila sin errores y su CSS solo suma reglas.
 - **Ícono `receipt-text`** (Lucide): un recibo con renglones. Lo usa Didimio
   para imprimir la precuenta de un pedido, que es la lista de lo consumido y
   no un cobro —por eso sin el signo de moneda de `receipt`—.
+- **Ícono `utensils`** (Lucide): un tenedor y un cuchillo. Lo usa Didimio para
+  las mesas del salón, que es como se reconoce lo gastronómico en cualquier
+  sistema del rubro.
 - **`IxTabs`**: pestañas con el patrón de WAI-ARIA —la lista se recorre con
   las flechas, Inicio y Fin; solo la elegida entra en el orden del Tab—, y un
   panel atado a ellas. Las usa Didimio para pasar de un documento impreso a
