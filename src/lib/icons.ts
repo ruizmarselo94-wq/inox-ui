@@ -69,6 +69,10 @@ const ICONS: Record<string, [string, string]> = {
     '<path d="m15.5 7.5 2.3 2.3a1 1 0 0 0 1.4 0l2.1-2.1a1 1 0 0 0 0-1.4L19 4"/><path d="m21 2-9.6 9.6"/><circle cx="7.5" cy="15.5" r="5.5"/>',
     'Contraseña',
   ],
+  'dining-table':       [
+    '<ellipse cx="12" cy="7.5" rx="8" ry="2.5"/><path d="M12 10v10"/><path d="M8 20h8"/>',
+    'Mesas',
+  ],
   'eye':                [
     '<path d="M2.062 12.348a1 1 0 0 1 0-.696 10.75 10.75 0 0 1 19.876 0 1 1 0 0 1 0 .696 10.75 10.75 0 0 1-19.876 0"/><circle cx="12" cy="12" r="3"/>',
     'Mostrar',
@@ -303,7 +307,7 @@ const ICONS: Record<string, [string, string]> = {
   ],
   'utensils':           [
     '<path d="M3 2v7c0 1.1.9 2 2 2h4a2 2 0 0 0 2-2V2"/><path d="M7 2v20"/><path d="M21 15V2a5 5 0 0 0-5 5v6c0 1.1.9 2 2 2h3Zm0 0v7"/>',
-    'Mesas',
+    'Comida',
   ],
   'warehouse':          [
     '<path d="M18 21V10a1 1 0 0 0-1-1H7a1 1 0 0 0-1 1v11"/><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V8a2 2 0 0 1 1.132-1.803l7.95-3.974a2 2 0 0 1 1.837 0l7.948 3.974A2 2 0 0 1 22 8z"/><path d="M6 13h12"/><path d="M6 17h12"/>',
