@@ -52,6 +52,11 @@ atrás: compila sin errores y su CSS solo suma reglas.
 - Lo demás es aditivo. `--ix-font-input` y `--ix-font-chrome` caen en
   `--ix-font-mono` si no se definen, `.ix-tabular-nums` no se aplica sola, y
   el tercer modo de tema deja el valor por defecto del shell en `'dark'`.
+- **En un `IxModal` se desplaza el cuerpo, no el diálogo**: el título y el
+  pie con las acciones quedan siempre a la vista. Quien llevaba arriba un
+  diálogo largo con `dialog.scrollTo(0, 0)` tiene que hacerlo ahora sobre su
+  `.ix-modal__body`: sobre el diálogo ya no hace nada. El resto no tiene nada
+  que hacer.
 - **Un campo con error se ve con el borde rojo.** No hay nada que hacer: los
   campos que ya recibían `error` lo muestran solos. Si un consumidor dibujaba
   su propio borde rojo sobre ellos, ahora lo dibujan los dos.

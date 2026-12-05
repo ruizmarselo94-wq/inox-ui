@@ -90,6 +90,24 @@ dialog.ix-modal {
   max-height: calc(100dvh - var(--ix-sp-8));
   overflow: auto;
 
+  // El cuerpo se desplaza, no el diálogo: el título y las acciones quedan a
+  // la vista. Cuando se desplazaba el diálogo entero, un formulario largo en
+  // un celular dejaba «Guardar» abajo de todo, y había que bajar a buscarlo
+  // sin saber que estaba ahí. Solo con `[open]`: un `display` sobre el
+  // `<dialog>` cerrado le gana al `display: none` del navegador y lo muestra.
+  &[open] {
+    display: flex;
+    flex-direction: column;
+  }
+  .ix-modal__header,
+  .ix-modal__footer { flex: none; }
+  .ix-modal__body {
+    flex: 1 1 auto;
+    min-height: 0;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+  }
+
   // El backdrop hace fade-in con el MISMO timing que la caja (ix-modal-in).
   // Sin esto el fondo oscuro aparecía de golpe (instantáneo) mientras la caja
   // entraba suave — esa disonancia se lee como un "pestañeo" chocante al abrir.
