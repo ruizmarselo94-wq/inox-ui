@@ -1,0 +1,46 @@
+// ── Chip ──────────────────────────────────────────────────────
+// Una ficha que se prende y se apaga. IxChip renderiza:
+//   <button class="ix-chip ix-chip--on" aria-pressed="true">✓ Efectivo</button>
+// Prendida lleva la tilde además del color, así el estado no depende de
+// distinguir un tono. Apagada, el borde es el de un control sin relleno
+// —es su única identidad visual— y llega a 3:1.
+// Tokens: --ix-color-border-interactive, --ix-color-primary/-subtle,
+//   --ix-color-surface-alt, --ix-r-full, --ix-t-fast, --ix-focus-ring
+.ix-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--ix-sp-1);
+  min-height: 36px;
+  padding: var(--ix-sp-1) var(--ix-sp-3);
+  border: 1px solid var(--ix-color-border-interactive, var(--ix-color-border));
+  border-radius: var(--ix-r-full);
+  background: transparent;
+  color: var(--ix-color-text);
+  font: inherit;
+  font-size: var(--ix-font-size-sm);
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background var(--ix-t-fast), border-color var(--ix-t-fast), color var(--ix-t-fast);
+
+  @media (hover: hover) {
+    &:hover:not(:disabled) { background: var(--ix-color-surface-alt); }
+  }
+  &:focus-visible {
+    outline: none;
+    box-shadow: var(--ix-focus-ring);
+  }
+  &:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+  }
+}
+
+.ix-chip--on {
+  background: var(--ix-color-primary-subtle);
+  border-color: var(--ix-color-primary);
+  color: var(--ix-color-primary);
+
+  @media (hover: hover) {
+    &:hover:not(:disabled) { background: var(--ix-color-primary-subtle); }
+  }
+}

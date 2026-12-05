@@ -84,6 +84,7 @@ El porqué de cada regla está en el vault de Lantano, `convenciones-git`,
 - `IxSelect` — selector nativo estilizado
 - `IxToggle` — interruptor booleano
 - `IxToggleRow` — fila con label + descripción + toggle; `error` va debajo de la fila
+- `IxChip` — ficha que se prende y se apaga (`aria-pressed`, tilde al prenderse), props: `pressed` (bindable), `disabled`, `describedby`, `onchange?`; para elegir varias de una lista corta a la vista
 
 **Layout** (`src/lib/components/layout/`):
 - `IxShell` — contenedor raíz de la app (sidebar + topbar + contenido)
@@ -136,6 +137,7 @@ Componentes CSS:
   ix-card
   ix-input, ix-select, ix-field, ix-label
   ix-toggle, ix-toggle-row
+  ix-chip, ix-chip--on
   ix-table, ix-table-wrap
   ix-stat-card
   ix-modal, ix-modal__header, ix-modal__body, ix-modal__footer

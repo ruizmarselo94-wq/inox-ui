@@ -62,6 +62,10 @@ atrás: compila sin errores y su CSS solo suma reglas.
   su propio borde rojo sobre ellos, ahora lo dibujan los dos.
 
 ### Added
+- **`IxChip`**: una ficha que se prende y se apaga, para elegir varias cosas
+  de una lista corta que se ve entera —siete interruptores en fila son siete
+  renglones; siete fichas, dos o tres—. Es un `<button>` con `aria-pressed`,
+  y prendida lleva una tilde además del color.
 - **Ocho muestras de color**, `--ix-color-swatch-<tono>` con `-bg` y
   `-border`: rojo, naranja, amarillo, verde, turquesa, azul, violeta y rosa,
   para distinguir lo que no tiene carga semántica —las categorías de un
