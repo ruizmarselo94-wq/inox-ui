@@ -10,6 +10,13 @@
     /** Solo aplica al `<button>`; con `href` no tiene sentido. */
     type?: 'button' | 'submit' | 'reset';
     /**
+     * El `id` del formulario que envía, cuando el botón no está adentro: el
+     * pie de un `IxModal` queda fuera del `<form>` del cuerpo. Con `form`,
+     * Enter en un campo sigue enviando, cosa que un `onclick` con
+     * `requestSubmit()` pierde en cuanto el formulario tiene dos campos.
+     */
+    form?: string;
+    /**
      * Destino. Presente → el componente renderiza un `<a>` en vez de un
      * `<button>`.
      *
@@ -37,6 +44,7 @@
     full = false,
     disabled = false,
     type = 'button',
+    form,
     href,
     class: extraClass = '',
     onclick,
@@ -64,7 +72,7 @@
     {@render children()}
   </span>
 {:else}
-  <button class={cls} {type} {disabled} {onclick}>
+  <button class={cls} {type} {form} {disabled} {onclick}>
     {@render children()}
   </button>
 {/if}

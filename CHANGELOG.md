@@ -62,6 +62,9 @@ atrás: compila sin errores y su CSS solo suma reglas.
   su propio borde rojo sobre ellos, ahora lo dibujan los dos.
 
 ### Added
+- **`IxBtn form`**: el `id` del formulario que envía un botón que no está
+  adentro, como el de guardar en el pie de un `IxModal`. Enter en un campo
+  sigue enviando.
 - **La pieza de formularios**: `useForm` junta las faltas propias de la
   pantalla y las del servidor, las muestra todas a la vez —cada una en su
   campo—, lleva el foco a la primera, ignora un segundo envío mientras se
