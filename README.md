@@ -187,7 +187,9 @@ estructura de color existe vacía y cada proyecto consumidor la llena en su tema
 - **Z-index** — `--ix-z-base/raised/overlay/modal/toast/topbar`.
 - **Color (estructura sin valores)** — `--ix-color-primary/hover/text/subtle`,
   `--ix-color-accent/*`, `--ix-color-secondary/*`, semánticos
-  `success/danger/warning/info` (con `-bg`/`-border`), superficies
+  `success/danger/warning/info` (con `-bg`/`-border`), ocho muestras por tono
+  `--ix-color-swatch-red/orange/yellow/green/teal/blue/violet/pink` (con
+  `-bg`/`-border`, opcionales: para categorías y etiquetas), superficies
   `--ix-color-bg/surface/surface-alt`, texto `--ix-color-text/muted/disabled`,
   bordes `--ix-color-border/border-focus`, sombras `--ix-shadow-sm/md/lg`.
 

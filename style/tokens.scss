@@ -199,6 +199,47 @@
   --ix-color-info-bg:          ;
   --ix-color-info-border:      ;
 
+  // ── Muestras ─────────────────────────────────────────────
+  // Ocho colores para distinguir cosas que no tienen orden ni carga
+  // semántica: las categorías de un catálogo, las etiquetas. No dicen «bien»
+  // ni «mal», como los semánticos; dicen «esto es de acá», y por eso tienen
+  // que distinguirse entre sí más que nada. Se nombran por el tono, no por
+  // un número: quien elige dice «las bebidas en azul», y un tema puede poner
+  // el azul que quiera.
+  //
+  // Cada uno tiene tres, como los semánticos:
+  //   `-<tono>`         el texto, sobre su `-bg` y sobre la superficie (≥4.5:1)
+  //   `-<tono>-bg`      un fondo suave
+  //   `-<tono>-border`  la marca gráfica —una franja, un punto—, vívida y a
+  //                     ≥3:1 contra la superficie y el fondo de página
+  //
+  // Opcionales: un tema que no los define no ofrece muestras, y nada de Inox
+  // UI los usa por su cuenta.
+  --ix-color-swatch-red:           ;
+  --ix-color-swatch-red-bg:        ;
+  --ix-color-swatch-red-border:    ;
+  --ix-color-swatch-orange:        ;
+  --ix-color-swatch-orange-bg:     ;
+  --ix-color-swatch-orange-border: ;
+  --ix-color-swatch-yellow:        ;
+  --ix-color-swatch-yellow-bg:     ;
+  --ix-color-swatch-yellow-border: ;
+  --ix-color-swatch-green:         ;
+  --ix-color-swatch-green-bg:      ;
+  --ix-color-swatch-green-border:  ;
+  --ix-color-swatch-teal:          ;
+  --ix-color-swatch-teal-bg:       ;
+  --ix-color-swatch-teal-border:   ;
+  --ix-color-swatch-blue:          ;
+  --ix-color-swatch-blue-bg:       ;
+  --ix-color-swatch-blue-border:   ;
+  --ix-color-swatch-violet:        ;
+  --ix-color-swatch-violet-bg:     ;
+  --ix-color-swatch-violet-border: ;
+  --ix-color-swatch-pink:          ;
+  --ix-color-swatch-pink-bg:       ;
+  --ix-color-swatch-pink-border:   ;
+
   // ── Superficies ──────────────────────────────────────────
   --ix-color-bg:               ;   // fondo de página
   --ix-color-surface:          ;   // fondo de cards

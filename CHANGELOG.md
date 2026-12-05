@@ -62,6 +62,12 @@ atrás: compila sin errores y su CSS solo suma reglas.
   su propio borde rojo sobre ellos, ahora lo dibujan los dos.
 
 ### Added
+- **Ocho muestras de color**, `--ix-color-swatch-<tono>` con `-bg` y
+  `-border`: rojo, naranja, amarillo, verde, turquesa, azul, violeta y rosa,
+  para distinguir lo que no tiene carga semántica —las categorías de un
+  catálogo, las etiquetas—. Solo la estructura: cada tema pone sus valores, y
+  uno que no los define no ofrece muestras. Nada de Inox UI las usa, así que
+  un consumidor que no las quiere no tiene nada que hacer.
 - **`IxBtn form`**: el `id` del formulario que envía un botón que no está
   adentro, como el de guardar en el pie de un `IxModal`. Enter en un campo
   sigue enviando.
