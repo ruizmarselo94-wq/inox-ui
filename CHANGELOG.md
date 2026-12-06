@@ -62,6 +62,8 @@ atrás: compila sin errores y su CSS solo suma reglas.
   su propio borde rojo sobre ellos, ahora lo dibujan los dos.
 
 ### Added
+- **Ícono `qr-code`**, el de Lucide: para lo que ofrece un QR que otro
+  escanea con el celular.
 - **`IxChip`**: una ficha que se prende y se apaga, para elegir varias cosas
   de una lista corta que se ve entera —siete interruptores en fila son siete
   renglones; siete fichas, dos o tres—. Es un `<button>` con `aria-pressed`,
