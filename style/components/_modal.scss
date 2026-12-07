@@ -116,6 +116,10 @@ dialog.ix-modal {
     animation: ix-backdrop-in var(--ix-t-normal) var(--ix-ease);
   }
 
+  // Salvo cuando reemplaza a otro modal (lo marca IxModal): el fondo ya estaba
+  // oscuro, y el fundido lo apagaba y lo volvía a encender — un parpadeo.
+  &[data-replacing]::backdrop { animation: none; }
+
   @media (max-width: 767px) {
     // Respiro contra los bordes en mobile SIN romper el centrado.
     //

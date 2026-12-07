@@ -1,3 +1,8 @@
+<script lang="ts" module>
+  /// Cuándo se cerró el último modal, de cualquier instancia.
+  let lastClosed = Number.NEGATIVE_INFINITY;
+</script>
+
 <script lang="ts">
   import type { Snippet } from 'svelte';
 
@@ -30,15 +35,28 @@
 
   // <dialog> nativo: showModal() da top-layer, focus-trap, Esc y ::backdrop
   // gratis. Sincronizamos el elemento con el prop `open`.
+  //
+  // Un modal que reemplaza a otro —un menú que abre un formulario— no hace
+  // entrar su fondo en fundido: el de antes ya oscurecía la pantalla, y
+  // apagarlo para volver a encenderlo era un parpadeo. Se lo reconoce porque
+  // el otro sigue abierto (se cierra en el mismo momento) o se acaba de cerrar.
   $effect(() => {
     const el = dialog;
     if (!el) return;
-    if (open && !el.open) el.showModal();
-    else if (!open && el.open) el.close();
+    if (open && !el.open) {
+      const replacing = performance.now() - lastClosed < 100
+        || document.querySelector('dialog.ix-modal[open]') !== null;
+      el.toggleAttribute('data-replacing', replacing);
+      el.showModal();
+    } else if (!open && el.open) {
+      lastClosed = performance.now();
+      el.close();
+    }
   });
 
   // El evento `close` del <dialog> cubre Esc y .close(). Sincroniza el prop.
   function handleClose() {
+    lastClosed = performance.now();
     open = false;
     onclose?.();
   }

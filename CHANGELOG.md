@@ -198,6 +198,13 @@ atrás: compila sin errores y su CSS solo suma reglas.
   no elige por el producto: le da el control.
 
 ### Fixed
+- **Un modal que reemplaza a otro ya no parpadea.** Al pasar de un menú a un
+  formulario —cerrar un `IxModal` y abrir otro en el mismo momento— el fondo
+  oscuro del primero se iba de golpe y el del segundo entraba en fundido: la
+  pantalla se aclaraba y se volvía a oscurecer. Ahora `IxModal` reconoce el
+  reemplazo —el otro sigue abierto o se cerró hace menos de 100 ms—, lo marca
+  con `data-replacing`, y ese fondo aparece ya oscuro. Un modal que se abre
+  solo entra igual que antes. No hay nada que cambiar en el consumidor.
 - **El borde rojo de un campo con error no se veía nunca.** `IxInput`,
   `IxSelect` e `IxInputTel` marcaban el envoltorio con `.ix-field--error` y el
   estilo esperaba `.ix-input--error` en el control, así que la falta se veía
