@@ -34,8 +34,33 @@
   }: Props = $props();
 
   let group = $state<HTMLDivElement>();
+  /// El ancho del botón más angosto que entra sin cortar una palabra: la más
+  /// larga de todas, con su aire. Con menos, «Transferencia» se salía del
+  /// borde en un tercio de celular; con este piso, la grilla baja a menos
+  /// columnas antes que cortarla.
+  let fit = $state(0);
 
   const current = $derived(options.findIndex((o) => o.value === value));
+
+  $effect(() => {
+    void options.length;
+    const el = group;
+    if (!el) return;
+    let frame = 0;
+    void document.fonts.ready.then(() => {
+      frame = requestAnimationFrame(() => {
+        const widths = [...el.children].map((b) => {
+          const button = b as HTMLElement;
+          button.style.width = 'min-content';
+          const w = button.getBoundingClientRect().width;
+          button.style.width = '';
+          return w;
+        });
+        fit = Math.ceil(Math.max(0, ...widths));
+      });
+    });
+    return () => cancelAnimationFrame(frame);
+  });
 
   function pick(i: number) {
     const o = options[i];
@@ -63,6 +88,7 @@
 <div
   bind:this={group}
   class={['ix-choice', extraClass].filter(Boolean).join(' ')}
+  style:--ix-choice-fit={fit > 0 ? `${fit}px` : undefined}
   role="radiogroup"
   aria-label={label}
   aria-describedby={describedby}
