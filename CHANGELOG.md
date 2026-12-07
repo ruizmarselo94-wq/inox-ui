@@ -62,6 +62,13 @@ atrás: compila sin errores y su CSS solo suma reglas.
   su propio borde rojo sobre ellos, ahora lo dibujan los dos.
 
 ### Added
+- **`IxChoice`**: elegir una de pocas opciones que se ven todas —el medio de
+  pago, el tipo de un movimiento—. Botones del mismo ancho en una grilla: dos
+  van en mitades, tres en tercios, y los que no entran bajan en filas
+  alineadas. Es un grupo de radios: Tab entra a la elegida y las flechas
+  cambian la elección; la elegida va rellena. Reemplaza las fichas que cada
+  producto armaba a mano, que tomaban el ancho de su texto y dejaban las
+  filas desparejas.
 - **Ícono `qr-code`**, el de Lucide: para lo que ofrece un QR que otro
   escanea con el celular.
 - **`IxChip`**: una ficha que se prende y se apaga, para elegir varias cosas

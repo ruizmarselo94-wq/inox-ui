@@ -105,7 +105,7 @@ Svelte 5. Detalle de props en el catálogo en vivo `/inox-ui` y en `CHANGELOG.md
 | Categoría | Componentes |
 |---|---|
 | **Primitivos** | `IxAvatar`, `IxBadge`, `IxBtn`, `IxBtnIcon`, `IxBtnOauth`, `IxCard`, `IxIcon`, `IxModal`, `IxNotificationBell`, `IxSpinner`, `IxThemePicker` |
-| **Formularios** | `IxInput`, `IxInputTel`, `IxSelect`, `IxToggle`, `IxToggleRow`, `IxChip` |
+| **Formularios** | `IxInput`, `IxInputTel`, `IxSelect`, `IxToggle`, `IxToggleRow`, `IxChip`, `IxChoice` |
 | **Layout** | `IxShell`, `IxSidebar`, `IxTopbar` |
 | **Datos** | `IxBarChart`, `IxDataTable`, `IxStatCard` |
 | **Feedback** | `IxToast`, `IxToastProvider` |
