@@ -3,9 +3,11 @@
 //   <div class="ix-choice" role="radiogroup">
 //     <button class="ix-choice__option" role="radio" aria-checked="true">Efectivo</button>
 //   </div>
-// Botones del mismo ancho: `auto-fit` estira los que hay, así que dos van en
-// mitades y tres en tercios; los que no entran bajan en filas alineadas, y
-// todas las filas toman el alto de la más alta. La elegida va rellena.
+// Botones del mismo ancho: dos van en mitades y tres en tercios; los que no
+// entran bajan en filas parejas —IxChoice pone `--ix-choice-cols`: cuatro que
+// no entran en una fila van dos y dos, no tres y una suelta—, y todas las
+// filas toman el alto de la más alta. Sin esa variable, antes de medir,
+// `auto-fit` llena cada fila. La elegida va rellena.
 // `--ix-choice-min` es el ancho mínimo de un botón (88px); IxChoice lo sube
 // con `--ix-choice-fit`, lo que mide la palabra más larga con su aire, para
 // que la grilla baje a menos columnas antes que cortar una palabra.
@@ -13,7 +15,7 @@
 //   --ix-color-surface-alt, --ix-r-md, --ix-t-fast, --ix-focus-ring
 .ix-choice {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, max(var(--ix-choice-min, 88px), var(--ix-choice-fit, 0px))), 1fr));
+  grid-template-columns: repeat(var(--ix-choice-cols, auto-fit), minmax(min(100%, max(var(--ix-choice-min, 88px), var(--ix-choice-fit, 0px))), 1fr));
   grid-auto-rows: 1fr;
   gap: var(--ix-sp-2);
 }

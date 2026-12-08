@@ -85,7 +85,7 @@ El porqué de cada regla está en el vault de Lantano, `convenciones-git`,
 - `IxToggle` — interruptor booleano
 - `IxToggleRow` — fila con label + descripción + toggle; `error` va debajo de la fila
 - `IxChip` — ficha que se prende y se apaga (`aria-pressed`, tilde al prenderse), props: `pressed` (bindable), `disabled`, `describedby`, `onchange?`; para elegir varias de una lista corta a la vista
-- `IxChoice` — una opción de pocas, a la vista: grupo de radios (WAI-ARIA, flechas, Inicio y Fin) en una grilla de botones del mismo ancho —dos en mitades, tres en tercios, las demás en filas alineadas—, props: `options` (`{ value, label }[]`), `value` (bindable), `label` (aria), `describedby?`, `onchange?`; `--ix-choice-min` fija el ancho mínimo de un botón (88px)
+- `IxChoice` — una opción de pocas, a la vista: grupo de radios (WAI-ARIA, flechas, Inicio y Fin) en una grilla de botones del mismo ancho —dos en mitades, tres en tercios, las demás en filas parejas: cuatro que no entran en una van dos y dos—, props: `options` (`{ value, label }[]`), `value` (bindable), `label` (aria), `describedby?`, `onchange?`; `--ix-choice-min` fija el ancho mínimo de un botón (88px)
 
 **Layout** (`src/lib/components/layout/`):
 - `IxShell` — contenedor raíz de la app (sidebar + topbar + contenido)

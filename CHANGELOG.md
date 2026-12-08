@@ -65,7 +65,8 @@ atrás: compila sin errores y su CSS solo suma reglas.
 - **`IxChoice`**: elegir una de pocas opciones que se ven todas —el medio de
   pago, el tipo de un movimiento—. Botones del mismo ancho en una grilla: dos
   van en mitades, tres en tercios, y los que no entran bajan en filas
-  alineadas. Es un grupo de radios: Tab entra a la elegida y las flechas
+  parejas —cuatro que no entran en una fila van dos y dos, nunca tres y una
+  suelta—. Es un grupo de radios: Tab entra a la elegida y las flechas
   cambian la elección; la elegida va rellena. Reemplaza las fichas que cada
   producto armaba a mano, que tomaban el ancho de su texto y dejaban las
   filas desparejas.

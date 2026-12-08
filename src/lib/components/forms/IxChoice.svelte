@@ -1,7 +1,7 @@
 <script lang="ts">
   // Elegir una de pocas opciones que se ven todas —el medio de pago, el tipo
   // de un movimiento—: botones del mismo ancho en una grilla, dos en mitades,
-  // tres en tercios, y las que no entran en filas alineadas. Cada botón tomaba
+  // tres en tercios, y las que no entran en filas parejas. Cada botón tomaba
   // el ancho de su texto, y una fila llevaba dos y la siguiente una.
   //
   // Es un grupo de radios (WAI-ARIA): Tab entra a la elegida y las flechas
@@ -39,6 +39,20 @@
   /// borde en un tercio de celular; con este piso, la grilla baja a menos
   /// columnas antes que cortarla.
   let fit = $state(0);
+  let width = $state(0);
+  let gap = $state(0);
+  let least = $state(88);
+
+  /// Cuántas columnas, para que las filas queden parejas: las mismas filas que
+  /// llenando cada una, pero repartidas por igual. Cuatro que no entran en una
+  /// fila van dos y dos; llenando, iban tres y una suelta debajo. En 0, antes
+  /// de medir, la grilla llena cada fila sola (`auto-fit`).
+  const columns = $derived.by(() => {
+    const n = options.length;
+    if (n === 0 || width === 0 || fit === 0) return 0;
+    const most = Math.max(1, Math.floor((width + gap) / (Math.max(least, fit) + gap)));
+    return n <= most ? n : Math.ceil(n / Math.ceil(n / most));
+  });
 
   const current = $derived(options.findIndex((o) => o.value === value));
 
@@ -49,6 +63,9 @@
     let frame = 0;
     void document.fonts.ready.then(() => {
       frame = requestAnimationFrame(() => {
+        const style = getComputedStyle(el);
+        gap = Number.parseFloat(style.columnGap) || 0;
+        least = Number.parseFloat(style.getPropertyValue('--ix-choice-min')) || 88;
         const widths = [...el.children].map((b) => {
           const button = b as HTMLElement;
           button.style.width = 'min-content';
@@ -87,8 +104,10 @@
 
 <div
   bind:this={group}
+  bind:clientWidth={width}
   class={['ix-choice', extraClass].filter(Boolean).join(' ')}
   style:--ix-choice-fit={fit > 0 ? `${fit}px` : undefined}
+  style:--ix-choice-cols={columns > 0 ? columns : undefined}
   role="radiogroup"
   aria-label={label}
   aria-describedby={describedby}
