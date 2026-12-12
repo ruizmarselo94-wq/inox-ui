@@ -62,6 +62,12 @@ atrás: compila sin errores y su CSS solo suma reglas.
   su propio borde rojo sobre ellos, ahora lo dibujan los dos.
 
 ### Added
+- **`IxAlert variant="ok"`**: la confirmación de algo que se hizo dentro de un
+  `IxModal` que sigue abierto —cobrar una deuda mirando la cuenta—. Ahí un
+  toast queda detrás del velo, oscurecido. Ponerlo por encima del modal no lo
+  arregla: lo que está fuera de un `<dialog>` modal no recibe clics, y el que
+  iba a la «×» del toast cerraba el modal. Para quien usa solo el CSS,
+  `.ix-alert--ok`. Sin `variant`, el aviso es el de siempre.
 - **`IxChoice`**: elegir una de pocas opciones que se ven todas —el medio de
   pago, el tipo de un movimiento—. Botones del mismo ancho en una grilla: dos
   van en mitades, tres en tercios, y los que no entran bajan en filas
