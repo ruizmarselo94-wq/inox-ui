@@ -212,6 +212,13 @@ atrás: compila sin errores y su CSS solo suma reglas.
   no elige por el producto: le da el control.
 
 ### Fixed
+- **`IxInput autofocus` ya no le quita el foco a quien está escribiendo.** Una
+  página que llega hecha del servidor se ve antes que su JavaScript: con la
+  red lenta, quien empezaba por la contraseña veía saltar el foco al usuario
+  cuando la página terminaba de cargar, y el resto de la contraseña se
+  escribía ahí, a la vista. Ahora, si el foco ya está en otro campo del mismo
+  formulario, se queda. En el resto de los casos enfoca igual que antes. No
+  hay nada que cambiar en el consumidor.
 - **Un modal que reemplaza a otro ya no parpadea.** Al pasar de un menú a un
   formulario —cerrar un `IxModal` y abrir otro en el mismo momento— el fondo
   oscuro del primero se iba de golpe y el del segundo entraba en fundido: la

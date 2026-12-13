@@ -98,10 +98,23 @@
   // the user has done anything — invasive rather than helpful. Desktop
   // (no coarse pointer) keeps the expected "land on the page ready to
   // type" behavior.
+  //
+  // It never takes the focus from another field of the same form. A server
+  // rendered page is there before its JS, so on a slow network this runs while
+  // the person is already typing — and the rest of a password ended up in the
+  // username field, in plain sight.
   onMount(() => {
-    if (!autofocus) return;
+    if (!autofocus || !inputEl) return;
     const isTouch = window.matchMedia('(hover: none) and (pointer: coarse)').matches;
-    if (!isTouch) inputEl?.focus();
+    if (isTouch) return;
+    const active = document.activeElement;
+    const typing =
+      (active instanceof HTMLInputElement ||
+        active instanceof HTMLTextAreaElement ||
+        active instanceof HTMLSelectElement) &&
+      active.form !== null &&
+      active.form === inputEl.form;
+    if (!typing) inputEl.focus();
   });
 </script>
 
