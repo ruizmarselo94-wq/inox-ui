@@ -41,6 +41,9 @@
   from { transform: translateY(-8px) scale(0.98); opacity: 0; }
   to   { transform: translateY(0) scale(1);       opacity: 1; }
 }
+@keyframes ix-modal-out {
+  to { transform: scale(0.98); opacity: 0; }
+}
 
 // Variantes de ancho
 .ix-modal--sm { max-width: 340px; }
@@ -79,6 +82,18 @@
   gap: var(--ix-sp-2);
 }
 
+// Las tres partes, en el modal y en la copia que deja al irse.
+@mixin sections {
+  .ix-modal__header,
+  .ix-modal__footer { flex: none; }
+  .ix-modal__body {
+    flex: 1 1 auto;
+    min-height: 0;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+  }
+}
+
 // ── IxModal — <dialog> nativo ─────────────────────────────────
 // El componente IxModal usa un <dialog> con showModal(): top layer,
 // focus-trap, Esc y backdrop nativos. Reutiliza la caja .ix-modal; el
@@ -99,14 +114,11 @@ dialog.ix-modal {
     display: flex;
     flex-direction: column;
   }
-  .ix-modal__header,
-  .ix-modal__footer { flex: none; }
-  .ix-modal__body {
-    flex: 1 1 auto;
-    min-height: 0;
-    overflow-y: auto;
-    overscroll-behavior: contain;
-  }
+  @include sections;
+
+  // Mientras se acomoda a otro tamaño, la barra de desplazamiento no asoma.
+  &[data-resizing],
+  &[data-resizing] .ix-modal__body { overflow: hidden; }
 
   // El backdrop hace fade-in con el MISMO timing que la caja (ix-modal-in).
   // Sin esto el fondo oscuro aparecía de golpe (instantáneo) mientras la caja
@@ -116,8 +128,10 @@ dialog.ix-modal {
     animation: ix-backdrop-in var(--ix-t-normal) var(--ix-ease);
   }
 
-  // Salvo cuando reemplaza a otro modal (lo marca IxModal): el fondo ya estaba
-  // oscuro, y el fundido lo apagaba y lo volvía a encender — un parpadeo.
+  // Salvo cuando reemplaza a otro modal o llega con una pantalla nueva (lo
+  // marca IxModal): el fondo ya estaba oscuro, y el fundido lo apagaba y lo
+  // volvía a encender — un parpadeo. La caja tampoco entra: ya estaba.
+  &[data-replacing],
   &[data-replacing]::backdrop { animation: none; }
 
   @media (max-width: 767px) {
@@ -142,6 +156,41 @@ dialog.ix-modal {
 @keyframes ix-backdrop-in {
   from { opacity: 0; }
   to   { opacity: 1; }
+}
+@keyframes ix-fade-out {
+  to { opacity: 0; }
+}
+
+// Un modal que se va: la copia que deja IxModal al cerrarse, que no recibe nada
+// y se borra sola (ver `modal-motion.ts`). Se va más rápido de lo que llegó:
+// quien cierra ya está mirando lo que sigue.
+.ix-modal.ix-modal-leaving {
+  position: fixed;
+  inset: auto;
+  display: flex;
+  flex-direction: column;
+  margin: 0;
+  padding: 0;
+  max-width: none;
+  overflow: hidden;
+  color: var(--ix-color-text);
+  pointer-events: none;
+  animation: ix-modal-out calc(var(--ix-t-fast) * 1.5) var(--ix-ease) forwards;
+
+  @include sections;
+  .ix-modal__body { overflow: hidden; }
+
+  &::backdrop {
+    background: var(--ix-color-backdrop);
+    animation: ix-fade-out calc(var(--ix-t-fast) * 1.5) var(--ix-ease) forwards;
+  }
+
+  // Reemplazado por otro: se desvanece quieto sobre la caja que ocupa su lugar,
+  // mientras ésa se acomoda. El fondo es del que queda.
+  &[data-replaced] {
+    animation: ix-fade-out var(--ix-t-normal) var(--ix-ease) forwards;
+    &::backdrop { display: none; }
+  }
 }
 
 // Con un modal abierto, el fondo no scrollea.

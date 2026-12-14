@@ -1,10 +1,6 @@
-<script lang="ts" module>
-  /// Cuándo se cerró el último modal, de cualquier instancia.
-  let lastClosed = Number.NEGATIVE_INFINITY;
-</script>
-
 <script lang="ts">
   import type { Snippet } from 'svelte';
+  import { capture, enter, follow, leave } from '../../modal-motion.js';
 
   interface Props {
     /** Abre/cierra el modal. Bindable: `bind:open`. */
@@ -34,29 +30,32 @@
   let dialog = $state<HTMLDialogElement>();
 
   // <dialog> nativo: showModal() da top-layer, focus-trap, Esc y ::backdrop
-  // gratis. Sincronizamos el elemento con el prop `open`.
-  //
-  // Un modal que reemplaza a otro —un menú que abre un formulario— no hace
-  // entrar su fondo en fundido: el de antes ya oscurecía la pantalla, y
-  // apagarlo para volver a encenderlo era un parpadeo. Se lo reconoce porque
-  // el otro sigue abierto (se cierra en el mismo momento) o se acaba de cerrar.
+  // gratis. Sincronizamos el elemento con el prop `open`; cómo se ve entrar,
+  // irse y acomodarse está en `modal-motion.ts`.
+  $effect.pre(() => {
+    if (!open && dialog?.open) capture(dialog);
+  });
   $effect(() => {
     const el = dialog;
     if (!el) return;
-    if (open && !el.open) {
-      const replacing = performance.now() - lastClosed < 100
-        || document.querySelector('dialog.ix-modal[open]') !== null;
-      el.toggleAttribute('data-replacing', replacing);
-      el.showModal();
-    } else if (!open && el.open) {
-      lastClosed = performance.now();
-      el.close();
+    if (!open) {
+      if (el.open) leave(el);
+      return;
     }
+    if (!el.open) enter(el);
+    return follow(el);
   });
 
-  // El evento `close` del <dialog> cubre Esc y .close(). Sincroniza el prop.
+  // Esc cierra por el mismo camino que todo lo demás. Sin esto lo cerraba el
+  // navegador antes de avisar, y se iba de golpe.
+  function handleCancel(e: Event) {
+    if (e.target !== dialog) return;
+    e.preventDefault();
+    open = false;
+  }
+
+  // El evento `close` del <dialog> llega siempre, se cierre como se cierre.
   function handleClose() {
-    lastClosed = performance.now();
     open = false;
     onclose?.();
   }
@@ -74,7 +73,13 @@
   );
 </script>
 
-<dialog bind:this={dialog} class={cls} onclose={handleClose} onclick={handleClick}>
+<dialog
+  bind:this={dialog}
+  class={cls}
+  oncancel={handleCancel}
+  onclose={handleClose}
+  onclick={handleClick}
+>
   {#if title}
     <div class="ix-modal__header">
       <h2 class="ix-modal__title">{title}</h2>

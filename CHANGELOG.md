@@ -60,8 +60,27 @@ atrás: compila sin errores y su CSS solo suma reglas.
 - **Un campo con error se ve con el borde rojo.** No hay nada que hacer: los
   campos que ya recibían `error` lo muestran solos. Si un consumidor dibujaba
   su propio borde rojo sobre ellos, ahora lo dibujan los dos.
+- **Un `IxModal` deja, al cerrarse, una copia que se desvanece** durante 150 ms
+  (`.ix-modal-leaving`, un `<div>` sin `id` ni `name`, inerte y oculto a los
+  lectores). El `<dialog>` se cierra en el mismo instante que antes, así que
+  quien busca `dialog[open]` no tiene nada que hacer; quien busca su contenido
+  por clase en todo el documento puede encontrarlo dos veces en ese rato.
 
 ### Added
+- **El movimiento de los modales, en un solo lugar** (`modal-motion.ts`), para
+  todos y sin que quien los usa haga nada:
+  - **Al cerrarse se va**, él y su fondo, en vez de desaparecer de golpe. No
+    frena a nadie: lo de atrás se puede tocar desde el primer momento.
+  - **Cuando uno reemplaza a otro**, la caja nueva nace del tamaño de la
+    anterior y se acomoda mientras lo de antes se desvanece: se ve una caja
+    que cambia de contenido. El fondo no se mueve.
+  - **Cuando cambia lo que muestra** —llegan los datos, aparece un error, se
+    pasa a otra vista— va a su tamaño nuevo en vez de saltar.
+  - **Si se abre mientras el navegador funde dos pantallas** (View
+    Transitions), no entra por su cuenta: la pantalla ya lo trae puesto, y el
+    fondo no se aclara en el medio.
+
+  Con «menos movimiento» en el sistema, nada de esto.
 - **`IxAlert variant="ok"`**: la confirmación de algo que se hizo dentro de un
   `IxModal` que sigue abierto —cobrar una deuda mirando la cuenta—. Ahí un
   toast queda detrás del velo, oscurecido. Ponerlo por encima del modal no lo

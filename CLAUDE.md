@@ -101,6 +101,7 @@ El porqué de cada regla está en el vault de Lantano, `convenciones-git`,
 **Feedback**:
 - `IxToast` — notificación flotante individual
 - `IxToastProvider` — contenedor de toasts, debe wrappear la app raíz
+- `IxModal` — un `<dialog>` modal. Cómo entra, se va, reemplaza a otro y se acomoda cuando cambia su contenido está en `src/lib/modal-motion.ts`, una vez para todos: un producto no anima un modal por su cuenta
 - `IxAlert` — el aviso de un formulario o de una pantalla, para lo que no es de un campo; sin `message` no ocupa lugar. `variant="ok"` es lo que salió bien dentro de un `IxModal` que sigue abierto: un toast queda detrás de su velo, y subirlo por encima no sirve —su «×» le llega al modal, que se cierra—
 
 ## Composables (contexto Svelte)
