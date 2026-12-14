@@ -2,7 +2,8 @@
 // Círculo con foto (si hay) o iniciales sobre gradiente de marca. El componente
 // IxAvatar decide cuál mostrar; la clase sirve también suelta para solo-inicial.
 // Tamaños: --sm (26px), --md (32px), --lg (40px)
-// Tokens: --ix-color-primary, --ix-color-accent
+// Tokens: --ix-color-primary, --ix-color-primary-text, --ix-color-accent,
+//   --ix-color-surface-alt
 // Ejemplo: <div class="ix-avatar ix-avatar--sm">MG</div>
 .ix-avatar {
   border-radius: 50%;
@@ -15,7 +16,9 @@
   justify-content: center;
   font-size: 0.77rem;
   font-weight: 700;
-  color: var(--ix-color-text-inverse);
+  // Texto sobre la marca, el mismo rol que un botón primario: en un tema
+  // oscuro la marca puede ser clara y llevar letras oscuras.
+  color: var(--ix-color-primary-text);
   flex-shrink: 0;
   user-select: none;
 }
@@ -28,6 +31,10 @@
 // un 25%, y se leen como el mismo elemento en dos pantallas distintas en vez de
 // como dos roles. Con 2× no hay ambigüedad posible.
 .ix-avatar--xl { width: 64px; height: 64px; font-size: var(--ix-font-size-2xl); }
+
+// Detrás de una foto, una superficie neutra: sostiene el círculo mientras carga,
+// y el gradiente de marca asomaba como un hilo de color alrededor.
+.ix-avatar:has(> .ix-avatar__img) { background: var(--ix-color-surface-alt); }
 
 // Foto: llena el círculo sin deformarse — `cover` recorta el excedente en vez de
 // estirar una foto no cuadrada. El `overflow: hidden` del contenedor la recorta.

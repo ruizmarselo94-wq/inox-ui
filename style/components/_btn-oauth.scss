@@ -107,15 +107,17 @@
   .ix-btn-oauth__svg { color: #0077FF; }
 }
 
+// GitHub no tiene color de marca: es negro sobre claro y blanco sobre oscuro, o
+// sea el color del texto. Un negro fijo desaparece en un tema oscuro.
 @media (hover: hover) {
   .ix-btn-oauth--github:hover {
-    border-color: #24292E;
-    .ix-btn-oauth__svg { color: #24292E; }
+    border-color: var(--ix-color-text);
+    .ix-btn-oauth__svg { color: var(--ix-color-text); }
   }
 }
 .ix-btn-oauth--github:active {
-  border-color: #24292E;
-  .ix-btn-oauth__svg { color: #24292E; }
+  border-color: var(--ix-color-text);
+  .ix-btn-oauth__svg { color: var(--ix-color-text); }
 }
 
 // ── Estado deshabilitado ─────────────────────────────────────────────

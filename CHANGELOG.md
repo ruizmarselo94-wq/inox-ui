@@ -212,6 +212,15 @@ atrás: compila sin errores y su CSS solo suma reglas.
   no elige por el producto: le da el control.
 
 ### Fixed
+- **El avatar y el botón de GitHub se leen también en un tema oscuro.** La
+  inicial del avatar usaba el texto inverso y ahora usa
+  `--ix-color-primary-text`, el rol del texto sobre la marca: si el tema oscuro
+  del consumidor aclara la marca, la letra queda oscura como en el botón
+  primario. Detrás de una foto va `--ix-color-surface-alt` en lugar del
+  gradiente, que asomaba como un hilo de color alrededor del círculo. Y el
+  botón de GitHub, al apuntarlo o tocarlo, se enciende con `--ix-color-text` en
+  vez de un negro fijo que sobre oscuro desaparecía. No hay nada que cambiar en
+  el consumidor.
 - **`IxInput autofocus` ya no le quita el foco a quien está escribiendo.** Una
   página que llega hecha del servidor se ve antes que su JavaScript: con la
   red lenta, quien empezaba por la contraseña veía saltar el foco al usuario
