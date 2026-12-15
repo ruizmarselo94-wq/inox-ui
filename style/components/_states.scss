@@ -34,6 +34,7 @@
   font-weight: 500;
   color: var(--ix-color-text);
   line-height: 1.3;
+  text-wrap: balance;
 }
 .ix-state--error .ix-state__title {
   color: var(--ix-color-danger);
@@ -43,4 +44,6 @@
   color: var(--ix-color-text-muted);
   max-width: 320px;
   line-height: 1.5;
+  // Centrado, una última línea de una sola palabra queda suelta abajo.
+  text-wrap: balance;
 }

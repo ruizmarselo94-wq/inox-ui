@@ -25,10 +25,6 @@
   @media (hover: hover) {
     &:hover:not(:disabled) { background: var(--ix-color-surface-alt); }
   }
-  &:focus-visible {
-    outline: none;
-    box-shadow: var(--ix-focus-ring);
-  }
   &:disabled {
     opacity: 0.5;
     cursor: not-allowed;

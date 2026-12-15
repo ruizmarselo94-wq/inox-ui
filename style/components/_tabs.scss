@@ -38,9 +38,10 @@
   cursor: pointer;
   transition: color var(--ix-t-fast), border-color var(--ix-t-fast);
 
-  &:hover { color: var(--ix-color-text); }
+  @media (hover: hover) { &:hover { color: var(--ix-color-text); } }
+  &:active { color: var(--ix-color-text); }
   &:focus-visible {
-    outline: 2px solid var(--ix-color-primary);
+    outline: 2px solid var(--ix-color-border-focus);
     outline-offset: -2px;
     border-radius: var(--ix-r-sm);
   }
@@ -48,13 +49,19 @@
     color: var(--ix-color-text);
     border-bottom-color: var(--ix-color-primary);
   }
+  // Con contraste alto un borde transparente se pinta, y todas quedaban
+  // subrayadas: parecían todas la elegida.
+  @media (forced-colors: active) {
+    border-bottom-color: ButtonFace;
+    &[aria-selected='true'] { border-bottom-color: Highlight; }
+  }
 }
 
 .ix-tabs__panel {
   padding-top: var(--ix-sp-4);
 
   &:focus-visible {
-    outline: 2px solid var(--ix-color-primary);
+    outline: 2px solid var(--ix-color-border-focus);
     outline-offset: 2px;
     border-radius: var(--ix-r-sm);
   }

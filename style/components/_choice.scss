@@ -43,14 +43,11 @@
   @media (hover: hover) {
     &:hover { background: var(--ix-color-surface-alt); }
   }
-  &:focus-visible {
-    outline: none;
-    box-shadow: var(--ix-focus-ring);
-  }
 
   &[aria-checked='true'] {
     background: var(--ix-color-primary);
     border-color: var(--ix-color-primary);
     color: var(--ix-color-primary-text);
+    @media (forced-colors: active) { background: Highlight; color: HighlightText; }
   }
 }
