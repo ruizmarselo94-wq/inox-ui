@@ -20,7 +20,9 @@
     onchange,
   }: Props = $props();
 
-  const toggleId = $derived(id ?? `ix-toggle-${Math.random().toString(36).slice(2, 7)}`);
+  const uid = $props.id();
+
+  const toggleId = $derived(id ?? `ix-toggle-${uid}`);
 
   function handleChange(e: Event) {
     const target = e.currentTarget as HTMLInputElement;
@@ -39,7 +41,6 @@
     {disabled}
     bind:checked
     onchange={handleChange}
-    aria-checked={checked}
     aria-describedby={describedby}
   />
   <span class="ix-toggle__track" aria-hidden="true">

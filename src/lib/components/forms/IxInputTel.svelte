@@ -30,8 +30,10 @@
     onblur,
   }: Props = $props();
 
+  const uid = $props.id();
+
   let inputEl = $state<HTMLInputElement>();
-  const inputId    = $derived(id ?? `ix-tel-${Math.random().toString(36).slice(2, 7)}`);
+  const inputId    = $derived(id ?? `ix-tel-${uid}`);
   const wrapperCls = $derived(
     ['ix-field', error ? 'ix-field--error' : '', extraClass].filter(Boolean).join(' '),
   );

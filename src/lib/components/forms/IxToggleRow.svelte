@@ -26,7 +26,9 @@
     onchange,
   }: Props = $props();
 
-  const rowId = $derived(id ?? `ix-toggle-row-${Math.random().toString(36).slice(2, 7)}`);
+  const uid = $props.id();
+
+  const rowId = $derived(id ?? `ix-toggle-row-${uid}`);
 </script>
 
 <div class={['ix-toggle-row', extraClass].filter(Boolean).join(' ')}>

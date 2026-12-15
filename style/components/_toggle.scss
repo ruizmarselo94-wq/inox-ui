@@ -22,8 +22,10 @@
 .ix-toggle__input {
   position: absolute;
   opacity: 0;
+  // Se toca en 24 px de alto, el mínimo de WCAG 2.5.8, aunque mida 20.
+  inset: -2px 0;
   width: 100%;
-  height: 100%;
+  height: calc(100% + 4px);
   margin: 0;
   cursor: inherit;
 }
@@ -58,6 +60,15 @@
 }
 .ix-toggle:has(.ix-toggle__input:checked) .ix-toggle__thumb {
   transform: translateX(14px);
+}
+
+// Con contraste alto el sistema borra los fondos, y el interruptor es solo
+// fondos: no se veía. Se dibuja con los colores del sistema.
+@media (forced-colors: active) {
+  .ix-toggle__track { outline: 1px solid ButtonText; outline-offset: -1px; }
+  .ix-toggle__thumb { background: ButtonText; }
+  .ix-toggle:has(.ix-toggle__input:checked) .ix-toggle__track { background: Highlight; }
+  .ix-toggle:has(.ix-toggle__input:checked) .ix-toggle__thumb { background: HighlightText; }
 }
 
 // Disabled state

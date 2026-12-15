@@ -35,7 +35,9 @@
     onchange,
   }: Props = $props();
 
-  const selectId = $derived(id ?? `ix-select-${Math.random().toString(36).slice(2, 7)}`);
+  const uid = $props.id();
+
+  const selectId = $derived(id ?? `ix-select-${uid}`);
   const wrapperCls = $derived(
     ['ix-field', error ? 'ix-field--error' : '', extraClass].filter(Boolean).join(' '),
   );
@@ -57,6 +59,7 @@
       bind:value
       {onchange}
       aria-invalid={error ? 'true' : undefined}
+      aria-describedby={error ? `${selectId}-error` : hint ? `${selectId}-hint` : undefined}
     >
       {#if placeholder}
         <option value="" disabled>{placeholder}</option>
@@ -67,8 +70,8 @@
     </select>
   </div>
   {#if error}
-    <span class="ix-field__error" role="alert">{error}</span>
+    <span class="ix-field__error" id="{selectId}-error" role="alert">{error}</span>
   {:else if hint}
-    <span class="ix-field__hint">{hint}</span>
+    <span class="ix-field__hint" id="{selectId}-hint">{hint}</span>
   {/if}
 </div>

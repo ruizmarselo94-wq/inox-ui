@@ -26,6 +26,14 @@
     id?: string;
     name?: string;
     autocomplete?: AutoFill;
+    /** La mayúscula que pone sola el teclado del celular. En un usuario, un
+     * documento o un código, `none`. Una contraseña la lleva siempre apagada. */
+    autocapitalize?: 'none' | 'sentences' | 'words' | 'characters';
+    /** El corrector, que en el celular además cambia lo que se escribió. En un
+     * nombre de usuario o un código, `false`. En una contraseña está siempre
+     * apagado: al mostrarla es un campo de texto más, y hay correctores que
+     * mandan lo escrito a un servidor. */
+    spellcheck?: boolean;
     /** Foco automático al montar — solo en desktop/puntero fino. En touch
      * (`hover: none` + `pointer: coarse`) no hace nada, para no disparar el
      * teclado virtual apenas carga la página. Válido en el campo primario
@@ -57,6 +65,8 @@
     id,
     name,
     autocomplete,
+    autocapitalize,
+    spellcheck,
     autofocus = false,
     revealable = false,
     class: extraClass = '',
@@ -65,28 +75,39 @@
     onblur,
   }: Props = $props();
 
+  const uid = $props.id();
+
   let revealed = $state(false);
   const showReveal  = $derived(revealable && type === 'password');
   const currentType = $derived(showReveal && revealed ? 'text' : type);
 
   // Stepper numérico: botones −/+ que reemplazan las flechas nativas.
   const showStepper = $derived(stepper && type === 'number');
-  const numValue = $derived(value === '' ? Number.NaN : Number(value));
+  // Vacío, un `<input type="number">` no entrega '' sino `null`, que como número
+  // es 0: con un mínimo de 1, el «−» quedaba trabado.
+  const numValue = $derived(value === '' || value == null ? Number.NaN : Number(value));
   const atMin = $derived(min !== undefined && !Number.isNaN(numValue) && numValue <= min);
   const atMax = $derived(max !== undefined && !Number.isNaN(numValue) && numValue >= max);
 
   // Suma/resta `step` (o 1) partiendo del valor actual (o `min`/0 si está
-  // vacío), clampeando a `min`/`max`. Escribe de vuelta en el binding.
+  // vacío), clampeando a `min`/`max`. Escribe en el campo y avisa con los mismos
+  // eventos que si se hubiera tecleado: de ahí sale el binding, y quien escucha
+  // `oninput` —`useForm` quita así la falta del servidor— se entera.
   function nudge(dir: 1 | -1) {
+    if (!inputEl) return;
     const s = step ?? 1;
     const base = Number.isNaN(numValue) ? (min ?? 0) : numValue;
-    let next = base + dir * s;
+    // 0,1 + 0,2 da 0,30000000000000004: se queda con los decimales que había.
+    const decimals = (n: number) => String(n).split('.')[1]?.length ?? 0;
+    let next = Number((base + dir * s).toFixed(Math.max(decimals(s), decimals(base))));
     if (min !== undefined && next < min) next = min;
     if (max !== undefined && next > max) next = max;
-    value = String(next);
+    inputEl.value = String(next);
+    inputEl.dispatchEvent(new Event('input', { bubbles: true }));
+    inputEl.dispatchEvent(new Event('change', { bubbles: true }));
   }
 
-  const inputId = $derived(id ?? `ix-input-${Math.random().toString(36).slice(2, 7)}`);
+  const inputId = $derived(id ?? `ix-input-${uid}`);
   const wrapperCls = $derived(
     ['ix-field', error ? 'ix-field--error' : '', extraClass].filter(Boolean).join(' '),
   );
@@ -141,6 +162,9 @@
       {max}
       {step}
       {inputmode}
+      autocapitalize={type === 'password' ? 'none' : autocapitalize}
+      spellcheck={type === 'password' ? false : spellcheck}
+      autocorrect={type === 'password' || spellcheck === false ? 'off' : undefined}
       bind:value
       {oninput}
       {onchange}
@@ -159,7 +183,6 @@
         onclick={() => (revealed = !revealed)}
         {disabled}
         aria-label={revealed ? 'Ocultar contraseña' : 'Mostrar contraseña'}
-        tabindex="-1"
       >
         <IxIcon name={revealed ? 'eye-off' : 'eye'} size={16} ariaHidden />
       </button>

@@ -25,7 +25,8 @@
     children,
   }: Props = $props();
 
-  const base = `ix-tabs-${Math.random().toString(36).slice(2, 7)}`;
+  const uid = $props.id();
+  const base = `ix-tabs-${uid}`;
   let list = $state<HTMLElement | null>(null);
 
   function select(key: string) {
