@@ -13,6 +13,9 @@
   display: flex;
   flex-direction: column;
   gap: var(--ix-sp-2);
+  // El mismo aire a los dos lados: en un celular, un aviso largo llegaba hasta
+  // el borde izquierdo.
+  max-width: calc(100% - 2 * var(--ix-sp-5));
   pointer-events: none;
 }
 .ix-toast {
@@ -34,6 +37,12 @@
 @keyframes ix-toast-in {
   from { transform: translateX(20px); opacity: 0; }
   to   { transform: translateX(0);    opacity: 1; }
+}
+.ix-toast__message { flex: 1; min-width: 0; overflow-wrap: anywhere; }
+// Mide 24 px, el mínimo para tocarla; los márgenes la sacan del alto del aviso.
+.ix-toast__close   { margin: -2px -6px -2px 0; }
+@media (prefers-reduced-motion: reduce) {
+  .ix-toast { animation: none; }
 }
 .ix-toast--ok   { border-left: 3px solid var(--ix-color-success); }
 .ix-toast--err  { border-left: 3px solid var(--ix-color-danger);  }
