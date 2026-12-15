@@ -1,121 +1,123 @@
 ---
 name: inox-ui-contrib
 description: >-
-  Cómo agregar o modificar algo en Inox UI sin romper su universalidad. Usar
-  SIEMPRE al tocar este repo — un componente, un token, un ícono, un estilo—
-  y también al decidir DESDE OTRO PROYECTO si algo que falta debe agregarse
-  acá o resolverse allá. Hace cumplir: tokens sin valores cromáticos, cero
-  identidad de producto adentro, fallback para no romper consumidores, y la
-  separación entre la capa CSS universal y los componentes Svelte.
+  How to add or change something in Inox UI without breaking its universality.
+  ALWAYS use it when touching this repo — a component, a token, an icon, a
+  style — and also when deciding FROM ANOTHER PROJECT whether something missing
+  should be added here or solved there. Enforces: tokens without chromatic
+  values, zero product identity inside, a fallback so consumers do not break,
+  and the separation between the universal CSS layer and the Svelte components.
 ---
 
-# Contribuir a Inox UI
+# Contributing to Inox UI
 
-Inox UI es el design system de Lantano. Lo consumen **varios productos a la
-vez** —Didimio, RustKnight, y lo que venga—, cada uno fijándolo por commit SHA.
+Inox UI is Lantano's design system. **Several products consume it at once**
+—Didimio, RustKnight, and whatever comes next—, each pinning it by commit SHA.
 
-Todo lo que entra acá tiene que servirle a cualquiera de ellos. Esa es la
-única regla, y de ella salen todas las demás.
+Everything that goes in here has to be useful to any of them. That is the only
+rule, and all the others come out of it.
 
-## La pregunta previa: ¿va acá o en el producto?
+## The question that comes first: does it go here or in the product?
 
-| Va **acá** | Va en el **producto** |
+| It goes **here** | It goes in the **product** |
 |---|---|
-| Un patrón que a más de un producto le sirve | Una pantalla, un flujo, una regla de negocio |
-| Estructura: espaciado, tipografía, estados, foco | Los **valores** de color de una marca |
-| Un componente genérico (`IxModal`, `IxTable`) | La composición de esos componentes |
-| Un ícono de uso general | Un ícono que solo tiene sentido en un dominio |
+| A pattern more than one product can use | A screen, a flow, a business rule |
+| Structure: spacing, typography, states, focus | A brand's color **values** |
+| A generic component (`IxModal`, `IxTable`) | The composition of those components |
+| A general-purpose icon | An icon that only makes sense in one domain |
 
-**Ante la duda, va acá** — pero neutral. Es preferible un token opcional en la
-librería que la misma solución copiada en tres productos.
+**When in doubt, it goes here** — but neutral. An optional token in the library
+is better than the same solution copied into three products.
 
-Si al escribir el componente necesitás nombrar un producto, un rubro o un país
-para que funcione, **estás resolviendo el problema en el lugar equivocado**.
+If writing the component requires naming a product, a line of business or a
+country for it to work, **you are solving the problem in the wrong place**.
 
-## Los tres errores que ya se cometieron
+## The three mistakes already made
 
-Están acá porque volvieron a aparecer más de una vez.
+They are here because they came back more than once.
 
-1. **Identidad de producto adentro de un tipo.** `Theme` llegó a ser
-   `'dark' | 'light' | 'carbon' | 'stainless' | 'titanium'` — los nombres de
-   tema de **un** consumidor, más una dimensión de acento con sus hex. Ningún
-   otro producto podía usar el tipo sin heredar una identidad ajena. Hoy es
-   `'dark' | 'light'` y los valores los pone cada tema.
+1. **Product identity inside a type.** `Theme` once was
+   `'dark' | 'light' | 'carbon' | 'stainless' | 'titanium'` — the theme names of
+   **one** consumer, plus an accent dimension with its hex values. No other
+   product could use the type without inheriting someone else's identity. Today
+   it is `'dark' | 'light'` and each theme sets the values.
 
-2. **Un país hardcodeado.** `IxFlag` dibujaba la bandera de Paraguay dentro de
-   la librería. Se eliminó.
+2. **A hardcoded country.** `IxFlag` drew Paraguay's flag inside the library. It
+   was removed.
 
-3. **Un componente que decide por el consumidor.** El `appName` por defecto era
-   el nombre de un producto, así que cualquier otro que no lo pasara mostraba
-   una marca ajena.
+3. **A component that decides for the consumer.** The default `appName` was a
+   product's name, so any other product that did not pass it showed someone
+   else's brand.
 
 ## Tokens
 
-- **`tokens.scss` declara la estructura, no los valores.** Los `--ix-color-*`
-  existen **vacíos**; el consumidor los llena en su tema. Nunca poner un color
-  ahí.
-- **Un token nuevo que un componente ya existente va a consumir se agrega con
-  fallback, y no se declara en `tokens.scss`**: declarado vacío está definido, y
-  el fallback no entra nunca. Se documenta ahí en un comentario.
+- **`tokens.scss` declares the structure, not the values.** The `--ix-color-*`
+  exist **empty**; the consumer fills them in its theme. Never put a color
+  there.
+- **A new token that an already existing component will consume is added with a
+  fallback, and is not declared in `tokens.scss`**: declared empty, it is
+  defined, and the fallback never kicks in. It is documented there in a comment.
 
   ```scss
   background: var(--ix-color-surface-chrome, var(--ix-color-surface));
   ```
 
-  Sin el fallback, todo consumidor que no lo defina se rompe en silencio al
-  bumpear el pin. Con él, quien no lo define sigue igual y quien lo quiere lo
-  activa.
-- Documentar **por qué existe** el token, no solo qué hace. Si es una decisión
-  de identidad —que el chrome avance o retroceda, por ejemplo— decirlo: le
-  explica al consumidor que la elección es suya.
+  Without the fallback, every consumer that does not define it breaks silently
+  when it bumps the pin. With it, whoever does not define it stays the same and
+  whoever wants it turns it on.
+- Document **why** the token exists, not only what it does. If it is an identity
+  decision —whether the chrome advances or recedes, for instance— say so: it
+  tells the consumer the choice is theirs.
 
-## Componentes
+## Components
 
-1. **CSS** — `style/components/_nombre.scss`, clases `ix-nombre-*`, sin un solo
-   valor hardcodeado: todo por token.
-2. **Agregador** — `@forward` en `style/components.scss`.
-3. **Svelte** — `src/lib/components/<categoría>/IxNombre.svelte`, con runes.
-4. **Tipos** — si necesita un enum de variantes, a `src/lib/types.ts`. Que sea
-   **semántico**, no de marca: `primary | danger`, no `rust | steel`.
-5. **Export** — en `src/lib/index.ts`.
-6. **CHANGELOG** — en `[Unreleased]`, explicando el porqué.
+1. **CSS** — `style/components/_name.scss`, classes `ix-name-*`, without a
+   single hardcoded value: everything through tokens.
+2. **Aggregator** — `@forward` in `style/components.scss`.
+3. **Svelte** — `src/lib/components/<category>/IxName.svelte`, with runes.
+4. **Types** — if it needs an enum of variants, in `src/lib/types.ts`. Make it
+   **semantic**, not brand-based: `primary | danger`, not `rust | steel`.
+5. **Export** — in `src/lib/index.ts`.
+6. **CHANGELOG** — in `[Unreleased]`, explaining the why.
 
-La capa CSS **no puede asumir nada del framework**: nada de sintaxis Svelte en
-`.scss`, ni variables JS en tokens. Si algo necesita comportamiento (modal,
-drawer, cola de toasts), el CSS define la presentación y el componente Svelte
-gestiona el estado.
+The CSS layer **cannot assume anything about the framework**: no Svelte syntax
+in `.scss`, no JS variables in tokens. If something needs behavior (modal,
+drawer, toast queue), the CSS defines the presentation and the Svelte component
+manages the state.
 
-## Accesibilidad — se resuelve acá, una vez
+## Accessibility — solved here, once
 
-Es la razón de peso para que un patrón viva en la librería: que ningún producto
-tenga que volver a resolverlo.
+It is the weightiest reason for a pattern to live in the library: that no
+product has to solve it again.
 
-- **WCAG AA como piso.** Texto 4.5:1; elementos de interfaz 3:1 (1.4.11).
-- El borde de un control **sin relleno** —`outline`, `ghost`, `btn-icon`— es su
-  única identidad visual y cae bajo 1.4.11. Por eso existe
-  `--ix-color-border-interactive`, separado del borde decorativo.
-- Escala tipográfica en `rem`, para que respete el zoom del sistema (1.4.4).
-- `focus-visible` en todo lo enfocable, con **un solo anillo heredado** — no uno
-  por componente, o cada quien elige su color y alguno falla el contraste.
-- Área de toque mínima 44px (2.5.5). Y **feedback al toque**: el hover no
-  alcanza en una pantalla táctil.
+- **WCAG AA as the floor.** Text 4.5:1; interface elements 3:1 (1.4.11).
+- The border of a control **without a fill** —`outline`, `ghost`, `btn-icon`— is
+  its only visual identity and falls under 1.4.11. That is why
+  `--ix-color-border-interactive` exists, separate from the decorative border.
+- Type scale in `rem`, so it respects the system's zoom (1.4.4).
+- `focus-visible` on everything focusable, with **a single inherited ring** —
+  not one per component, or each one picks its own color and some of them fail
+  the contrast.
+- Minimum touch area of 44px (2.5.5). And **touch feedback**: hover is not
+  enough on a touch screen.
 
-## Versionado
+## Versioning
 
-**Una vez por tanda, no por cambio.** No hay paquete publicado y cada consumidor
-la fija por commit SHA, así que el número describe pero no controla. Lo que
-entra va a `[Unreleased]`; al cerrar la tanda, esa sección lleva el número y la
-fecha, y `package.json` el mismo. Mientras sea `0.x`, algo incompatible sube el
-segundo número —y va en «Al mover el pin»—; lo demás, el tercero.
+**Once per batch, not per change.** There is no published package and each
+consumer pins it by commit SHA, so the number describes but does not control.
+What goes in lands in `[Unreleased]`; when the batch closes, that section takes
+the number and the date, and `package.json` the same one. While it is `0.x`,
+something incompatible raises the second number —and goes into «Al mover el
+pin»—; anything else, the third.
 
-## Antes de pushear
+## Before pushing
 
-- [ ] `npm run check` en cero
-- [ ] Ningún valor cromático en `tokens.scss`
-- [ ] Ningún nombre de producto, rubro o país en código o tipos
-- [ ] Los tokens nuevos que consumen componentes existentes tienen fallback
-- [ ] `CHANGELOG.md` actualizado en `[Unreleased]`, con el porqué
-- [ ] Si es un cambio incompatible, se verificó qué consumidores lo tocan
+- [ ] `npm run check` at zero
+- [ ] No chromatic value in `tokens.scss`
+- [ ] No product, line-of-business or country name in code or types
+- [ ] New tokens consumed by existing components have a fallback
+- [ ] `CHANGELOG.md` updated in `[Unreleased]`, with the why
+- [ ] If it is an incompatible change, which consumers touch it was checked
 
-Después de pushear, **cada producto decide cuándo mover su pin.** No se bumpea
-por él.
+After pushing, **each product decides when to move its pin.** It is not bumped
+on its behalf.

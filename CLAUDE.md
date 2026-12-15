@@ -1,124 +1,126 @@
-# inox-ui — Contexto para Claude Code
+# inox-ui — Context for Claude Code
 
-## Qué es Inox UI
+## What Inox UI is
 
-Design system de Lantano. Dos capas completamente independientes:
+Lantano's design system. Two completely independent layers:
 
-1. **CSS/SCSS universal** (`style/`) — funciona con cualquier framework o HTML puro. Sin dependencias JS.
-2. **Componentes Svelte 5** (`src/lib/`) — consumidos por los productos de Lantano. Requieren Svelte 5.
+1. **Universal CSS/SCSS** (`style/`) — works with any framework or plain HTML. No JS dependencies.
+2. **Svelte 5 components** (`src/lib/`) — consumed by Lantano's products. They require Svelte 5.
 
-**La fuente canónica es este repo Git** (`github.com/ruizmarselo94-wq/inox-ui`). No existe un paquete npm publicado aún — los consumidores lo agregan como dependencia Git fijada a un commit (ej. `git+ssh://git@github.com/ruizmarselo94-wq/inox-ui.git#<sha>`), no por path ni copia local. Un cambio entra a `main` como dice «Cómo entra un cambio», abajo; cada consumidor decide cuándo mover su referencia.
+**The canonical source is this Git repo** (`github.com/ruizmarselo94-wq/inox-ui`). There is no published npm package yet — consumers add it as a Git dependency pinned to a commit (e.g. `git+ssh://git@github.com/ruizmarselo94-wq/inox-ui.git#<sha>`), not by path or local copy. A change gets into `main` as «How a change gets in», below, says; each consumer decides when to move its reference.
 
-**Versión: sube una vez por tanda, no por cambio.** No hay paquete publicado en
-ningún registro y cada consumidor fija Inox UI **por commit SHA**, así que el
-número no resuelve nada: dice qué tanda trae ese commit. Mientras sea `0.x`, una
-tanda con algo incompatible sube el segundo número y las demás, el tercero; el
-`1.0.0` lo decide Marcelo. El número vive en `package.json` y en el CHANGELOG, y
-no se repite en otro archivo: se llegó a tener tres distintos a la vez. Lo que
-entra va a `[Unreleased]`, y al cerrar la tanda esa sección pasa a llevar el
-número y la fecha.
+**Version: it goes up once per batch, not per change.** There is no package
+published in any registry and each consumer pins Inox UI **by commit SHA**, so
+the number resolves nothing: it says which batch that commit brings. While it is
+`0.x`, a batch with something incompatible raises the second number and any
+other, the third; `1.0.0` is Marcelo's decision. The number lives in
+`package.json` and in the CHANGELOG, and is not repeated in any other file: at
+one point there were three different ones at once. What goes in lands in
+`[Unreleased]`, and when the batch closes that section takes the number and the
+date.
 
 ## Backlog
 
-Lo abierto vive en el vault de Lantano, `productos/inox-ui/backlog-inox-ui.md`:
-una lista plana, sin veredicto. El CHANGELOG se queda acá porque lo leen los
-consumidores antes de mover el pin. Cerrar algo es sacarlo del backlog y
-anotarlo en `[Unreleased]`, en el mismo cambio. Lo que pide un consumidor y no
-entra ahora va al backlog, no a un comentario ni a este archivo.
+What is open lives in Lantano's vault, `productos/inox-ui/backlog-inox-ui.md`:
+a flat list, with no verdict. The CHANGELOG stays here because consumers read it
+before moving the pin. Closing something means taking it out of the backlog and
+writing it down in `[Unreleased]`, in the same change. What a consumer asks for
+and does not go in now goes to the backlog, not to a comment nor to this file.
 
-## Cómo entra un cambio
+## How a change gets in
 
-**`main` es lo publicado.** Inox UI no se despliega, así que no tiene
-`production` ni stages: cualquier commit de `main` puede quedar fijado por un
-consumidor en cualquier momento, y uno de ellos corre en producción. Tener una
-sola rama endurece las reglas, no las afloja:
+**`main` is what is published.** Inox UI is not deployed, so it has no
+`production` and no stages: any commit on `main` can be pinned by a consumer at
+any moment, and one of them runs in production. Having a single branch makes the
+rules stricter, not looser:
 
-1. **Nunca directo a `main`.** Rama de tarea `<tipo>/<descripción>` —el tipo
-   del commit, la descripción en inglés—, pull request y CI en verde. La
-   aprobación del mantenedor va en la puerta solo si en el repo escribe
-   código más de una persona: mientras sea uno, el agente mergea en verde y
-   avisa (vault: `convenciones-git`, «La puerta a `main`»). Se mergea **en
-   local** con `git merge --ff-only`: conserva el SHA que se probó y la firma.
-2. **Antes de entrar, se prueba en cada consumidor.** El que pidió el cambio,
-   en su propio PR con el pin apuntando a la rama. El que está en producción,
-   compilado en una copia aparte —sin tocar su repo—: svelte-check y el SCSS
-   de su `main.scss`, primero con su pin actual y después con el nuevo,
-   comparando el CSS que recibiría.
-3. **La historia de `main` no se reescribe nunca.** Un pin es un SHA; si
-   desaparece, la instalación del consumidor deja de resolver. Nada de
-   `--force`, `rebase` ni `reset` sobre `main`.
-4. **Un consumidor fija solo SHAs que están en `main`.** El de una rama vale
-   mientras dura su PR; si la rama se rebasea, el SHA cambia y el pin queda
-   colgado.
-5. **Lo incompatible lleva `!`** en el commit y una entrada en «Al mover el
-   pin» del CHANGELOG: qué tiene que hacer el consumidor y qué pasa si no lo
-   hace.
-6. **Siempre todo arriba.** Ningún trabajo queda solo en el disco: cada commit
-   verificado se sube, y una sesión termina con el árbol limpio y `main` igual
-   a `origin/main`.
+1. **Never straight to `main`.** Task branch `<type>/<description>` —the type is
+   the commit's, the description in English—, pull request and a green CI. The
+   maintainer's approval is part of the gate only if more than one person writes
+   code in the repo: while it is one, the agent merges on green and says so
+   (vault: `convenciones-git`, «La puerta a `main`»). The merge is done
+   **locally** with `git merge --ff-only`: it keeps the SHA that was tested and
+   the signature.
+2. **Before going in, it is tried in every consumer.** The one that asked for the
+   change, in its own PR with the pin pointing at the branch. The one in
+   production, built in a separate copy —without touching its repo—:
+   svelte-check and the SCSS of its `main.scss`, first with its current pin and
+   then with the new one, comparing the CSS it would receive.
+3. **The history of `main` is never rewritten.** A pin is a SHA; if it
+   disappears, the consumer's install stops resolving. No `--force`, `rebase` or
+   `reset` on `main`.
+4. **A consumer pins only SHAs that are on `main`.** One from a branch is good
+   for as long as its PR lasts; if the branch is rebased, the SHA changes and the
+   pin is left dangling.
+5. **Anything incompatible carries a `!`** in the commit and an entry in «Al
+   mover el pin» in the CHANGELOG: what the consumer has to do and what happens
+   if it does not.
+6. **Everything is always pushed.** No work stays only on disk: each verified
+   commit is pushed, and a session ends with a clean tree and `main` equal to
+   `origin/main`.
 
-El porqué de cada regla está en el vault de Lantano, `convenciones-git`,
-«Una librería: Inox UI».
+The why of each rule is in Lantano's vault, `convenciones-git`, «Una librería:
+Inox UI».
 
-## Prefijos
+## Prefixes
 
-- Clases CSS: `ix-*` — ejemplo: `ix-btn`, `ix-page__header`, `ix-grid-stats`
-- Tokens CSS: `--ix-*` — ejemplo: `--ix-sp-4`, `--ix-color-primary`, `--ix-r-md`
-- Inox UI **no define colores**. Los tokens `--ix-color-*` son variables vacías. Cada producto consumidor los llena en su propio archivo de tema.
+- CSS classes: `ix-*` — example: `ix-btn`, `ix-page__header`, `ix-grid-stats`
+- CSS tokens: `--ix-*` — example: `--ix-sp-4`, `--ix-color-primary`, `--ix-r-md`
+- Inox UI **does not define colors**. The `--ix-color-*` tokens are empty variables. Each consuming product fills them in its own theme file.
 
-## Componentes disponibles (31)
+## Available components (31)
 
-**Primitivos** (`src/lib/components/primitives/`):
-- `IxAvatar` — avatar con foto + fallback a inicial, props: `name`, `src?`, `size?` (`sm | md | lg`), `alt?`. Muestra la foto si carga; cae a la inicial sobre gradiente de marca si no hay `src` o la imagen falla (`onerror`)
-- `IxBtn` — botón con variants: `primary | outline | secondary | ghost | danger`, sizes: `sm | md | lg`; `form` para enviar un formulario desde afuera (el pie de un `IxModal`); `loading` mientras lo que hace está en curso: muestra un spinner, no responde y conserva el foco
-- `IxBtnIcon` — botón de solo ícono, props: `title` (a11y), `danger`, `disabled`, `size` (`sm` 24px · `md` 28px · `lg` 32px, la altura de un `IxBtn` sm)
-- `IxBtnOauth` — botón para ingresar con otra cuenta, props: `provider` (`google | github`), `href`, `disabled`
-- `IxBadge` — etiqueta de estado, variants: `ok | warn | err | info | neutral`
-- `IxCard` — contenedor con superficie elevada
-- `IxIcon` — ícono SVG inline del catálogo Lucide, prop: `name`, `size`, `ariaHidden`
-- `IxNotificationBell` — la campana de la barra, con su panel, props: `items` (`AlertItem[]`), `loading`
-- `IxThemePicker` — el botón que recorre los tres temas (claro, oscuro, el del sistema)
-- `IxSpinner` — indicador de carga animado, props: `size` (px), `label` (aria)
-- `IxSkeleton` — una barra de carga con la forma del dato, props: `width`, `height`
-- `IxSkeletonText` — líneas de texto que cargan, para el cuerpo de una tarjeta, props: `lines`, `label`
-- `IxTabs` — pestañas con el patrón de WAI-ARIA (flechas, Inicio y Fin), props: `tabs` (`TabItem[]`), `value` (bindable), `label` (aria), `onchange?`; el panel es el `children`, y el consumidor decide qué va según `value`
+**Primitives** (`src/lib/components/primitives/`):
+- `IxAvatar` — avatar with photo + fallback to an initial, props: `name`, `src?`, `size?` (`sm | md | lg`), `alt?`. Shows the photo if it loads; falls back to the initial over the brand gradient if there is no `src` or the image fails (`onerror`)
+- `IxBtn` — button with variants: `primary | outline | secondary | ghost | danger`, sizes: `sm | md | lg`; `form` to submit a form from outside it (the footer of an `IxModal`); `loading` while what it does is under way: it shows a spinner, does not respond and keeps the focus
+- `IxBtnIcon` — icon-only button, props: `title` (a11y), `danger`, `disabled`, `size` (`sm` 24px · `md` 28px · `lg` 32px, the height of an `IxBtn` sm)
+- `IxBtnOauth` — button to sign in with another account, props: `provider` (`google | github`), `href`, `disabled`
+- `IxBadge` — status label, variants: `ok | warn | err | info | neutral`
+- `IxCard` — container with an elevated surface
+- `IxIcon` — inline SVG icon from the Lucide catalog, props: `name`, `size`, `ariaHidden`
+- `IxNotificationBell` — the bell in the bar, with its panel, props: `items` (`AlertItem[]`), `loading`
+- `IxThemePicker` — the button that cycles through the three themes (light, dark, the system's)
+- `IxSpinner` — animated loading indicator, props: `size` (px), `label` (aria)
+- `IxSkeleton` — a loading bar shaped like the data, props: `width`, `height`
+- `IxSkeletonText` — lines of text that are loading, for the body of a card, props: `lines`, `label`
+- `IxTabs` — tabs with the WAI-ARIA pattern (arrows, Home and End), props: `tabs` (`TabItem[]`), `value` (bindable), `label` (aria), `onchange?`; the panel is the `children`, and the consumer decides what goes in it based on `value`
 
-**Formularios** (`src/lib/components/forms/`):
-- `IxInput` — campo de texto, props: `label`, `type`, `placeholder`, `error`, `disabled`, `required`, `stepper` (− y + en un número), `revealable` (ver la contraseña), `autocapitalize` y `spellcheck` (en un usuario o un código, `none` y `false`)
-- `IxInputTel` — teléfono, que se agrupa mientras se escribe
-- `IxSelect` — selector nativo estilizado
-- `IxToggle` — interruptor booleano
-- `IxToggleRow` — fila con label + descripción + toggle; `error` va debajo de la fila
-- `IxChip` — ficha que se prende y se apaga (`aria-pressed`, tilde al prenderse), props: `pressed` (bindable), `disabled`, `describedby`, `onchange?`; para elegir varias de una lista corta a la vista
-- `IxChoice` — una opción de pocas, a la vista: grupo de radios (WAI-ARIA, flechas, Inicio y Fin) en una grilla de botones del mismo ancho —dos en mitades, tres en tercios, las demás en filas parejas: cuatro que no entran en una van dos y dos—, props: `options` (`{ value, label }[]`), `value` (bindable), `label` (aria), `describedby?`, `onchange?`; `--ix-choice-min` fija el ancho mínimo de un botón (88px)
+**Forms** (`src/lib/components/forms/`):
+- `IxInput` — text field, props: `label`, `type`, `placeholder`, `error`, `disabled`, `required`, `stepper` (− and + on a number), `revealable` (see the password), `autocapitalize` and `spellcheck` (for a username or a code, `none` and `false`)
+- `IxInputTel` — phone number, grouped as it is typed
+- `IxSelect` — styled native select
+- `IxToggle` — boolean switch
+- `IxToggleRow` — row with label + description + toggle; `error` goes below the row
+- `IxChip` — chip that turns on and off (`aria-pressed`, a check mark when on), props: `pressed` (bindable), `disabled`, `describedby`, `onchange?`; to pick several from a short list in plain sight
+- `IxChoice` — one option out of a few, in plain sight: a radio group (WAI-ARIA, arrows, Home and End) in a grid of equal-width buttons —two in halves, three in thirds, the rest in even rows: four that do not fit in one go two and two—, props: `options` (`{ value, label }[]`), `value` (bindable), `label` (aria), `describedby?`, `onchange?`; `--ix-choice-min` sets a button's minimum width (88px)
 
 **Layout** (`src/lib/components/layout/`):
-- `IxShell` — contenedor raíz de la app (sidebar + topbar + contenido)
-- `IxSidebar` — navegación lateral con collapse y drawer mobile
-- `IxTopbar` — barra superior con hamburguesa mobile, menú de usuario y cambio de contexto (`contexts`, `onContextSelect`, `contextLabel`, `contextAction`, `onContextRestore`: los contextos con `inactive` van al pie, con «Reactivar», porque a uno dado de baja no se entra; `places`, `onPlaceSelect`, `placeLabel`: el segundo nivel —sucursal y caja—, una lista agrupada que se abre desde «Sucursal · Caja ⇅»; con dos o más opciones —o con una acción al pie, como «Nueva empresa»— el primer nivel del contexto se vuelve el botón ⇅ que abre la lista; en el celular, un botón de ícono. Los niveles se separan con «·», no con «›»)
+- `IxShell` — the app's root container (sidebar + topbar + content)
+- `IxSidebar` — side navigation with collapse and mobile drawer
+- `IxTopbar` — top bar with mobile hamburger, user menu and context switching (`contexts`, `onContextSelect`, `contextLabel`, `contextAction`, `onContextRestore`: contexts with `inactive` go at the bottom, with «Reactivar», because a deactivated one cannot be entered; `places`, `onPlaceSelect`, `placeLabel`: the second level —branch and register—, a grouped list opened from «Sucursal · Caja ⇅»; with two or more options —or with an action at the bottom, like «Nueva empresa»— the first level of the context becomes the ⇅ button that opens the list; on a phone, an icon button. Levels are separated with «·», not with «›»)
 
-**Datos** (`src/lib/components/data/`):
-- `IxBarChart` — gráfico de barras CSS, props: `bars: {label, value}[]`, `height?`, `formatValue?`, `emptyText?`
-- `IxDataTable` — tabla tipada con columnas configurables, genérico `<T>`
-- `IxSkeletonTable` — una tabla que carga: los encabezados reales y filas esqueleto del mismo alto que las verdaderas, props: `headers`, `rows`, `lines` (2 si la primera columna lleva nombre y una línea debajo), `label`. Con `.ix-appear`, el contenido que la reemplaza entra con un fundido de 120 ms
-- `IxStatCard` — tarjeta de métrica con label, valor, unidad y acento cromático
+**Data** (`src/lib/components/data/`):
+- `IxBarChart` — CSS bar chart, props: `bars: {label, value}[]`, `height?`, `formatValue?`, `emptyText?`
+- `IxDataTable` — typed table with configurable columns, generic `<T>`
+- `IxSkeletonTable` — a table that is loading: the real headers and skeleton rows as tall as the real ones, props: `headers`, `rows`, `lines` (2 if the first column has a name and a line below it), `label`. With `.ix-appear`, the content that replaces it comes in with a 120 ms fade
+- `IxStatCard` — metric card with label, value, unit and chromatic accent
 
 **Feedback**:
-- `IxToast` — notificación flotante individual
-- `IxToastProvider` — contenedor de toasts, debe wrappear la app raíz
-- `IxModal` — un `<dialog>` modal. Cómo entra, se va, reemplaza a otro y se acomoda cuando cambia su contenido está en `src/lib/modal-motion.ts`, una vez para todos: un producto no anima un modal por su cuenta
-- `IxAlert` — el aviso de un formulario o de una pantalla, para lo que no es de un campo; sin `message` no ocupa lugar. `variant="ok"` es lo que salió bien dentro de un `IxModal` que sigue abierto: un toast queda detrás de su velo, y subirlo por encima no sirve —su «×» le llega al modal, que se cierra—
+- `IxToast` — a single floating notification
+- `IxToastProvider` — toast container, must wrap the root app
+- `IxModal` — a modal `<dialog>`. How it comes in, leaves, replaces another one and settles when its content changes is in `src/lib/modal-motion.ts`, once for everyone: a product does not animate a modal on its own
+- `IxAlert` — the notice of a form or a screen, for what does not belong to a field; without `message` it takes no space. `variant="ok"` is for what went well inside an `IxModal` that stays open: a toast ends up behind its backdrop, and raising it above does not work —its «×» reaches the modal, which closes—
 
-## Composables (contexto Svelte)
+## Composables (Svelte context)
 
-- `provideShell(opts)` / `useShell()` — estado del shell (tema, colapsado, drawer mobile)
-- `provideToast()` / `useToast()` — cola de toasts
-- `useForm({ check, explain })` — el estado de un formulario que se valida al guardar: las faltas propias y las del servidor juntas, el foco en la primera, un solo envío a la vez. No usa contexto: uno por formulario. Inox UI muestra la falta, no decide qué es válido; la regla vive en el backend de cada producto (vault: `ingenieria/stacks/formularios.md`)
+- `provideShell(opts)` / `useShell()` — shell state (theme, collapsed, mobile drawer)
+- `provideToast()` / `useToast()` — toast queue
+- `useForm({ check, explain })` — the state of a form validated on save: its own errors and the server's together, focus on the first one, a single submission at a time. It does not use context: one per form. Inox UI shows the error, it does not decide what is valid; the rule lives in each product's backend (vault: `ingenieria/stacks/formularios.md`)
 
-## Clases CSS principales
+## Main CSS classes
 
 ```
-Layout estructural:
+Structural layout:
   ix-shell, ix-main-container, ix-page-slot
   ix-sidebar, ix-sidebar--collapsed, ix-sidebar--mobile-open
   ix-topbar
@@ -126,17 +128,17 @@ Layout estructural:
 
 Grids:
   ix-grid-stats          auto-fill stat cards (min 200px)
-  ix-grid-2              2fr / 1fr contenido + lateral
-  ix-cols + ix-cols-1/2/3/4/auto    columnas explícitas
-  ix-form-grid + ix-form-grid--2/3  formularios en columnas
+  ix-grid-2              2fr / 1fr content + side
+  ix-cols + ix-cols-1/2/3/4/auto    explicit columns
+  ix-form-grid + ix-form-grid--2/3  forms in columns
   ix-toolbar, ix-toolbar--between, ix-toolbar--end
 
-Estados:
-  ix-state               contenedor centrado
-  ix-state--error        variante roja
+States:
+  ix-state               centered container
+  ix-state--error        red variant
   ix-state__icon, ix-state__title, ix-state__text
 
-Componentes CSS:
+CSS components:
   ix-btn, ix-btn--primary/outline/secondary/ghost/danger
   ix-btn--sm/lg, ix-btn--full
   ix-btn-icon, ix-btn-icon--danger
@@ -156,101 +158,103 @@ Componentes CSS:
   ix-skeleton, ix-skeleton--text/circle/rect
 ```
 
-## Tokens estructurales (`style/tokens.scss`)
+## Structural tokens (`style/tokens.scss`)
 
 ```
-Espaciado:  --ix-sp-1/2/3/4/5/6/8/10/12  (4px → 48px)  ← cuánto
-Ritmo:      --ix-gap-inline/item/block/section/zone            ← cuándo
-Radio:      --ix-r-xs/sm/md/lg/xl/full
-Fuentes:    --ix-font-ui, --ix-font-brand, --ix-font-mono
-            (opcionales, con respaldo en mono: --ix-font-input, --ix-font-chrome)
-Tamaños:    --ix-font-size-xs/sm/md/lg/xl/2xl/3xl/4xl
-Sombras:    --ix-shadow-sm/md/lg
+Spacing:    --ix-sp-1/2/3/4/5/6/8/10/12  (4px → 48px)  ← how much
+Rhythm:     --ix-gap-inline/item/block/section/zone            ← when
+Radius:     --ix-r-xs/sm/md/lg/xl/full
+Fonts:      --ix-font-ui, --ix-font-brand, --ix-font-mono
+            (optional, falling back to mono: --ix-font-input, --ix-font-chrome)
+Sizes:      --ix-font-size-xs/sm/md/lg/xl/2xl/3xl/4xl
+Shadows:    --ix-shadow-sm/md/lg
 Z-index:    --ix-z-base/raised/overlay/modal/toast/topbar
-Transición: --ix-t-fast/normal/slow, --ix-ease
-⚠️ **Las fuentes son opt-in, pero `--ix-font-mono` NO es opcional si usás formularios.**
-`_forms.scss` aplica `var(--ix-font-input, var(--ix-font-mono))` a `.ix-input`,
-`.ix-select` y `.ix-textarea` — o sea que, **salvo que el consumidor defina
-`--ix-font-input`, todo campo de formulario sale monoespaciado**. Si no hace
-`@use 'style/fonts/jetbrains-mono'` y no sirve los `.woff2`, la cascada cae al
-`monospace` genérico del sistema, que es la fuente menos controlada del stack:
-Consolas en Windows, DejaVu Sans Mono en Linux, Menlo en macOS.
+Transition: --ix-t-fast/normal/slow, --ix-ease
 
-Eso ya causó un bug real en LDT (2026-08-22): el guion bajo de un usuario como
-`qa_ana` se veía **invisible** en el input, porque cada una de esas fuentes dibuja
-`_` a una altura distinta y algunas lo dejan fuera del área visible del campo.
-Parecía recorte de CSS y no lo era —la caja tiene 28px para 14px de texto—: era una
-fuente que el design system pide y el producto nunca cargó.
-
-La monoespaciada en inputs **es el valor por defecto, y es intencional**: en un
-email o una contraseña, distinguir `l` de `1` y `O` de `0` importa. Un
-consumidor puede apuntar `--ix-font-input` a otra familia —un producto donde
-lo que se escribe son nombres y descripciones, no credenciales—; es su
-decisión, y al tomarla deja la desambiguación para los campos que la
-necesiten, con `.ix-font-mono`.
-
-**`--ix-font-chrome` es lo mismo para el texto de la interfaz** que hoy va en
-mono por estilo y no por necesidad: ítems de navegación, insignias, subtítulo
-de tarjeta, rol del usuario, sección de la paleta. Sin definir, mono.
-
-**Los pesos que se piden tienen que existir como archivo.** Los componentes
-piden 400, 500, 600 y 700. Inter trae 400, 500 y 600; el 700 cae en el 600,
-que es real. Un peso que no existe no falla: el navegador lo fabrica
-engordando el más cercano.
-
-**Regla para el consumidor**: si usás `.ix-input`, cargá `fonts/jetbrains-mono` y
-copiá `assets/fonts/JetBrainsMono-{Regular,Medium}.woff2` a donde sirvas `/fonts/`.
-Con `fonts/inter`, van los **tres**: `Inter-{Regular,Medium,SemiBold}.woff2`.
-
-Colores (vacíos, el consumidor los llena):
+Colors (empty, the consumer fills them):
             --ix-color-primary, --ix-color-primary-hover, --ix-color-primary-text
             --ix-color-accent, --ix-color-secondary, --ix-color-neutral
             --ix-color-bg, --ix-color-surface, --ix-color-surface-alt
             --ix-color-text, --ix-color-text-muted, --ix-color-text-disabled
             --ix-color-border, --ix-color-border-focus
             --ix-color-danger, --ix-color-success, --ix-color-warning, --ix-color-info
-            (y sus variantes -bg, -border, -subtle)
+            (and their -bg, -border, -subtle variants)
 ```
 
-## Cómo agregar un componente nuevo
+⚠️ **Fonts are opt-in, but `--ix-font-mono` is NOT optional if you use forms.**
+`_forms.scss` applies `var(--ix-font-input, var(--ix-font-mono))` to `.ix-input`,
+`.ix-select` and `.ix-textarea` — that is, **unless the consumer defines
+`--ix-font-input`, every form field comes out monospaced**. If it does not
+`@use 'style/fonts/jetbrains-mono'` and does not serve the `.woff2` files, the
+cascade falls to the system's generic `monospace`, which is the least controlled
+font in the stack: Consolas on Windows, DejaVu Sans Mono on Linux, Menlo on
+macOS.
 
-1. **CSS** — crear `style/components/_nombre-componente.scss` con clases `ix-nombre-*`
-2. **Aggregator** — agregar `@forward 'components/nombre-componente'` en `style/components.scss`
-3. **Svelte** — crear `src/lib/components/categoria/IxNombreComponente.svelte` usando runes
-4. **Export** — agregar `export { default as IxNombreComponente } from '...'` en `src/lib/index.ts`
-5. **Catálogo** — agregar demo y código de ejemplo en `web/src/routes/inox-ui/+page.svelte` (Didimio)
+That already caused a real bug in LDT (2026-08-22): the underscore in a username
+like `qa_ana` looked **invisible** in the input, because each of those fonts
+draws `_` at a different height and some leave it outside the field's visible
+area. It looked like CSS clipping and it was not —the box is 28px for 14px of
+text—: it was a font the design system asks for and the product never loaded.
 
-## Cómo agregar un ícono
+Monospace in inputs **is the default, and it is intentional**: in an email or a
+password, telling `l` from `1` and `O` from `0` matters. A consumer can point
+`--ix-font-input` at another family —a product where what gets typed is names
+and descriptions, not credentials—; it is its decision, and in making it, it
+leaves the disambiguation to the fields that need it, with `.ix-font-mono`.
 
-Inox UI usa un catálogo inline de íconos Lucide (licencia ISC). Para agregar uno:
+**`--ix-font-chrome` is the same for the interface text** that today is in mono
+for style and not out of need: navigation items, badges, card subtitle, user
+role, palette section. Undefined, mono.
 
-1. Agregar una entrada al objeto `ICONS` de `src/lib/icons.ts`, con la forma
-   `'nombre-kebab': ['<markup interno del SVG>', 'Etiqueta en español']`. El
-   markup admite `<path>`, `<circle>`, `<polyline>` y `<line>` (ver `user-cog`),
-   no solo paths. **No** hay que tocar ningún tipo: `ICONS` es
-   `Record<string, [string, string]>` y `ICON_NAMES` se deriva de `Object.keys`,
-   así que el ícono queda disponible solo.
-2. Agregar una demo en la sección "Íconos" del catálogo `/inox-ui`
+**The weights requested have to exist as files.** The components ask for 400,
+500, 600 and 700. Inter brings 400, 500 and 600; 700 falls to 600, which is
+real. A weight that does not exist does not fail: the browser fabricates it by
+thickening the closest one.
 
-Los íconos se renderizan via `IxIcon` con `name="nombre-del-icono"` — nunca como archivos SVG externos.
+**Rule for the consumer**: if you use `.ix-input`, load `fonts/jetbrains-mono`
+and copy `assets/fonts/JetBrainsMono-{Regular,Medium}.woff2` to wherever you
+serve `/fonts/`. With `fonts/inter`, all **three** go:
+`Inter-{Regular,Medium,SemiBold}.woff2`.
 
-## Regla crítica de universalidad
+## How to add a new component
 
-La capa CSS de Inox UI **no debe asumir nada del framework**. No usar:
-- Sintaxis Svelte en archivos `.scss`
-- Variables JS/TS en tokens
-- `@layer` que rompa la cascada del consumidor
+1. **CSS** — create `style/components/_component-name.scss` with classes `ix-name-*`
+2. **Aggregator** — add `@forward 'components/component-name'` in `style/components.scss`
+3. **Svelte** — create `src/lib/components/category/IxComponentName.svelte` using runes
+4. **Export** — add `export { default as IxComponentName } from '...'` in `src/lib/index.ts`
+5. **Catalog** — add a demo and sample code in `web/src/routes/inox-ui/+page.svelte` (Didimio)
 
-Si una clase necesita comportamiento JS (modal open/close, drawer, toast queue), el CSS define la presentación y el componente Svelte gestiona el estado.
+## How to add an icon
 
-## Accesibilidad (WCAG AA mínimo)
+Inox UI uses an inline catalog of Lucide icons (ISC license). To add one:
 
-- Todo elemento interactivo tiene `aria-label` o texto visible
-- Contraste mínimo 4.5:1 para texto normal, 3:1 para elementos UI y texto grande
-- Focus ring visible en todos los interactivos (`--ix-focus-ring`)
-- Roles ARIA correctos en modales (`role="dialog"`, `aria-modal="true"`)
-- Imágenes decorativas: `aria-hidden="true"` o `alt=""`
-- Responsive mobile-first — sin romper en viewport estrecho
+1. Add an entry to the `ICONS` object in `src/lib/icons.ts`, shaped like
+   `'kebab-name': ['<inner SVG markup>', 'Etiqueta en español']`: the label is
+   user-facing, so it is in Spanish. The markup accepts `<path>`, `<circle>`,
+   `<polyline>` and `<line>` (see `user-cog`), not only paths. **No** type has to
+   be touched: `ICONS` is `Record<string, [string, string]>` and `ICON_NAMES` is
+   derived from `Object.keys`, so the icon becomes available on its own.
+2. Add a demo in the «Íconos» section of the `/inox-ui` catalog
+
+Icons are rendered via `IxIcon` with `name="icon-name"` — never as external SVG files.
+
+## Critical rule of universality
+
+Inox UI's CSS layer **must not assume anything about the framework**. Do not use:
+- Svelte syntax in `.scss` files
+- JS/TS variables in tokens
+- An `@layer` that breaks the consumer's cascade
+
+If a class needs JS behavior (modal open/close, drawer, toast queue), the CSS defines the presentation and the Svelte component manages the state.
+
+## Accessibility (WCAG AA minimum)
+
+- Every interactive element has an `aria-label` or visible text
+- Minimum contrast 4.5:1 for normal text, 3:1 for UI elements and large text
+- Focus ring visible on everything interactive (`--ix-focus-ring`)
+- Correct ARIA roles in modals (`role="dialog"`, `aria-modal="true"`)
+- Decorative images: `aria-hidden="true"` or `alt=""`
+- Responsive mobile-first — nothing breaks in a narrow viewport
 
 ## Third-party skills
 
