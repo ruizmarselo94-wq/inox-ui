@@ -10,8 +10,9 @@ commit — no hay paquete npm publicado todavía.
 
 - Prefijo de clases CSS: `ix-`
 - Prefijo de tokens CSS: `--ix-`
-- Versión: **`0.1.0` fija** — los consumidores fijan por commit SHA, así que el
-  número no resuelve nada. No se bumpea. Ver "Distribución y versioning".
+- Versión: la de `package.json`. Sube una vez por tanda; los consumidores fijan
+  por commit SHA. Ver "Distribución y versioning".
+- Requiere **Svelte 5.20** y **SvelteKit 2.12** o más nuevos (la capa CSS, nada).
 
 ---
 
@@ -78,11 +79,12 @@ style/
 ├── components/          # un parcial por componente, importable suelto
 │   ├── _reset.scss      _shell.scss      _sidebar.scss    _topbar.scss
 │   ├── _layout.scss     _page.scss       _grid.scss       _card.scss
-│   ├── _btn.scss        _btn-oauth.scss  _badge.scss      _flag.scss
-│   ├── _forms.scss      _toggle.scss     _table.scss      _stat-card.scss
+│   ├── _btn.scss        _btn-oauth.scss  _badge.scss      _link.scss
+│   ├── _forms.scss      _toggle.scss     _chip.scss       _choice.scss
+│   ├── _table.scss      _stat-card.scss  _tabs.scss       _divider.scss
 │   ├── _spinner.scss    _skeleton.scss   _avatar.scss     _modal.scss
-│   ├── _toast.scss      _states.scss     _notification-bell.scss
-│   ├── _icon-box.scss
+│   ├── _toast.scss      _alert.scss      _states.scss     _auth.scss
+│   └── _icon-box.scss   _notification-bell.scss
 ├── themes/              # temas universales opt-in
 │   ├── _theme-neutral.scss # grises minimalistas, sin color de marca
 │   └── _theme-dark.scss    # dark mode universal
@@ -97,18 +99,18 @@ Cada proyecto puede ignorar los temas de `themes/` y proveer el suyo (Didimio us
 
 ---
 
-## Componentes Svelte (25)
+## Componentes Svelte (31)
 
 Todos se importan desde la raíz del paquete (`@lantano/inox-ui`) y son componentes
 Svelte 5. Detalle de props en el catálogo en vivo `/inox-ui` y en `CHANGELOG.md`.
 
 | Categoría | Componentes |
 |---|---|
-| **Primitivos** | `IxAvatar`, `IxBadge`, `IxBtn`, `IxBtnIcon`, `IxBtnOauth`, `IxCard`, `IxIcon`, `IxModal`, `IxNotificationBell`, `IxSpinner`, `IxThemePicker` |
+| **Primitivos** | `IxAvatar`, `IxBadge`, `IxBtn`, `IxBtnIcon`, `IxBtnOauth`, `IxCard`, `IxIcon`, `IxModal`, `IxNotificationBell`, `IxSkeleton`, `IxSkeletonText`, `IxSpinner`, `IxTabs`, `IxThemePicker` |
 | **Formularios** | `IxInput`, `IxInputTel`, `IxSelect`, `IxToggle`, `IxToggleRow`, `IxChip`, `IxChoice` |
 | **Layout** | `IxShell`, `IxSidebar`, `IxTopbar` |
-| **Datos** | `IxBarChart`, `IxDataTable`, `IxStatCard` |
-| **Feedback** | `IxToast`, `IxToastProvider` |
+| **Datos** | `IxBarChart`, `IxDataTable`, `IxSkeletonTable`, `IxStatCard` |
+| **Feedback** | `IxAlert`, `IxToast`, `IxToastProvider` |
 
 **Composables y contextos:**
 - `provideShell()` / `useShell()` → `ShellContext` (tema, layout, colapso sidebar,
@@ -151,6 +153,8 @@ props extra.
 
 Variantes: `primary | outline | secondary | ghost | danger`. Tamaños:
 `sm | md | lg` (default `md`). El contenido se alinea vía `inline-flex` con `gap`.
+`loading` muestra un spinner y no responde mientras lo que hace está en curso, sin
+perder el foco.
 
 ---
 
@@ -272,11 +276,10 @@ Svelte gestiona el estado.
   La versión del `package.json` es **informativa**: los consumidores pinean
   por commit SHA, así que describe el estado de la librería, no controla la
   resolución.
-- **Versionado** — se queda en **`0.1.0`**. Como no hay paquete publicado y
-  cada consumidor fija por commit SHA, el número describe pero no controla:
-  bumpearlo simulaba releases que nunca ocurrieron. Lo que entra va a
-  `[Unreleased]` del CHANGELOG. El primer número real llega el día que Inox UI
-  se publique en un registro; ahí arranca SemVer de verdad.
+- **Versionado** — sube una vez por tanda. Mientras sea `0.x`, una tanda con algo
+  incompatible sube el segundo número y las demás, el tercero. Lo que entra va a
+  `[Unreleased]` del CHANGELOG, y al cerrar la tanda esa sección lleva el número
+  y la fecha. Antes de mover el pin se lee su «Al mover el pin».
 - **Futuro** — eventual publicación en un registro npm, si Lantano decide
   abrirlo. Decisión de negocio, sin fecha.
 

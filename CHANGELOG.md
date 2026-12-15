@@ -3,16 +3,15 @@
 Formato: [Keep a Changelog](https://keepachangelog.com/es/1.0.0/).
 Versionado: [Semantic Versioning](https://semver.org/).
 
-**Inox UI permanece en `0.1.0`.** No hay paquete publicado en ningún registro:
-cada consumidor la fija **por commit SHA**, así que el número de versión no
-resuelve nada — describe, no controla. Numerar releases que nunca se publicaron
-solo creaba la ilusión de un ciclo que no existe, y de hecho llegó a haber tres
-números distintos a la vez (`package.json` 0.1.17, este archivo 0.1.5,
-`CLAUDE.md` 0.1.2) porque ninguno significaba nada.
+**El número sube una vez por tanda, y el pin sigue siendo el SHA.** No hay
+paquete publicado en ningún registro: cada consumidor fija un commit de `main`,
+así que la versión no resuelve nada. Dice, de un vistazo, qué tanda trae ese
+commit y si hay algo que hacer al mover el pin. Vive en `package.json` y acá, y
+en ningún otro lado: llegó a haber tres números distintos a la vez.
 
-Todo lo que entra desde entonces se acumula en `[Unreleased]`. El primer número
-real se asigna el día que Inox UI se publique en un registro; ahí empieza SemVer
-de verdad.
+Mientras sea `0.x`, lo incompatible sube el segundo número y lo demás, el
+tercero. El `1.0.0` es decir que la API está lista y se sostiene: es una
+decisión, no una cuenta.
 
 ---
 
@@ -20,11 +19,54 @@ de verdad.
 
 Llega a cada consumidor cuando mueve su pin, no antes.
 
+## [0.2.0] — 2026-12-15
+
 ### Al mover el pin
 
 Lo que tiene que hacer un consumidor que trae estos cambios, y qué pasa si no
-lo hace. Verificado el 2026-10-13 contra un consumidor fijado cinco commits
-atrás: compila sin errores y su CSS solo suma reglas.
+lo hace.
+
+**Si tu pin ya es `2826228`**, esto es todo. Probado el 2026-12-15 en copias de
+Didimio, LDT y Neodimio: los tres compilan sin tocar nada, y el catálogo de
+Didimio se ve igual salvo lo que dice acá.
+
+- **⚠️ Hace falta Svelte 5.20 y SvelteKit 2.12, como mínimo.** Los ids salen de
+  `$props.id()` y la ruta, de `$app/state`. Con menos, no compila. Los tres
+  productos ya están por encima.
+- **⚠️ Los botones − y + de `IxInput stepper` entregan un número**, igual que
+  si se lo escribe, y disparan `oninput` y `onchange`. Antes entregaban un
+  texto y no avisaban. Si tu código comparaba ese valor con un texto
+  (`=== '3'`) o llamaba a `.trim()`, convertilo con `Number()` o `String()`.
+- **⚠️ Solo un aviso de error lleva `role="alert"`.** Los demás se anuncian
+  desde su contenedor, que es una región llamada «Avisos». Una prueba que
+  buscaba un aviso de éxito por ese rol deja de encontrarlo: se busca adentro
+  de `.ix-toast-container`.
+- **«Mostrar contraseña» entra en el recorrido del Tab.** Una prueba que pasaba
+  con un Tab de la contraseña al botón de ingresar ahora cae en el ojo. Enter
+  sigue enviando.
+- **`IxShell` lleva cada pantalla nueva arriba, y al volver la deja donde
+  estaba.** Si lo hacías a mano sobre `.ix-page-slot`, sacalo: quedan los dos.
+- **Lo que dibuja el navegador sigue a `data-theme`** —la lista de un
+  `<select>`, el calendario de una fecha—: en oscuro, sale oscuro. Si tu tema
+  ya declara `color-scheme`, gana el tuyo. Un `<iframe>` sin fondo propio
+  sobre una pantalla oscura pasa a verse blanco: dale el suyo.
+- **Las barras de desplazamiento se ven.** Van en
+  `--ix-color-border-interactive-strong`; si no lo definís, en
+  `--ix-color-border-strong`.
+- **Un spinner adentro de un `.ix-btn` toma el color del texto del botón.** Si
+  lo corregías en tu CSS, ya no hace falta.
+- **Un token opcional que no definís ahora sí cae en su respaldo.** Sin
+  `--ix-color-surface-chrome`, la barra y el menú quedaban transparentes;
+  ahora van en `--ix-color-surface`. Quien los define no ve ningún cambio.
+- **Los temas incluidos cambian de color**, para llegar a AA: las letras sobre
+  el primario y el acento del oscuro pasan a oscuras, y la advertencia del
+  neutral es más oscura. Un producto con tema propio no tiene nada que hacer.
+- **Los ids que se generan solos cambiaron de forma**, y ahora son los mismos
+  en el servidor y en el navegador. Si apuntabas a uno, pasale tu `id`.
+
+**Si tu pin es más viejo**, además lo que sigue. Verificado el 2026-10-13
+contra un consumidor fijado cinco commits atrás: compila sin errores y su CSS
+solo suma reglas.
 
 - **Copiar los cinco `.woff2` de Inter y JetBrains Mono** a donde sirva
   `/fonts/`, incluido el nuevo `Inter-SemiBold.woff2`. Sin ese archivo, la
@@ -67,6 +109,18 @@ atrás: compila sin errores y su CSS solo suma reglas.
   por clase en todo el documento puede encontrarlo dos veces en ese rato.
 
 ### Added
+- **`IxBtn loading`**: lo que hace el botón está en curso. Muestra un spinner en
+  el color de su texto y no responde, pero no se deshabilita: un botón
+  deshabilitado pierde el foco, y quien usa el teclado quedaba al principio de
+  la página. El ejemplo de `useForm` ya la usaba, y no existía.
+- **`IxInput autocapitalize` y `spellcheck`**: para un usuario, un documento o
+  un código, donde la mayúscula que pone sola el teclado del celular y el
+  corrector cambian lo que se escribió. En una contraseña van siempre
+  apagados: al mostrarla es un campo de texto más, y hay correctores que
+  mandan lo escrito a un servidor.
+- **`DataColumn cell`**, en el tipo que se exporta: `IxDataTable` ya lo aceptaba
+  y quien tipaba sus columnas con `DataColumn` no podía usarlo. El tipo avisa
+  además que `render` es HTML sin escapar.
 - **El movimiento de los modales, en un solo lugar** (`modal-motion.ts`), para
   todos y sin que quien los usa haga nada:
   - **Al cerrarse se va**, él y su fondo, en vez de desaparecer de golpe. No
@@ -231,6 +285,62 @@ atrás: compila sin errores y su CSS solo suma reglas.
   no elige por el producto: le da el control.
 
 ### Fixed
+- **Elegir texto en un `IxModal` y soltar afuera ya no lo cierra.** Arrastrar
+  para seleccionar lo de un campo y soltar el mouse sobre el velo contaba como
+  un toque en el velo, y se perdía el formulario con todo lo escrito. Ahora el
+  toque tiene que haber empezado ahí. Lo mismo en la búsqueda rápida.
+- **Un `IxModal` dice su título al abrirse**: el diálogo no tenía nombre para un
+  lector de pantalla.
+- **La pantalla nueva empieza arriba.** En `IxShell` lo que se desplaza es una
+  caja y no la ventana, así que SvelteKit no la acomodaba: después de bajar en
+  una lista, la pantalla siguiente aparecía por la mitad. Al volver queda donde
+  estaba, y cambiar un filtro en la dirección no la mueve.
+- **El menú cerrado del celular ya no se recorre a ciegas.** Estaba fuera de la
+  pantalla pero seguía en el Tab y para un lector. Con Esc se cierra y el foco
+  vuelve al ≡.
+- **Con `layout="topbar"`, el ≡ del celular abre el menú.** Oscurecía la pantalla
+  y no mostraba nada.
+- **El menú marca una sola pantalla**: «/users» se marcaba también en
+  «/users-groups». Y lo dice (`aria-current`), no solo lo pinta.
+- **La búsqueda rápida encuentra sin tildes** —«categorias» da «Categorías»—;
+  con las flechas, la elegida se trae a la vista en vez de seguir bajando a
+  ciegas, y un lector de pantalla la nombra. Con Ctrl, ⌘ o Mayús un resultado
+  se abre aparte, como cualquier enlace; también los de la campana.
+- **La foto del usuario en la barra cae a la inicial si no carga.** Dibujaba su
+  propia imagen; ahora es un `IxAvatar`.
+- **La campana se cierra con Esc**, y mientras carga muestra un spinner: pedía un
+  ícono `loader` quieto.
+- **Un aviso no se va mientras se lo lee.** Con el mouse encima o el foco adentro
+  espera; al salir, vuelve a tener sus cuatro segundos. La × mide 24 px, el
+  mínimo para tocarla, y en un celular un aviso largo ya no llega al borde.
+- **Los botones − y + de un número avisan** con los mismos eventos que teclear,
+  así `useForm` quita la falta del servidor; 0,1 + 0,2 da 0,3, y con el campo
+  vacío y un mínimo, el − ya no queda trabado.
+- **`IxSelect` ata su error y su ayuda al campo** con `aria-describedby`, como
+  `IxInput`.
+- **Los ids son los mismos en el servidor y en el navegador.** Salían de
+  `Math.random()`: en una página hecha en el servidor, cada campo cambiaba de
+  id al cargar el JavaScript.
+- **Un respaldo de token que no entraba nunca.** `tokens.scss` declaraba vacíos
+  `--ix-color-surface-chrome`, `--ix-color-border-interactive`, su `-strong` y
+  `--ix-color-danger-border-interactive`, y una variable declarada sin valor
+  está definida: `var(--x, respaldo)` usaba el vacío. Quedan documentados en
+  un comentario, sin declarar.
+- **Los dos temas incluidos llegan a 4.5:1 en todos sus textos.** Del oscuro, las
+  letras sobre el primario daban 2.74:1 y sobre el acento 2.49:1; del neutral,
+  la advertencia daba 3.67:1 y el rótulo de un botón fantasma desaparecía al
+  apuntarlo.
+- **El número de la campana se lee en un tema oscuro**: era blanco fijo sobre un
+  rojo que ahí es claro. Usa `--ix-color-primary-text`.
+- **Un enlace deshabilitado (`IxBtn href disabled`) se ve deshabilitado.** Es un
+  `<span>`, y el estilo solo miraba `:disabled`.
+- **Con contraste alto en el sistema se ve dónde se está**: el ítem del menú, la
+  pestaña, la opción elegida y el interruptor se marcaban solo con fondos, que
+  en ese modo se borran.
+- **`prefers-reduced-motion` también en el menú del celular y en los avisos.**
+- **La × de un `IxModal` se toca en 44 px**, y un interruptor, en 24. Se ven
+  del mismo tamaño.
+- **«Buscar…» sale en la fuente de la interfaz**: un `<button>` no la hereda.
 - **El avatar y el botón de GitHub se leen también en un tema oscuro.** La
   inicial del avatar usaba el texto inverso y ahora usa
   `--ix-color-primary-text`, el rol del texto sobre la marca: si el tema oscuro
@@ -333,6 +443,16 @@ fondo claro y dio 2.90:1 — por debajo del 3:1 de WCAG 1.4.11. Con el anillo
 heredado ese componente no habría tenido motivo para declarar foco.
 
 ### Changed
+- **⚠️ Mínimos: Svelte 5.20 y SvelteKit 2.12**, por `$props.id()` y `$app/state`.
+- **«Mostrar contraseña» se alcanza con el Tab.** Estaba salteado, y quien no usa
+  el mouse no podía ver lo que escribió.
+- **`.ix-chip`, `.ix-choice` y la marca del menú heredan el anillo de foco**, en
+  vez de dibujar el suyo. En las pestañas y la barra, que lo llevan hacia
+  adentro, usa `--ix-color-border-focus`.
+- **El velo de la búsqueda rápida es `--ix-color-backdrop`**, el de los modales:
+  era un negro fijo.
+- **Una línea centrada de `.ix-state` se parte pareja** (`text-wrap: balance`),
+  sin una palabra suelta abajo.
 - **El botón del menú mide 32 px, con el ícono de 20**, a la altura del
   buscador de al lado; a 28 con 16 se veía chico, y a 18 el cambio no se notaba
   —el dibujo del ≡ ocupa dos tercios de su caja—. En el celular sigue en 44. Con

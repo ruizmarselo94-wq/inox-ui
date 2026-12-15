@@ -9,13 +9,14 @@ Design system de Lantano. Dos capas completamente independientes:
 
 **La fuente canónica es este repo Git** (`github.com/ruizmarselo94-wq/inox-ui`). No existe un paquete npm publicado aún — los consumidores lo agregan como dependencia Git fijada a un commit (ej. `git+ssh://git@github.com/ruizmarselo94-wq/inox-ui.git#<sha>`), no por path ni copia local. Un cambio entra a `main` como dice «Cómo entra un cambio», abajo; cada consumidor decide cuándo mover su referencia.
 
-**Versión: `0.1.0`, y ahí se queda.** No hay paquete publicado en ningún
-registro y cada consumidor fija Inox UI **por commit SHA**, así que el número no
-resuelve nada. Numerar releases que nunca se publicaron creaba un ciclo
-imaginario: se llegó a tener tres números distintos a la vez (`package.json`
-0.1.17, `CHANGELOG.md` 0.1.5, este archivo 0.1.2). **No bumpear la versión.**
-Lo que entra va a `[Unreleased]` del CHANGELOG. El primer número real se asigna
-el día que se publique en un registro.
+**Versión: sube una vez por tanda, no por cambio.** No hay paquete publicado en
+ningún registro y cada consumidor fija Inox UI **por commit SHA**, así que el
+número no resuelve nada: dice qué tanda trae ese commit. Mientras sea `0.x`, una
+tanda con algo incompatible sube el segundo número y las demás, el tercero; el
+`1.0.0` lo decide Marcelo. El número vive en `package.json` y en el CHANGELOG, y
+no se repite en otro archivo: se llegó a tener tres distintos a la vez. Lo que
+entra va a `[Unreleased]`, y al cerrar la tanda esa sección pasa a llevar el
+número y la fecha.
 
 ## Backlog
 
@@ -65,22 +66,26 @@ El porqué de cada regla está en el vault de Lantano, `convenciones-git`,
 - Tokens CSS: `--ix-*` — ejemplo: `--ix-sp-4`, `--ix-color-primary`, `--ix-r-md`
 - Inox UI **no define colores**. Los tokens `--ix-color-*` son variables vacías. Cada producto consumidor los llena en su propio archivo de tema.
 
-## Componentes disponibles (20)
+## Componentes disponibles (31)
 
 **Primitivos** (`src/lib/components/primitives/`):
 - `IxAvatar` — avatar con foto + fallback a inicial, props: `name`, `src?`, `size?` (`sm | md | lg`), `alt?`. Muestra la foto si carga; cae a la inicial sobre gradiente de marca si no hay `src` o la imagen falla (`onerror`)
-- `IxBtn` — botón con variants: `primary | outline | secondary | ghost | danger`, sizes: `sm | md | lg`; `form` para enviar un formulario desde afuera (el pie de un `IxModal`)
+- `IxBtn` — botón con variants: `primary | outline | secondary | ghost | danger`, sizes: `sm | md | lg`; `form` para enviar un formulario desde afuera (el pie de un `IxModal`); `loading` mientras lo que hace está en curso: muestra un spinner, no responde y conserva el foco
 - `IxBtnIcon` — botón de solo ícono, props: `title` (a11y), `danger`, `disabled`, `size` (`sm` 24px · `md` 28px · `lg` 32px, la altura de un `IxBtn` sm)
+- `IxBtnOauth` — botón para ingresar con otra cuenta, props: `provider` (`google | github`), `href`, `disabled`
 - `IxBadge` — etiqueta de estado, variants: `ok | warn | err | info | neutral`
 - `IxCard` — contenedor con superficie elevada
 - `IxIcon` — ícono SVG inline del catálogo Lucide, prop: `name`, `size`, `ariaHidden`
+- `IxNotificationBell` — la campana de la barra, con su panel, props: `items` (`AlertItem[]`), `loading`
+- `IxThemePicker` — el botón que recorre los tres temas (claro, oscuro, el del sistema)
 - `IxSpinner` — indicador de carga animado, props: `size` (px), `label` (aria)
 - `IxSkeleton` — una barra de carga con la forma del dato, props: `width`, `height`
 - `IxSkeletonText` — líneas de texto que cargan, para el cuerpo de una tarjeta, props: `lines`, `label`
 - `IxTabs` — pestañas con el patrón de WAI-ARIA (flechas, Inicio y Fin), props: `tabs` (`TabItem[]`), `value` (bindable), `label` (aria), `onchange?`; el panel es el `children`, y el consumidor decide qué va según `value`
 
 **Formularios** (`src/lib/components/forms/`):
-- `IxInput` — campo de texto, props: `label`, `type`, `placeholder`, `error`, `disabled`, `required`
+- `IxInput` — campo de texto, props: `label`, `type`, `placeholder`, `error`, `disabled`, `required`, `stepper` (− y + en un número), `revealable` (ver la contraseña), `autocapitalize` y `spellcheck` (en un usuario o un código, `none` y `false`)
+- `IxInputTel` — teléfono, que se agrupa mientras se escribe
 - `IxSelect` — selector nativo estilizado
 - `IxToggle` — interruptor booleano
 - `IxToggleRow` — fila con label + descripción + toggle; `error` va debajo de la fila

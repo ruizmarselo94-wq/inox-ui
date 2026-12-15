@@ -55,7 +55,8 @@ Están acá porque volvieron a aparecer más de una vez.
   existen **vacíos**; el consumidor los llena en su tema. Nunca poner un color
   ahí.
 - **Un token nuevo que un componente ya existente va a consumir se agrega con
-  fallback:**
+  fallback, y no se declara en `tokens.scss`**: declarado vacío está definido, y
+  el fallback no entra nunca. Se documenta ahí en un comentario.
 
   ```scss
   background: var(--ix-color-surface-chrome, var(--ix-color-surface));
@@ -101,9 +102,11 @@ tenga que volver a resolverlo.
 
 ## Versionado
 
-**No se bumpea.** Inox UI se queda en `0.1.0`: no hay paquete publicado y cada
-consumidor la fija por commit SHA, así que el número describe pero no controla.
-Lo que entra va a `[Unreleased]`.
+**Una vez por tanda, no por cambio.** No hay paquete publicado y cada consumidor
+la fija por commit SHA, así que el número describe pero no controla. Lo que
+entra va a `[Unreleased]`; al cerrar la tanda, esa sección lleva el número y la
+fecha, y `package.json` el mismo. Mientras sea `0.x`, algo incompatible sube el
+segundo número —y va en «Al mover el pin»—; lo demás, el tercero.
 
 ## Antes de pushear
 

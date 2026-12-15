@@ -1,6 +1,6 @@
 {
   "name": "@lantano/inox-ui",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "Design system de Lantano — tokens CSS universales + componentes Svelte",
   "license": "UNLICENSED",
   "private": true,
