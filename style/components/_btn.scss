@@ -38,7 +38,15 @@
   line-height: 1;
   vertical-align: middle;
 
-  &:disabled { opacity: 0.45; cursor: not-allowed; pointer-events: none; }
+  // `aria-disabled` es el enlace deshabilitado de IxBtn, que es un <span>:
+  // `:disabled` no lo alcanza, y se veía igual que uno que anda.
+  &:disabled,
+  &[aria-disabled='true'] { opacity: 0.45; cursor: not-allowed; pointer-events: none; }
+  &[aria-busy='true'] { cursor: progress; }
+
+  // Adentro de un botón el spinner toma el color de su texto: el arco va en el
+  // color primario, y sobre un botón primario no se distinguía.
+  .ix-spinner__ring { border-color: currentColor; border-top-color: transparent; }
 }
 // --sm: tamaño compacto para topbars/toolbars de escritorio donde
 // 44px es demasiado. Override explícito a 32px — no apto para

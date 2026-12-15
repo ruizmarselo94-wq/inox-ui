@@ -1,12 +1,19 @@
 <script lang="ts">
   import type { Snippet } from 'svelte';
   import type { BtnVariant, BtnSize } from '../../types.js';
+  import IxSpinner from './IxSpinner.svelte';
 
   interface Props {
     variant?: BtnVariant;
     size?: BtnSize;
     full?: boolean;
     disabled?: boolean;
+    /**
+     * Lo que hace está en curso: muestra un spinner y no responde. No se
+     * deshabilita a propósito —un botón deshabilitado pierde el foco, y quien
+     * usa el teclado queda al principio de la página—. Solo el `<button>`.
+     */
+    loading?: boolean;
     /** Solo aplica al `<button>`; con `href` no tiene sentido. */
     type?: 'button' | 'submit' | 'reset';
     /**
@@ -43,6 +50,7 @@
     size = 'md',
     full = false,
     disabled = false,
+    loading = false,
     type = 'button',
     form,
     href,
@@ -50,6 +58,11 @@
     onclick,
     children,
   }: Props = $props();
+
+  function handleClick(e: MouseEvent) {
+    if (loading) e.preventDefault();
+    else onclick?.(e);
+  }
 
   const cls = $derived(
     ['ix-btn', `ix-btn--${variant}`, `ix-btn--${size}`, full ? 'ix-btn--full' : '', extraClass]
@@ -72,7 +85,8 @@
     {@render children()}
   </span>
 {:else}
-  <button class={cls} {type} {form} {disabled} {onclick}>
+  <button class={cls} {type} {form} {disabled} aria-busy={loading ? 'true' : undefined} onclick={handleClick}>
+    {#if loading}<span aria-hidden="true"><IxSpinner size={14} /></span>{/if}
     {@render children()}
   </button>
 {/if}
