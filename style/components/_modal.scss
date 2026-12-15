@@ -219,6 +219,7 @@ html:has(dialog:modal) {
 
 // Botón cerrar del header (el header usa space-between: título ↔ cerrar).
 .ix-modal__close {
+  position: relative;
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -236,4 +237,6 @@ html:has(dialog:modal) {
   @media (hover: hover) { &:hover { background: var(--ix-color-surface-alt); color: var(--ix-color-text); } }
   &:active { background: var(--ix-color-surface-alt); color: var(--ix-color-text); }
 
+  // Se ve de 32 px y se toca en 44, dentro del relleno del encabezado.
+  &::after { content: ''; position: absolute; inset: -6px; }
 }

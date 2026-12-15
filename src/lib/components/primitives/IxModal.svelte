@@ -27,6 +27,7 @@
     footer,
   }: Props = $props();
 
+  const uid = $props.id();
   let dialog = $state<HTMLDialogElement>();
 
   // <dialog> nativo: showModal() da top-layer, focus-trap, Esc y ::backdrop
@@ -61,9 +62,16 @@
   }
 
   // Cerrar al clic en el backdrop: un clic sobre ::backdrop tiene el propio
-  // <dialog> como target (el contenido interno no).
+  // <dialog> como target (el contenido interno no). Tiene que haber empezado
+  // ahí: el `click` llega a lo que tienen en común donde se apretó y donde se
+  // soltó, así que elegir el texto de un campo y soltar afuera también llegaba
+  // al <dialog>, y cerraba el formulario con todo lo escrito.
+  let pressedOutside = false;
+  function handlePointerDown(e: PointerEvent) {
+    pressedOutside = e.target === dialog;
+  }
   function handleClick(e: MouseEvent) {
-    if (e.target === dialog) open = false;
+    if (pressedOutside && e.target === dialog) open = false;
   }
 
   const cls = $derived(
@@ -76,13 +84,15 @@
 <dialog
   bind:this={dialog}
   class={cls}
+  aria-labelledby={title ? `${uid}-title` : undefined}
   oncancel={handleCancel}
   onclose={handleClose}
+  onpointerdown={handlePointerDown}
   onclick={handleClick}
 >
   {#if title}
     <div class="ix-modal__header">
-      <h2 class="ix-modal__title">{title}</h2>
+      <h2 class="ix-modal__title" id="{uid}-title">{title}</h2>
       <button
         type="button"
         class="ix-modal__close"
