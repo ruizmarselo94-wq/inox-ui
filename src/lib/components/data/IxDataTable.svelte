@@ -1,18 +1,10 @@
 <script lang="ts" generics="T extends Record<string, unknown>">
-  import type { Snippet } from 'svelte';
+  import type { DataColumn } from '../../types.js';
   import IxSpinner from '../primitives/IxSpinner.svelte';
-
-  interface Column {
-    header: string;
-    key: keyof T & string;
-    class?: string;
-    cell?: Snippet<[T]>;
-    render?: (row: T) => string;
-  }
 
   interface Props {
     data: T[];
-    columns: Column[];
+    columns: DataColumn<T>[];
     loading?: boolean;
     mensajeVacio?: string;
     class?: string;

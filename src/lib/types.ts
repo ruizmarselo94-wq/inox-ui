@@ -1,3 +1,5 @@
+import type { Snippet } from 'svelte';
+
 export type Theme = 'light' | 'dark' | 'system';
 export type LayoutMode = 'sidebar' | 'topbar';
 export type BadgeVariant = 'ok' | 'warn' | 'err' | 'info' | 'neutral';
@@ -27,15 +29,15 @@ export interface UserProfile {
   registerName?: string | null;
 }
 
-/** Una de las opciones a las que se puede pasar desde el contexto operativo
- *  de la barra —en un producto con varias empresas, cada una—. `current` marca
- *  aquella en la que se está. */
 /** Una pestaña de `IxTabs`: `key` es lo que vale cuando está elegida. */
 export interface TabItem {
   key:   string;
   label: string;
 }
 
+/** Una de las opciones a las que se puede pasar desde el contexto operativo
+ *  de la barra —en un producto con varias empresas, cada una—. `current` marca
+ *  aquella en la que se está. */
 export interface ContextOption {
   key:      string;
   label:    string;
@@ -56,6 +58,10 @@ export interface DataColumn<T> {
   header: string;
   key: keyof T & string;
   class?: string;
+  /** Lo que va en la celda, cuando no alcanza con el valor. */
+  cell?: Snippet<[T]>;
+  /** La celda como **HTML crudo, sin escapar**: con un dato que escribió otra
+   *  persona, lo que haya escrito corre en la página. Para eso, `cell`. */
   render?: (row: T) => string;
 }
 
