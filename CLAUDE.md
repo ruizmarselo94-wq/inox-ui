@@ -251,8 +251,11 @@ Si una clase necesita comportamiento JS (modal open/close, drawer, toast queue),
 
 Third-party skills live in `.agents/skills/`, pinned by commit in
 `skills-lock.json` and linked from `.claude/skills/`, so an update arrives as a
-reviewable diff. `modern-web-guidance` (GoogleChrome, Apache-2.0): read its
+reviewable diff. `frontend-design` (Anthropic, Apache-2.0) is only in this
+repo, and it is written for pages with an identity of their own: here it informs
+structure, spacing and copy, and never picks a palette or a typeface, which
+belong to each product. `modern-web-guidance` (GoogleChrome, Apache-2.0): read its
 `guides/` from disk; the `npx` it asks for downloads a package, and downloads
-need Marcelo's OK. The same skill, at the same commit, is in Didimio, Neodimio
+need Marcelo's OK. That one, at the same commit, is also in Didimio, Neodimio
 and RustKnight. None of it reaches a consumer: `files` in `package.json` leaves
 it out of the package.
