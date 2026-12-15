@@ -1,5 +1,5 @@
 // ============================================================
-// INOX UI — Utilidades atómicas v0.1.0
+// INOX UI — Utilidades atómicas
 // Prefijo: ix-
 // Todas las propiedades se resuelven vía tokens --ix- o --ix-color-.
 // Sin valores hardcodeados.
@@ -151,7 +151,11 @@
 // ── Scrollbar global ──────────────────────────────────────────
 // Thin + armonía con el tema activo. Consolidado aquí para que
 // se cargue tanto con @use 'components' como con @use 'main'.
+//
+// El color es el de un borde de control y no el de una superficie, como la
+// pista de un interruptor apagado: con `--ix-color-overlay`, que en un tema
+// claro es casi blanco, la barra no se veía y nada decía que había más abajo.
 * {
   scrollbar-width: thin;
-  scrollbar-color: var(--ix-color-overlay) transparent;
+  scrollbar-color: var(--ix-color-border-interactive-strong, var(--ix-color-border-strong)) transparent;
 }

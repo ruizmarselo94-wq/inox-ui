@@ -34,11 +34,15 @@ function createShellContext(initial: {
     // @media (prefers-color-scheme: dark), oscuro. El navegador sigue los
     // cambios del SO con la app abierta, sin recargar y sin JS — por eso
     // 'system' no necesita un listener de matchMedia.
+    const root = document.documentElement;
     if (t === 'system') {
-      delete document.documentElement.dataset['theme'];
+      delete root.dataset['theme'];
     } else {
-      document.documentElement.dataset['theme'] = t;
+      root.dataset['theme'] = t;
     }
+    // Lo que dibuja el navegador —la lista de un <select>, el calendario, las
+    // barras— va con el tema. Con uno elegido lo pone el CSS (_reset.scss).
+    root.style.colorScheme = t === 'system' ? 'light dark' : '';
   }
 
   return {

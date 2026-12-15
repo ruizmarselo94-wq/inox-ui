@@ -153,6 +153,13 @@
   // Si ningún tema está cargado, los componentes Inox UI quedan
   // sin color (las propiedades caen a `initial`). Es intencional:
   // obliga a que el consumidor decida la identidad cromática.
+  //
+  // ⚠️ Un token **con respaldo** no se declara acá, ni siquiera vacío: se
+  // documenta en un comentario. Una variable declarada sin valor está
+  // definida, así que `var(--x, respaldo)` usa ese vacío y el respaldo no
+  // entra nunca. Pasó con el fondo del chrome: con los temas de la librería,
+  // que no lo definen, la barra y el menú quedaban transparentes, y en un
+  // celular el menú abierto se mezclaba con la pantalla de atrás.
   // ============================================================
 
   // ── Primarios ────────────────────────────────────────────
@@ -190,8 +197,10 @@
   // Mismo motivo que --ix-color-border-interactive, en rojo: el borde de un
   // botón `danger` lo identifica (su relleno es un lavado casi invisible),
   // mientras que --ix-color-danger-border dibuja avisos y badges CON relleno,
-  // que no caen bajo 1.4.11 y deben poder quedarse suaves.
-  --ix-color-danger-border-interactive: ;
+  // que no caen bajo 1.4.11 y deben poder quedarse suaves. Opcional, con
+  // respaldo en --ix-color-danger-border:
+  //
+  //   --ix-color-danger-border-interactive
   --ix-color-warning:          ;
   --ix-color-warning-bg:       ;
   --ix-color-warning-border:   ;
@@ -253,7 +262,8 @@
   // anuncia) y otros donde debe RETROCEDER, quedando por detrás del lienzo
   // para que el contenido sea lo único que se ve. La librería no elige por
   // el producto; le da el control.
-  --ix-color-surface-chrome:   ;
+  //
+  //   --ix-color-surface-chrome
 
   // ── Texto ────────────────────────────────────────────────
   --ix-color-text:             ;   // texto principal
@@ -280,12 +290,13 @@
   //
   // Los componentes los consumen con fallback —`var(--ix-color-border-
   // interactive, var(--ix-color-border))`—, así que un tema que no los defina
-  // se comporta exactamente como antes.
+  // se comporta exactamente como antes:
+  //
+  //   --ix-color-border-interactive
+  //   --ix-color-border-interactive-strong
   --ix-color-border:                    ;
   --ix-color-border-focus:              ;
   --ix-color-border-strong:             ;
-  --ix-color-border-interactive:        ;
-  --ix-color-border-interactive-strong: ;
 
   // ── Skeleton (loaders) ───────────────────────────────────
   --ix-color-skeleton-base:    ;

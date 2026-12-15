@@ -15,6 +15,8 @@
 // ============================================================
 
 :root {
+  color-scheme: light;
+
   // Primario — gris profundo
   --ix-color-primary:          #2D2D2D;
   --ix-color-primary-hover:    #1A1A1A;
@@ -45,7 +47,7 @@
   --ix-color-danger-border:    rgba(204, 34, 0, 0.30);
   // 3.10 / 3.24 / 3.01 sobre bg / surface / surface-alt.
   --ix-color-danger-border-interactive: rgba(204, 34, 0, 0.655);
-  --ix-color-warning:          #B07800;
+  --ix-color-warning:          #8A5E00;   // 5.52:1 sobre su -bg
   --ix-color-warning-bg:       #FFFBF0;
   --ix-color-warning-border:   rgba(176, 120, 0, 0.30);
   --ix-color-info:             #0066CC;
@@ -89,9 +91,11 @@
   // Backdrop
   --ix-color-backdrop:         rgba(0, 0, 0, 0.50);
 
-  // Ghost button hover
-  --ix-color-ghost-hover-bg:     rgba(255, 255, 255, 0.10);
-  --ix-color-ghost-hover-border: rgba(255, 255, 255, 0.50);
+  // Ghost button hover. Oscuro sobre claro: en blanco, el rótulo desaparecía
+  // justo al apuntarlo.
+  --ix-color-ghost-hover-bg:     rgba(0, 0, 0, 0.05);
+  --ix-color-ghost-hover-border: rgba(0, 0, 0, 0.30);
+  --ix-color-ghost-hover-text:   var(--ix-color-text);
 
   // Focus ring
   --ix-focus-ring:             0 0 0 2px #FFFFFF, 0 0 0 4px var(--ix-color-border-focus);

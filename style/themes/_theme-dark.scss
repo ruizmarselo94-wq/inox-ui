@@ -11,10 +11,15 @@
 // ============================================================
 
 :root {
-  // Primario — azul de acción
+  // Lo que dibuja el navegador —la lista de un <select>, el calendario de una
+  // fecha, las barras— también va oscuro.
+  color-scheme: dark;
+
+  // Primario — azul de acción. Con letras oscuras encima: las blancas daban
+  // 2.74:1. 6.82:1 sobre el primario y 4.97:1 sobre su hover.
   --ix-color-primary:          #4D9EFF;
   --ix-color-primary-hover:    #3385E0;
-  --ix-color-primary-text:     #FFFFFF;
+  --ix-color-primary-text:     #121212;
   --ix-color-primary-subtle:   rgba(77, 158, 255, 0.12);
 
   // Secundario — superficie oscura intermedia
@@ -22,10 +27,10 @@
   --ix-color-secondary-hover:  #383838;
   --ix-color-secondary-text:   #F0F0F0;
 
-  // Acento — verde positivo
+  // Acento — verde positivo, con letras oscuras: 7.54:1, y 5.49:1 en su hover.
   --ix-color-accent:           #3DBA6E;
   --ix-color-accent-hover:     #2E9E5B;
-  --ix-color-accent-text:      #FFFFFF;
+  --ix-color-accent-text:      #121212;
   --ix-color-accent-subtle:    rgba(61, 186, 110, 0.12);
 
   // Neutral ornamental — latón
@@ -87,6 +92,7 @@
   // Ghost button hover
   --ix-color-ghost-hover-bg:     rgba(255, 255, 255, 0.08);
   --ix-color-ghost-hover-border: rgba(255, 255, 255, 0.35);
+  --ix-color-ghost-hover-text:   var(--ix-color-text);
 
   // Focus ring
   --ix-focus-ring:             0 0 0 2px var(--ix-color-surface), 0 0 0 4px var(--ix-color-border-focus);
