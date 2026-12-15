@@ -18,7 +18,9 @@
   padding: 0 4px;
   border-radius: var(--ix-r-full);
   background: var(--ix-color-danger);
-  color: #fff;
+  // Como un botón de peligro al apuntarlo: en un tema oscuro el rojo es claro,
+  // y el blanco fijo encima no se leía.
+  color: var(--ix-color-primary-text);
   font-size: 0.625rem;
   font-weight: 600;
   line-height: 16px;
