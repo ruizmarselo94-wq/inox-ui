@@ -66,13 +66,6 @@ $sidebar-text-out: 60ms;
     transition: border-color $sidebar-text-out ease-out;
   }
 }
-// Quien pidió reducir el movimiento ve el menú cambiar de ancho sin animación.
-@media (prefers-reduced-motion: reduce) {
-  .ix-sidebar,
-  .ix-sidebar :is(.ix-brand__name, .ix-nav__section-label, .ix-nav-item__label),
-  .ix-sidebar .ix-sidebar__footer,
-  .ix-sidebar .ix-sidebar__footer > * { transition: none; }
-}
 .ix-sidebar--collapsed {
   width: var(--ix-sidebar-w-col);
   min-width: var(--ix-sidebar-w-col);
@@ -116,7 +109,6 @@ $sidebar-text-out: 60ms;
   text-decoration: none;
   border-radius: var(--ix-r-sm);
   min-width: 0;
-  &:focus-visible { box-shadow: var(--ix-focus-ring); outline: none; }
 }
 .ix-brand__name {
   font-family: var(--ix-font-brand);
@@ -161,8 +153,6 @@ $sidebar-text-out: 60ms;
   overflow-y: auto;
   overflow-x: hidden;
   padding: var(--ix-sp-2);
-  scrollbar-width: thin;
-  scrollbar-color: var(--ix-color-overlay) transparent;
 }
 // El relleno izquierdo que deja el ícono de un ítem centrado en el menú
 // contraído; ancho, es el mismo, así que contraer no mueve el ícono. Los
@@ -220,6 +210,9 @@ $nav-inset: calc((var(--ix-sidebar-w-col) - 2 * var(--ix-sp-2) - 15px) / 2);
     .ix-nav-item__icon { opacity: 1; }
     @media (hover: hover) { &:hover { background: var(--ix-color-primary-hover); } }
     &:active { background: var(--ix-color-primary-hover); }
+    // Con contraste alto el sistema borra los fondos, y era lo único que
+    // marcaba dónde se está. Los colores del sistema sí quedan.
+    @media (forced-colors: active) { background: Highlight; color: HighlightText; }
   }
 }
 .ix-nav-item__icon {
@@ -246,17 +239,34 @@ $nav-inset: calc((var(--ix-sidebar-w-col) - 2 * var(--ix-sp-2) - 15px) / 2);
     height: 100dvh;
     z-index: var(--ix-z-overlay);
     transform: translateX(-100%);
+    // Cerrado está fuera de la pantalla pero seguía ahí: con Tab o con un
+    // lector se recorrían todos sus enlaces sin ver ninguno. Se esconde recién
+    // cuando terminó de irse.
+    visibility: hidden;
     transition: transform var(--ix-t-normal) var(--ix-ease),
-                width var(--ix-t-normal) var(--ix-ease),
-                min-width var(--ix-t-normal) var(--ix-ease);
+                visibility 0s var(--ix-t-normal);
     box-shadow: var(--ix-shadow-lg);
   }
   .ix-sidebar--mobile-open {
     transform: translateX(0);
+    visibility: visible;
+    transition-delay: 0s;
   }
+  // Con la barra superior el menú lateral no va, pero en un celular es lo que
+  // abre el ≡: sin esto, tocarlo oscurecía la pantalla y no mostraba nada.
+  [data-layout="topbar"] .ix-sidebar { display: flex; }
   .ix-main-container {
     width: 100%;
     min-width: 0;
   }
 }
 
+// Quien pidió reducir el movimiento ve el menú cambiar de ancho, o aparecer en
+// el celular, sin animación. Va al final: con la misma especificidad gana la
+// última, y más arriba la del celular la pisaba.
+@media (prefers-reduced-motion: reduce) {
+  .ix-sidebar,
+  .ix-sidebar :is(.ix-brand__name, .ix-nav__section-label, .ix-nav-item__label),
+  .ix-sidebar .ix-sidebar__footer,
+  .ix-sidebar .ix-sidebar__footer > * { transition: none; }
+}

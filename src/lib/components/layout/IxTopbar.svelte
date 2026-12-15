@@ -1,8 +1,9 @@
 <script lang="ts">
-  import type { Snippet } from 'svelte';
+  import { tick, type Snippet } from 'svelte';
   import { goto } from '$app/navigation';
   import type { NavSection, UserProfile, ContextOption, PlaceGroup } from '../../types.js';
   import { useShell } from '../../shell.svelte.js';
+  import IxAvatar from '../primitives/IxAvatar.svelte';
   import IxIcon from '../primitives/IxIcon.svelte';
   import IxThemePicker from '../primitives/IxThemePicker.svelte';
 
@@ -156,9 +157,10 @@
     if (wide) shell.toggleCollapsed();
     else shell.toggleMobile();
   }
-  const avatarInitial = $derived(user?.name?.charAt(0)?.toUpperCase() ?? 'U');
 
   // ── Command palette ─────────────────────────────────────────
+  const uid = $props.id();
+  let menuButton  = $state<HTMLButtonElement | null>(null);
   let paletteOpen = $state(false);
   let query       = $state('');
   let activeIdx   = $state(0);
@@ -182,14 +184,14 @@
     nav.flatMap(s => s.items.map(item => ({ ...item, section: s.label })))
   );
 
-  const results = $derived(
-    query.trim() === ''
-      ? allItems
-      : allItems.filter(item =>
-          item.label.toLowerCase().includes(query.toLowerCase()) ||
-          item.section.toLowerCase().includes(query.toLowerCase())
-        )
-  );
+  /** Sin tildes ni mayúsculas: «categorias» encuentra «Categorías». */
+  const plain = (s: string) => s.normalize('NFD').replace(/\p{M}/gu, '').toLowerCase();
+
+  const results = $derived.by(() => {
+    const wanted = plain(query.trim());
+    if (wanted === '') return allItems;
+    return allItems.filter((item) => plain(item.label).includes(wanted) || plain(item.section).includes(wanted));
+  });
 
   $effect(() => {
     // eslint-disable-next-line @typescript-eslint/no-unused-expressions
@@ -213,20 +215,43 @@
   }
 
   function onPaletteKey(e: KeyboardEvent) {
-    if (e.key === 'ArrowDown') { e.preventDefault(); activeIdx = Math.min(activeIdx + 1, results.length - 1); }
-    else if (e.key === 'ArrowUp') { e.preventDefault(); activeIdx = Math.max(activeIdx - 1, 0); }
-    else if (e.key === 'Enter' && results[activeIdx]) { navigate(results[activeIdx].href); }
+    if (e.key === 'ArrowDown') { e.preventDefault(); void activate(Math.min(activeIdx + 1, results.length - 1)); }
+    else if (e.key === 'ArrowUp') { e.preventDefault(); void activate(Math.max(activeIdx - 1, 0)); }
+    else if (e.key === 'Enter' && e.target === inputEl && results[activeIdx]) { navigate(results[activeIdx].href); }
   }
 
-  /** Esc lo cierra el navegador; un toque en el velo llega al <dialog> mismo. */
+  /** Con las flechas la elegida se trae a la vista: la lista es más larga que
+   *  la ventana, y se seguía bajando a ciegas. */
+  async function activate(i: number) {
+    activeIdx = i;
+    await tick();
+    paletteEl?.querySelector('[aria-selected="true"]')?.scrollIntoView({ block: 'nearest' });
+  }
+
+  function onResultClick(e: MouseEvent, href: string) {
+    // Con Ctrl, ⌘ o Mayús el navegador la abre aparte: eso no se lo quita.
+    if (e.ctrlKey || e.metaKey || e.shiftKey) return;
+    e.preventDefault();
+    navigate(href);
+  }
+
+  /** Esc lo cierra el navegador; un toque en el velo llega al <dialog> mismo.
+   *  Tiene que haber empezado ahí, como en `IxModal`. */
+  let pressedOutside = false;
+  function onPalettePress(e: PointerEvent) {
+    pressedOutside = e.target === paletteEl;
+  }
   function onPaletteClick(e: MouseEvent) {
-    if (e.target === paletteEl) closePalette();
+    if (pressedOutside && e.target === paletteEl) closePalette();
   }
 
   function onGlobalKey(e: KeyboardEvent) {
     if ((e.ctrlKey || e.metaKey) && e.key === 'k') {
       e.preventDefault();
       paletteOpen ? closePalette() : openPalette();
+    } else if (e.key === 'Escape' && !wide && shell.mobileOpen) {
+      shell.closeMobile();
+      menuButton?.focus();
     }
   }
 </script>
@@ -242,6 +267,7 @@
          el dibujo del ≡ ocupa dos tercios de su caja, así que a 16 sus líneas
          medían 10,7 px, y a 18 el cambio no se veía. -->
     <button
+      bind:this={menuButton}
       class="ix-btn-icon ix-btn-icon--bare ix-btn-icon--lg ix-topbar__hamburger"
       type="button"
       onclick={toggleMenu}
@@ -351,13 +377,7 @@
 
     {#if user}
       <div class="ix-topbar__user">
-        <div class="ix-avatar ix-avatar--sm" aria-hidden="true">
-          {#if user.avatarSrc}
-            <img src={user.avatarSrc} alt="" width="28" height="28" style="width:100%;height:100%;object-fit:contain;border-radius:inherit" />
-          {:else}
-            {avatarInitial}
-          {/if}
-        </div>
+        <IxAvatar name={user.name} src={user.avatarSrc} size="sm" alt="" />
         <div class="ix-topbar__user-info">
           <span class="ix-topbar__user-name">{user.name}</span>
           <span class="ix-topbar__user-role">{user.role}</span>
@@ -474,6 +494,7 @@
   class="ix-palette"
   aria-label="Búsqueda rápida"
   onkeydown={onPaletteKey}
+  onpointerdown={onPalettePress}
   onclick={onPaletteClick}
   onclose={closePalette}
 >
@@ -485,6 +506,12 @@
         bind:value={query}
         class="ix-palette__input"
         type="text"
+        role="combobox"
+        aria-label="Buscar pantalla"
+        aria-autocomplete="list"
+        aria-expanded={results.length > 0}
+        aria-controls="{uid}-results"
+        aria-activedescendant={results.length > 0 ? `${uid}-result-${activeIdx}` : undefined}
         placeholder="Buscar pantalla..."
         autocomplete="off"
         spellcheck={false}
@@ -492,18 +519,22 @@
       <button class="ix-palette__esc" type="button" onclick={closePalette} aria-label="Cerrar">Esc</button>
     </div>
 
-    <ul class="ix-palette__list" role="listbox" aria-label="Resultados de búsqueda">
-      {#if results.length === 0}
-        <li class="ix-palette__empty">Sin resultados para "{query}"</li>
-      {:else}
+    {#if results.length === 0}
+      <p class="ix-palette__empty" role="status">Sin resultados para "{query}"</p>
+    {:else}
+      <!-- El foco se queda en el campo: el lector sigue a la elegida por
+           `aria-activedescendant`, así que los enlaces no entran en el Tab. -->
+      <ul class="ix-palette__list" id="{uid}-results" role="listbox" aria-label="Resultados de búsqueda">
         {#each results as item, i (item.key)}
-          <li role="option" aria-selected={i === activeIdx}>
-            <!-- svelte-ignore a11y_click_events_have_key_events a11y_interactive_supports_focus -->
+          <li id="{uid}-result-{i}" role="option" aria-selected={i === activeIdx}>
+            <!-- `pointermove` y no `mouseenter`: al bajar con las flechas la
+                 lista corre debajo del mouse quieto, y le robaba la elección. -->
             <a
               href={item.href}
+              tabindex="-1"
               class={i === activeIdx ? 'ix-palette__item ix-palette__item--active' : 'ix-palette__item'}
-              onclick={(e) => { e.preventDefault(); navigate(item.href); }}
-              onmouseenter={() => { activeIdx = i; }}
+              onclick={(e) => onResultClick(e, item.href)}
+              onpointermove={() => { activeIdx = i; }}
             >
               <span class="ix-palette__item-icon">
                 <IxIcon name={item.icon} size={15} ariaHidden />
@@ -513,10 +544,8 @@
             </a>
           </li>
         {/each}
-      {/if}
-    </ul>
+      </ul>
 
-    {#if results.length > 0}
       <div class="ix-palette__footer">
         <span><kbd>↑↓</kbd> navegar</span>
         <span><kbd>Enter</kbd> abrir</span>

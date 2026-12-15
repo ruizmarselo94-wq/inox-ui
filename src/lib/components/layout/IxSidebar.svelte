@@ -1,5 +1,5 @@
 <script lang="ts">
-  import { page } from '$app/stores';
+  import { page } from '$app/state';
   import type { Snippet } from 'svelte';
   import type { NavSection, UserProfile } from '../../types.js';
   import { useShell } from '../../shell.svelte.js';
@@ -42,11 +42,13 @@
   // (ej. '/dashboard') se reporta como "sin solapamiento". Para una librería el
   // pathname ES un string arbitrario: el DS no puede conocer las rutas de quien
   // lo consume.
-  const pathname: string = $derived($page.url.pathname);
+  const pathname: string = $derived(page.url.pathname);
 
   function isActive(href: string): boolean {
     if (href === '/dashboard') return pathname === '/dashboard';
-    return pathname.startsWith(href);
+    // Con la barra: si no, «/users» también marcaba «/users-groups». El inicio es
+    // solo el inicio: todas las rutas empiezan con «/».
+    return pathname === href || (href !== '/' && pathname.startsWith(href.endsWith('/') ? href : `${href}/`));
   }
 </script>
 
@@ -79,6 +81,7 @@
           <a
             href={item.href}
             class={isActive(item.href) ? 'ix-nav-item ix-nav-item--active' : 'ix-nav-item'}
+            aria-current={isActive(item.href) ? 'page' : undefined}
             title={shell.collapsed ? item.label : undefined}
           >
             <span class="ix-nav-item__icon" aria-hidden="true">

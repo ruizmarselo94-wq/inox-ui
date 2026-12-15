@@ -1,7 +1,7 @@
 <script lang="ts">
   import type { Snippet } from 'svelte';
   import { onMount, untrack } from 'svelte';
-  import { afterNavigate } from '$app/navigation';
+  import { afterNavigate, beforeNavigate } from '$app/navigation';
   import type { Theme, LayoutMode, NavSection, UserProfile, ContextOption, PlaceGroup } from '../../types.js';
   import { provideShell } from '../../shell.svelte.js';
   import IxSidebar from './IxSidebar.svelte';
@@ -67,6 +67,21 @@
   // un ítem, la marca, la búsqueda o el botón de volver.
   afterNavigate(() => shell.closeMobile());
 
+  // Lo que se desplaza es esta caja y no la ventana, así que SvelteKit no la
+  // acomoda: la pantalla nueva aparecía tan abajo como había quedado la
+  // anterior. Se hace lo mismo que hace él con la ventana: arriba al entrar, y
+  // donde estaba al volver. Un cambio dentro de la misma pantalla —un filtro en
+  // la dirección— no la mueve, y con «#» manda el ancla.
+  let slot = $state<HTMLElement>();
+  const scrolled = new Map<string, number>();
+  beforeNavigate(({ from }) => {
+    if (from && slot) scrolled.set(from.url.href, slot.scrollTop);
+  });
+  afterNavigate(({ from, to, type }) => {
+    if (!slot || !from || !to || to.url.hash || from.url.pathname === to.url.pathname) return;
+    slot.scrollTop = type === 'popstate' ? (scrolled.get(to.url.href) ?? 0) : 0;
+  });
+
   onMount(() => {
     shell.loadFromStorage();
   });
@@ -84,7 +99,7 @@
   <IxSidebar {nav} {user} {logoSrc} {appName} {version} {onSignOut} footer={sidebarFooter} />
   <div class="ix-main-container">
     <IxTopbar {nav} {user} {onSignOut} {actions} {contexts} {onContextSelect} {contextLabel} {contextAction} {onContextRestore} {inactiveLabel} {restoreLabel} {places} {onPlaceSelect} {placeLabel} />
-    <div class="ix-page-slot">
+    <div class="ix-page-slot" bind:this={slot}>
       {@render children()}
     </div>
   </div>

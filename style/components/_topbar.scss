@@ -80,9 +80,10 @@
   font: inherit;
   cursor: pointer;
 
-  &:hover { background: var(--ix-color-surface-alt); }
+  @media (hover: hover) { &:hover { background: var(--ix-color-surface-alt); } }
+  &:active { background: var(--ix-color-surface-alt); }
   &:focus-visible {
-    outline: 2px solid var(--ix-color-primary);
+    outline: 2px solid var(--ix-color-border-focus);
     outline-offset: 1px;
   }
 }
@@ -136,10 +137,16 @@
   text-align: left;
   cursor: pointer;
 
-  &:hover,
+  @media (hover: hover) { &:hover { background: var(--ix-color-surface-alt); } }
+  &:active { background: var(--ix-color-surface-alt); }
+  // El fondo solo no alcanza: contra el del menú apenas se distingue, y con las
+  // flechas es lo único que dice dónde se está. Hacia adentro, que el menú
+  // recorta lo que se le sale.
   &:focus-visible {
     background: var(--ix-color-surface-alt);
-    outline: none;
+    outline: 2px solid var(--ix-color-border-focus);
+    outline-offset: -2px;
+    box-shadow: none;
   }
   &[aria-checked='true'] {
     font-weight: 500;
@@ -193,6 +200,8 @@
   border: 1px solid var(--ix-color-border);
   border-radius: var(--ix-r-md);
   color: var(--ix-color-text-muted);
+  // Un <button> no hereda la fuente: «Buscar…» salía en la del sistema.
+  font-family: inherit;
   font-size: 0.87rem;
   cursor: pointer;
   text-align: left;
@@ -345,6 +354,7 @@
     background: var(--ix-color-primary-subtle);
     color: var(--ix-color-primary);
     font-weight: 500;
+    @media (forced-colors: active) { background: Highlight; color: HighlightText; }
   }
 }
 
@@ -410,7 +420,7 @@
 // `display` solo abierto: el del autor le gana al `display: none` con que el
 // navegador oculta un <dialog> cerrado.
 .ix-palette[open] { display: flex; }
-.ix-palette::backdrop { background: rgba(0, 0, 0, 0.55); }
+.ix-palette::backdrop { background: var(--ix-color-backdrop); }
 
 .ix-palette__header {
   display: flex;
@@ -452,8 +462,6 @@
   list-style: none;
   margin: 0;
   flex: 1;
-  scrollbar-width: thin;
-  scrollbar-color: var(--ix-color-border) transparent;
 }
 
 .ix-palette__item {
@@ -469,6 +477,7 @@
 
   &--active {
     background: var(--ix-color-surface-alt);
+    @media (forced-colors: active) { background: Highlight; color: HighlightText; }
   }
 
   @media (hover: hover) {
