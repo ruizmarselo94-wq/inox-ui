@@ -72,13 +72,17 @@
   // anterior. Se hace lo mismo que hace él con la ventana: arriba al entrar, y
   // donde estaba al volver. Un cambio dentro de la misma pantalla —un filtro en
   // la dirección— no la mueve, y con «#» manda el ancla.
+  //
+  // `from.url` es `null` en la primera carga de un sitio estático, aunque su
+  // tipo diga que no. Un error acá corta el arranque de SvelteKit: el enrutador
+  // no llega a andar, y cada enlace recarga la página entera.
   let slot = $state<HTMLElement>();
   const scrolled = new Map<string, number>();
   beforeNavigate(({ from }) => {
-    if (from && slot) scrolled.set(from.url.href, slot.scrollTop);
+    if (from?.url && slot) scrolled.set(from.url.href, slot.scrollTop);
   });
   afterNavigate(({ from, to, type }) => {
-    if (!slot || !from || !to || to.url.hash || from.url.pathname === to.url.pathname) return;
+    if (!slot || !from?.url || !to || to.url.hash || from.url.pathname === to.url.pathname) return;
     slot.scrollTop = type === 'popstate' ? (scrolled.get(to.url.href) ?? 0) : 0;
   });
 

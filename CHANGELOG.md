@@ -24,6 +24,16 @@ Llega a cada consumidor cuando mueve su pin, no antes.
   se estudia una posición con el motor. Es el que ya usan los sitios de
   ajedrez para eso.
 
+### Fixed
+- **`IxShell` no deja sin enrutador a un sitio estático.** Es un error de la
+  0.2.0: en la primera carga leía la dirección de la pantalla anterior, que en
+  un build con `adapter-static` y página de respaldo es `null`, y el error
+  cortaba el arranque de SvelteKit. Las pantallas se veían bien, pero cada
+  enlace recargaba la página entera. Le pasó a Didimio en producción, con la
+  0.1.12. En `vite dev`, en `vite preview` y con un servidor de Node no ocurre:
+  quien use `IxShell` en un sitio estático y fije la 0.2.0 tiene que mover el
+  pin.
+
 ## [0.2.0] — 2026-12-15
 
 ### Al mover el pin
