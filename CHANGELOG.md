@@ -19,6 +19,11 @@ decisión, no una cuenta.
 
 Llega a cada consumidor cuando mueve su pin, no antes.
 
+### Added
+- **Ícono `microscope`** (Lucide, sin cambios): el tablero de análisis, donde
+  se estudia una posición con el motor. Es el que ya usan los sitios de
+  ajedrez para eso.
+
 ## [0.2.0] — 2026-12-15
 
 ### Al mover el pin
