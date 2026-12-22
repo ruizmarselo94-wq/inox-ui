@@ -117,6 +117,10 @@ Inox UI».
 - `provideToast()` / `useToast()` — toast queue
 - `useForm({ check, explain })` — the state of a form validated on save: its own errors and the server's together, focus on the first one, a single submission at a time. It does not use context: one per form. Inox UI shows the error, it does not decide what is valid; the rule lives in each product's backend (vault: `ingenieria/stacks/formularios.md`)
 
+## Actions
+
+- `use:tooltip={'Editar'}` or `use:tooltip={{ text, tone: 'danger' }}` — the name of an icon button in a balloon above it, on mouse hover or keyboard focus; never on touch. The button keeps its own `aria-label`: the balloon is `aria-hidden`, so a screen reader does not hear the name twice. One balloon per page, in the top layer (`popover`), placed by JS —`anchor-name` is not in Firefox yet—; it copies the `--ix-tooltip-*` tokens and the font from the button, because it lives in the `body`. Esc, a click, scroll or resize close it, and the pointer can cross onto it (WCAG 1.4.13). Styles and tokens in `style/components/_tooltip.scss`
+
 ## Main CSS classes
 
 ```

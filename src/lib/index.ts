@@ -11,6 +11,10 @@ export { getIconPaths, getIconLabel, ICON_NAMES } from './icons.js';
 export { useToast, provideToast } from './toast.svelte.js';
 export type { ToastContext } from './toast.svelte.js';
 
+// ── Tooltip ───────────────────────────────────────────────────────────────────
+export { tooltip } from './tooltip.js';
+export type { TooltipOptions } from './tooltip.js';
+
 // ── Shell ─────────────────────────────────────────────────────────────────────
 export { useShell, provideShell } from './shell.svelte.js';
 export { useForm } from './form.svelte.js';

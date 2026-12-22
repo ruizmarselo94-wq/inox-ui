@@ -1,0 +1,84 @@
+// ── Tooltip ───────────────────────────────────────────────────
+// El globo con el nombre de un botón de ícono, arriba de él. Lo crea y lo
+// ubica la acción `tooltip` (src/lib/tooltip.ts): uno solo por página, en la
+// capa superior (`popover`), con `top` y `left` puestos por ella.
+// Variantes: --danger (el color de peligro), --below (abajo del botón, cuando
+// arriba no entra).
+// Tokens opcionales, sin declarar en tokens.scss —cada uno con su respaldo—;
+// la acción los copia del lugar del botón, porque el globo vive en el body:
+//   --ix-tooltip-bg          fondo                (--ix-color-text)
+//   --ix-tooltip-fg          letra                (--ix-color-text-inverse)
+//   --ix-tooltip-danger-bg   fondo de --danger    (--ix-color-danger)
+//   --ix-tooltip-danger-fg   letra de --danger    (--ix-color-text-inverse)
+//   --ix-tooltip-font-size   tamaño de la letra   (0.8125rem)
+//   --ix-tooltip-radius      esquinas             (--ix-r-sm)
+//   --ix-tooltip-opacity     opacidad, abierto    (1)
+//   --ix-tooltip-max-width   ancho máximo         (200px)
+.ix-tooltip {
+  --tip-bg: var(--ix-tooltip-bg, var(--ix-color-text));
+
+  // Lo que el navegador le pone a un popover —centrado, con borde, fondo y
+  // scroll—, fuera: lo ubica la acción.
+  position: fixed;
+  inset: auto;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  overflow: visible;
+  background: transparent;
+
+  max-width: var(--ix-tooltip-max-width, 200px);
+  color: var(--ix-tooltip-fg, var(--ix-color-text-inverse));
+  font-size: var(--ix-tooltip-font-size, 0.8125rem);
+  font-weight: 400;
+  line-height: 1.5;
+  text-align: center;
+  overflow-wrap: break-word;
+
+  opacity: 0;
+  transition:
+    opacity 150ms linear,
+    display 150ms allow-discrete,
+    overlay 150ms allow-discrete;
+
+  &:popover-open {
+    opacity: var(--ix-tooltip-opacity, 1);
+
+    @starting-style { opacity: 0; }
+  }
+
+  @media (prefers-reduced-motion: reduce) { transition: none; }
+
+  // La flecha, abajo y apuntando al centro del botón.
+  &::after {
+    content: '';
+    position: absolute;
+    top: 100%;
+    left: var(--ix-tooltip-arrow-x, 50%);
+    border: 6px solid transparent;
+    border-bottom-width: 0;
+    border-top-color: var(--tip-bg);
+    transform: translateX(-50%);
+  }
+}
+
+.ix-tooltip-inner {
+  display: block;
+  padding: var(--ix-sp-1) var(--ix-sp-2);
+  border-radius: var(--ix-tooltip-radius, var(--ix-r-sm));
+  background: var(--tip-bg);
+}
+
+.ix-tooltip--danger {
+  --tip-bg: var(--ix-tooltip-danger-bg, var(--ix-color-danger));
+
+  color: var(--ix-tooltip-danger-fg, var(--ix-color-text-inverse));
+}
+
+.ix-tooltip--below::after {
+  top: auto;
+  bottom: 100%;
+  border-width: 0 6px 6px;
+  border-color: transparent;
+  border-bottom-color: var(--tip-bg);
+}

@@ -20,6 +20,18 @@ decisión, no una cuenta.
 Llega a cada consumidor cuando mueve su pin, no antes.
 
 ### Added
+- **`tooltip`, una acción para los botones de ícono**: su nombre en un globo
+  arriba, al pasar el mouse o al llegar con el teclado —nunca con el dedo—.
+  El `title` del navegador tarda, sale gris y no se puede diseñar. Hay un
+  solo globo por página, en la capa superior, así que ninguna tabla con
+  `overflow` lo recorta; se ubica con JavaScript porque `anchor-name` todavía
+  no está en Firefox. Lleva tono `danger` para el botón que explica, y lo
+  demás sale de tokens opcionales `--ix-tooltip-*`, todos con respaldo: un
+  consumidor que no los define lo ve con el texto y el fondo invertidos. El
+  modo Directo de Didimio lo usa en las acciones de sus tablas, como la
+  plantilla que calca.
+- **Ícono `trash`** (Lucide, sin cambios): el tacho sin las dos rayas de
+  `trash-2`, el que usa la plantilla que calca el modo Directo de Didimio.
 - **Siete íconos de Material Icons**, rellenos: `material-house-siding`,
   `material-stacked-line-chart`, `material-clear`, `material-chevron-right`,
   `material-warning`, `material-supervised-user-circle` y
