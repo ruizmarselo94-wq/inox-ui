@@ -20,6 +20,12 @@ decisión, no una cuenta.
 Llega a cada consumidor cuando mueve su pin, no antes.
 
 ### Added
+- **Tokens opcionales del esqueleto, `--ix-skeleton-*`**: las esquinas, el
+  alto de `IxSkeleton`, las dos opacidades del latido, su duración y su curva.
+  Cada uno cae en el valor de siempre, así que un consumidor que no los define
+  lo ve igual; uno que quiere el de Bootstrap —en el color del texto, sin
+  esquinas, de media opacidad hacia casi transparente en 2 s— los fija. Con
+  movimiento reducido, la barra quieta se queda en su opacidad de reposo.
 - **`tooltip`, una acción para los botones de ícono**: su nombre en un globo
   arriba, al pasar el mouse o al llegar con el teclado —nunca con el dedo—.
   El `title` del navegador tarda, sale gris y no se puede diseñar. Hay un

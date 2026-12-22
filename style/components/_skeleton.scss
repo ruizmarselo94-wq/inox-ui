@@ -1,15 +1,23 @@
 // ── Skeleton ─────────────────────────────────────────────────
 // Placeholder pulsante para estados de carga.
-// Tokens: --ix-color-skeleton-base, --ix-r-sm, --ix-ease
+// Tokens: --ix-color-skeleton-base, y los opcionales --ix-skeleton-*, cada uno
+// con su respaldo, para que un consumidor dibuje el suyo —el de Bootstrap, por
+// ejemplo, va en el color del texto, sin esquinas y late hacia transparente—:
+//   --ix-skeleton-radius       las esquinas                 (--ix-r-sm)
+//   --ix-skeleton-height       el alto de IxSkeleton        (0.9em)
+//   --ix-skeleton-opacity      al empezar y al terminar     (0.45)
+//   --ix-skeleton-opacity-mid  en la mitad del latido       (0.9)
+//   --ix-skeleton-duration     un latido                    (1.6s)
+//   --ix-skeleton-ease         su curva                     (--ix-ease)
 // Ejemplo: <div class="ix-skeleton" style="height: 16px; width: 120px;"></div>
 @keyframes ix-pulse {
-  0%, 100% { opacity: 0.45; }
-  50%       { opacity: 0.9; }
+  0%, 100% { opacity: var(--ix-skeleton-opacity, 0.45); }
+  50%       { opacity: var(--ix-skeleton-opacity-mid, 0.9); }
 }
 .ix-skeleton {
   background: var(--ix-color-skeleton-base);
-  border-radius: var(--ix-r-sm);
-  animation: ix-pulse 1.6s var(--ix-ease) infinite;
+  border-radius: var(--ix-skeleton-radius, var(--ix-r-sm));
+  animation: ix-pulse var(--ix-skeleton-duration, 1.6s) var(--ix-skeleton-ease, var(--ix-ease)) infinite;
 }
 // La barra va en línea, con el alto de una línea de texto, para que una fila o
 // un párrafo que cargan midan lo mismo que el real.
@@ -45,4 +53,7 @@
 
 @media (prefers-reduced-motion: reduce) {
   .ix-skeleton, .ix-appear { animation: none; }
+  // Quieta, la barra se queda en su opacidad de reposo: una en el color del
+  // texto, entera, se leería como texto tachado.
+  .ix-skeleton { opacity: var(--ix-skeleton-opacity, 1); }
 }

@@ -81,7 +81,7 @@ Inox UI».
 - `IxNotificationBell` — the bell in the bar, with its panel, props: `items` (`AlertItem[]`), `loading`
 - `IxThemePicker` — the button that cycles through the three themes (light, dark, the system's)
 - `IxSpinner` — animated loading indicator, props: `size` (px), `label` (aria)
-- `IxSkeleton` — a loading bar shaped like the data, props: `width`, `height`
+- `IxSkeleton` — a loading bar shaped like the data, props: `width`, `height`. Its look comes from optional `--ix-skeleton-*` tokens —corners, height, the two opacities of the pulse, its duration and curve—, each with a fallback, listed in `style/components/_skeleton.scss`
 - `IxSkeletonText` — lines of text that are loading, for the body of a card, props: `lines`, `label`
 - `IxTabs` — tabs with the WAI-ARIA pattern (arrows, Home and End), props: `tabs` (`TabItem[]`), `value` (bindable), `label` (aria), `onchange?`; the panel is the `children`, and the consumer decides what goes in it based on `value`
 
@@ -159,7 +159,7 @@ CSS components:
   ix-toast
   ix-avatar, ix-avatar--sm/md/lg, ix-avatar__img
   ix-spinner
-  ix-skeleton, ix-skeleton--text/circle/rect
+  ix-skeleton, ix-skeleton--bar, ix-skeleton-text, ix-skeleton-table, ix-appear
 ```
 
 ## Structural tokens (`style/tokens.scss`)
