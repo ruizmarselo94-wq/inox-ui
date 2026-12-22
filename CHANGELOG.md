@@ -20,8 +20,9 @@ decisión, no una cuenta.
 Llega a cada consumidor cuando mueve su pin, no antes.
 
 ### Added
-- **Cuatro íconos de Material Icons**, rellenos: `material-house-siding`,
-  `material-stacked-line-chart`, `material-clear` y `material-chevron-right`.
+- **Cinco íconos de Material Icons**, rellenos: `material-house-siding`,
+  `material-stacked-line-chart`, `material-clear`, `material-chevron-right` y
+  `material-warning`.
   Son los de la plantilla que calca el modo Directo de Didimio, bajados del
   repositorio de Google (Apache 2.0). Cada trazo trae su relleno y anula la
   línea de IxIcon, así que el componente no cambia.
