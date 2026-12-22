@@ -1,4 +1,6 @@
-// Catálogo SVG inline — Lucide Icons (ISC license), sin peticiones HTTP.
+// Catálogo SVG inline — Lucide Icons (ISC license), sin peticiones HTTP. Los
+// `material-*` son Material Icons de Google (Apache License 2.0,
+// https://github.com/google/material-design-icons), copiados de su repositorio.
 // Cada entrada: [paths_svg, label_accesible]
 const ICONS: Record<string, [string, string]> = {
   'ban':                [
@@ -124,6 +126,24 @@ const ICONS: Record<string, [string, string]> = {
   'map-pin':            [
     '<path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0"/><circle cx="12" cy="10" r="3"/>',
     'Sucursal',
+  ],
+  // Material Icons, rellenos: el trazo lleva su propio relleno y anula la línea
+  // que IxIcon les pone a los de Lucide.
+  'material-chevron-right':     [
+    '<path fill="currentColor" stroke="none" d="M10 6L8.59 7.41 13.17 12l-4.58 4.59L10 18l6-6z"/>',
+    'Siguiente',
+  ],
+  'material-clear':             [
+    '<path fill="currentColor" stroke="none" d="M19 6.41L17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/>',
+    'Cerrar',
+  ],
+  'material-house-siding':      [
+    '<path fill="currentColor" stroke="none" d="M19,12h3L12,3L2,12h3v8h2v-2h10v2h2V12z M7.21,10h9.58L17,10.19V12H7v-1.81L7.21,10z M14.57,8H9.43L12,5.69L14.57,8z M7,16 v-2h10v2H7z"/>',
+    'Casa',
+  ],
+  'material-stacked-line-chart': [
+    '<path fill="currentColor" stroke="none" d="M2,19.99l7.5-7.51l4,4l7.09-7.97L22,9.92l-8.5,9.56l-4-4l-6,6.01L2,19.99z M3.5,15.49l6-6.01l4,4L22,3.92l-1.41-1.41 l-7.09,7.97l-4-4L2,13.99L3.5,15.49z"/>',
+    'Tablero',
   ],
   'menu':               [
     '<line x1="4" x2="20" y1="6" y2="6"/><line x1="4" x2="20" y1="12" y2="12"/><line x1="4" x2="20" y1="18" y2="18"/>',

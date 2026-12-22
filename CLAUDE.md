@@ -238,6 +238,11 @@ Inox UI uses an inline catalog of Lucide icons (ISC license). To add one:
 
 Icons are rendered via `IxIcon` with `name="icon-name"` — never as external SVG files.
 
+A few come from Google's **Material Icons** (Apache 2.0), filled, under the
+`material-` prefix: their `<path>` carries `fill="currentColor" stroke="none"`,
+which overrides the stroke `IxIcon` sets for Lucide. They are taken from
+`github.com/google/material-design-icons`, never redrawn.
+
 ## Critical rule of universality
 
 Inox UI's CSS layer **must not assume anything about the framework**. Do not use:
