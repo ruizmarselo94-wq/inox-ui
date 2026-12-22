@@ -26,6 +26,9 @@ Llega a cada consumidor cuando mueve su pin, no antes.
   Son los de la plantilla que calca el modo Directo de Didimio, bajados del
   repositorio de Google (Apache 2.0). Cada trazo trae su relleno y anula la
   línea de IxIcon, así que el componente no cambia.
+- **Ícono `user`** (Lucide, sin cambios): la persona sola, para el perfil de
+  quien está en la sesión. El «Profile» del menú de usuario del modo Directo de
+  Didimio, como el de la plantilla que calca.
 - **Ícono `microscope`** (Lucide, sin cambios): el tablero de análisis, donde
   se estudia una posición con el motor. Es el que ya usan los sitios de
   ajedrez para eso.
