@@ -27,7 +27,10 @@ Llega a cada consumidor cuando mueve su pin, no antes.
   `overflow` lo recorta; se ubica con JavaScript porque `anchor-name` todavía
   no está en Firefox. Lleva tono `danger` para el botón que explica, y lo
   demás sale de tokens opcionales `--ix-tooltip-*`, todos con respaldo: un
-  consumidor que no los define lo ve con el texto y el fondo invertidos. El
+  consumidor que no los define lo ve con el texto y el fondo invertidos, y
+  con la letra de la página. La letra no se toma del botón: un `<button>` no
+  hereda la de la página, y el globo del tacho salía en Arial al lado del
+  del lápiz. El
   modo Directo de Didimio lo usa en las acciones de sus tablas, como la
   plantilla que calca.
 - **Ícono `trash`** (Lucide, sin cambios): el tacho sin las dos rayas de

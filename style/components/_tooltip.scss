@@ -10,6 +10,7 @@
 //   --ix-tooltip-fg          letra                (--ix-color-text-inverse)
 //   --ix-tooltip-danger-bg   fondo de --danger    (--ix-color-danger)
 //   --ix-tooltip-danger-fg   letra de --danger    (--ix-color-text-inverse)
+//   --ix-tooltip-font-family la letra             (la de la página)
 //   --ix-tooltip-font-size   tamaño de la letra   (0.8125rem)
 //   --ix-tooltip-radius      esquinas             (--ix-r-sm)
 //   --ix-tooltip-opacity     opacidad, abierto    (1)
@@ -29,6 +30,7 @@
 
   max-width: var(--ix-tooltip-max-width, 200px);
   color: var(--ix-tooltip-fg, var(--ix-color-text-inverse));
+  font-family: var(--ix-tooltip-font-family, inherit);
   font-size: var(--ix-tooltip-font-size, 0.8125rem);
   font-weight: 400;
   line-height: 1.5;

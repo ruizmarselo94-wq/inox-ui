@@ -19,7 +19,9 @@ import type { Action } from 'svelte/action';
  * `overflow` lo recorta, y una tabla que se corre de costado no lo esconde.
  * Se ubica con JavaScript y no con `anchor-name`, que Firefox todavía no
  * tiene. Como vive en el `body`, lejos del botón, toma del botón los tokens
- * `--ix-tooltip-*` y la fuente: se ve como el lugar donde está el botón.
+ * `--ix-tooltip-*`: se ve como el lugar donde está el botón. La letra también
+ * sale de un token y no del botón, porque un `<button>` no hereda la de la
+ * página: el globo de un botón salía en Arial y el de un enlace, al lado, no.
  *
  * Esc lo cierra, el puntero puede pasar del botón al globo sin que se vaya
  * (WCAG 1.4.13), y se va al tocar el botón, al hacer scroll o al cambiar el
@@ -41,6 +43,7 @@ const TOKENS = [
   '--ix-tooltip-fg',
   '--ix-tooltip-danger-bg',
   '--ix-tooltip-danger-fg',
+  '--ix-tooltip-font-family',
   '--ix-tooltip-font-size',
   '--ix-tooltip-radius',
   '--ix-tooltip-opacity',
@@ -101,7 +104,6 @@ function show(node: HTMLElement, options: TooltipOptions) {
     if (value) el.style.setProperty(name, value);
     else el.style.removeProperty(name);
   }
-  el.style.fontFamily = from.fontFamily;
 
   if (!el.matches(':popover-open')) el.showPopover();
   if (owner !== node) {
