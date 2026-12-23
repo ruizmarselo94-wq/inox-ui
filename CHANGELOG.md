@@ -19,6 +19,28 @@ decisión, no una cuenta.
 
 Llega a cada consumidor cuando mueve su pin, no antes.
 
+### Al mover el pin
+
+- **Los campos y los botones del stepper se ven con un borde más oscuro**, si
+  tu tema define `--ix-color-border-interactive`. Si no lo define, no cambian.
+- **Si aclarabas el borde de un campo pisando `--ix-color-border` sobre
+  `.ix-input`, `.ix-select` o `.ix-textarea`, ya no alcanza**: pisá
+  `--ix-color-border-interactive`. Si no, el campo toma el borde interactivo
+  de tu tema. El modo Directo de Didimio lo hace.
+
+### Changed
+- **El borde de `.ix-input`, `.ix-select`, `.ix-textarea` y `.ix-stepper__btn`
+  pasa a `--ix-color-border-interactive`**, con respaldo en
+  `--ix-color-border`, y el del stepper al apuntarlo, a su `-strong`. Su
+  relleno casi no se separa de la página, así que el borde es lo que dice
+  dónde está el campo, y con el decorativo no llegaba al 3:1 que pide WCAG
+  1.4.11: en Neodimio medía 1,38 sobre el fondo, en LDT 1,41 y en el oscuro de
+  Didimio 1,55. Con el interactivo, que es el de los botones sin relleno,
+  quedan en 3,55, 3,24 y 3,78, y ni ellos ni el oscuro de LDT bajan de 3,0
+  sobre ninguna de las tres superficies. El claro de Didimio pasa de 1,21 a
+  2,08: el campo queda igual que sus botones `outline`, y el 3:1 depende de
+  ese token en su tema.
+
 ### Added
 - **Tokens opcionales del esqueleto, `--ix-skeleton-*`**: las esquinas, el
   alto de `IxSkeleton`, las dos opacidades del latido, su duración y su curva.

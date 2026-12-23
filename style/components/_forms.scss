@@ -4,7 +4,8 @@
 // Modificadores: [aria-invalid="true"] o .ix-input--error, :disabled (auto), :focus (auto).
 // Slots auxiliares: .ix-label, .ix-req (asterisco en color primario — señal de importancia, no de error),
 //   .ix-field__hint, .ix-field__error.
-// Tokens: --ix-color-surface-alt/text/text-muted/border/border-focus/danger,
+// Tokens: --ix-color-surface-alt/text/text-muted/border-focus/danger,
+//   --ix-color-border-interactive (con respaldo en --ix-color-border),
 //   --ix-r-sm, --ix-font-brand, --ix-font-mono, --ix-focus-ring
 // Ejemplo:
 //   <div class="ix-field">
@@ -34,7 +35,10 @@
 .ix-select,
 .ix-textarea {
   background: var(--ix-color-surface-alt);
-  border: 1px solid var(--ix-color-border);
+  // El relleno casi no se separa de la página, así que el borde es lo que
+  // dice dónde está el campo: va en el interactivo, el de 3:1 (WCAG 1.4.11),
+  // como los botones sin relleno. Con el decorativo quedaba en 1,4:1.
+  border: 1px solid var(--ix-color-border-interactive, var(--ix-color-border));
   border-radius: var(--ix-r-sm);
   padding: 7px var(--ix-sp-3);
   // Touch target mínimo WCAG 2.5.5 — los inputs son focusables y
@@ -133,7 +137,9 @@
   align-items: center;
   justify-content: center;
   background: var(--ix-color-surface-alt);
-  border: 1px solid var(--ix-color-border);
+  // El mismo borde que el campo: van pegados, y el botón tampoco se separa de
+  // la página por su relleno.
+  border: 1px solid var(--ix-color-border-interactive, var(--ix-color-border));
   border-radius: var(--ix-r-sm);
   color: var(--ix-color-text);
   font-size: var(--ix-font-size-lg);
@@ -143,7 +149,7 @@
 
   @media (hover: hover) {
     &:hover:not(:disabled) {
-      border-color: var(--ix-color-border-strong);
+      border-color: var(--ix-color-border-interactive-strong, var(--ix-color-border-strong));
       background: var(--ix-color-ghost-hover-bg);
     }
   }

@@ -280,8 +280,10 @@
   //
   // `border-interactive` (+ su `-strong` para hover) es otra cosa: es el borde
   // que IDENTIFICA un control cuando el borde es su única identidad visual —
-  // los botones `outline`, `ghost` y `btn-icon`, que no tienen relleno. Ese sí
-  // cae bajo 1.4.11 y necesita 3:1 contra la superficie donde se apoya.
+  // los botones `outline`, `ghost` y `btn-icon`, que no tienen relleno, y los
+  // campos y los botones del stepper, cuyo relleno casi no se separa de la
+  // página. Ese sí cae bajo 1.4.11 y necesita 3:1 contra la superficie donde
+  // se apoya.
   //
   // Están separados justamente para que un tema pueda subir el borde del botón
   // sin engrosar cada línea fina del producto: al descubrirlo en LDT, `border`
