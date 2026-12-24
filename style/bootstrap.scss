@@ -274,6 +274,9 @@
     font-size: inherit;
     opacity: 0.5;
     cursor: pointer;
+    // La cruz del lenguaje propio es una máscara centrada a lo alto: acá no.
+    mask: none;
+    transform: none;
 
     @media (hover: hover) { &:hover { background-color: transparent; opacity: 0.75; } }
     &:focus-visible { outline: 0; box-shadow: var(--ix-focus-ring); opacity: 1; }
