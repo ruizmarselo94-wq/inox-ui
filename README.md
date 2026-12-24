@@ -66,6 +66,15 @@ recomendado para reducir el CSS final):
 El orden importa: `tokens` define las variables, el tema del consumidor las
 sobreescribe, y `components` las consume.
 
+**El lenguaje de Bootstrap**, opcional: los mismos componentes con la forma de
+Bootstrap 5, adentro de un elemento con la clase `ix-bootstrap`. Se carga
+después de los componentes; el color sigue saliendo del tema.
+
+```scss
+@use '@lantano/inox-ui/style/main';
+@use '@lantano/inox-ui/style/bootstrap.scss';
+```
+
 ---
 
 ## Estructura de estilos (`style/`)
@@ -110,7 +119,7 @@ Svelte 5. Detalle de props en el catálogo en vivo `/inox-ui` y en `CHANGELOG.md
 | **Formularios** | `IxInput`, `IxInputTel`, `IxSelect`, `IxToggle`, `IxToggleRow`, `IxChip`, `IxChoice` |
 | **Layout** | `IxShell`, `IxSidebar`, `IxTopbar` |
 | **Datos** | `IxBarChart`, `IxDataTable`, `IxSkeletonTable`, `IxStatCard` |
-| **Feedback** | `IxAlert`, `IxToast`, `IxToastProvider` |
+| **Feedback** | `IxAlert`, `IxConfirm`, `IxToast`, `IxToastProvider` |
 
 **Composables y contextos:**
 - `provideShell()` / `useShell()` → `ShellContext` (tema, layout, colapso sidebar,

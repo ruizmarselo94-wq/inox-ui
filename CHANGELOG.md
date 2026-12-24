@@ -21,6 +21,10 @@ Llega a cada consumidor cuando mueve su pin, no antes.
 
 ### Al mover el pin
 
+- **Un `IxAlert` con `variant="ok"` se anuncia como `status`, no como
+  `alert`**: un lector de pantalla lo lee sin interrumpir lo que estaba
+  diciendo. Lo que salió mal sigue siendo `alert`. No hay nada que hacer; si
+  dependías de que lo bueno interrumpiera, no lo hace más.
 - **Los campos y los botones del stepper se ven con un borde más oscuro**, si
   tu tema define `--ix-color-border-interactive`. Si no lo define, no cambian.
 - **Si aclarabas el borde de un campo pisando `--ix-color-border` sobre
@@ -42,6 +46,28 @@ Llega a cada consumidor cuando mueve su pin, no antes.
   ese token en su tema.
 
 ### Added
+- **El lenguaje de Bootstrap, al lado del propio**: `style/bootstrap.scss`,
+  opcional y fuera de `main.scss`, vale adentro de un elemento con la clase
+  `ix-bootstrap` y les da a los mismos componentes la forma de Bootstrap 5
+  —botones de 1,5 líneas con su halo de foco, campos con el borde aclarado del
+  primario al enfocarse, la contraseña como «input-group», el modal de 500 px
+  sin sombra, el aviso, la casilla y los marcadores de carga que laten—,
+  rehecha y medida, sin copiar archivos de Bootstrap. **El color sigue siendo
+  del producto**: todo sale de los `--ix-color-*`, y lo que Bootstrap deriva
+  —el hover un 15 % más oscuro, el halo al 25 %, el fondo de un aviso— se
+  deriva igual, con `color-mix`. Cuatro tokens propios, opcionales:
+  `--ix-color-field-border`, `--ix-color-field-addon`, `--ix-color-divider` y
+  `--ix-color-check-border`. Lo pidió Didimio, que lo hacía por su cuenta
+  revistiendo los componentes desde afuera.
+- **`IxConfirm`**, la pregunta antes de algo que no se hace sin querer: el
+  título y una línea al centro, y dos botones de texto que se reparten el
+  ancho, el que hace primero; con `danger`, el título y ese botón en el color
+  de peligro. El foco empieza en el que no hace nada. Clases `.ix-confirm*`.
+- **`IxAlert` con su cruz y dos tonos más**: con `onclose` lleva la cruz y
+  avisa al tocarla —qué pasa con el foco lo decide quien lo usa, porque el
+  botón que lo tenía desaparece—, y `variant` suma `warn` e `info`.
+- **`.ix-check`, la casilla**: en el lenguaje propio, la del navegador en el
+  color primario; en el de Bootstrap, dibujada.
 - **Tokens opcionales del esqueleto, `--ix-skeleton-*`**: las esquinas, el
   alto de `IxSkeleton`, las dos opacidades del latido, su duración y su curva.
   Cada uno cae en el valor de siempre, así que un consumidor que no los define

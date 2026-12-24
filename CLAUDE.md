@@ -68,7 +68,7 @@ Inox UI».
 - CSS tokens: `--ix-*` — example: `--ix-sp-4`, `--ix-color-primary`, `--ix-r-md`
 - Inox UI **does not define colors**. The `--ix-color-*` tokens are empty variables. Each consuming product fills them in its own theme file.
 
-## Available components (31)
+## Available components (32)
 
 **Primitives** (`src/lib/components/primitives/`):
 - `IxAvatar` — avatar with photo + fallback to an initial, props: `name`, `src?`, `size?` (`sm | md | lg`), `alt?`. Shows the photo if it loads; falls back to the initial over the brand gradient if there is no `src` or the image fails (`onerror`)
@@ -109,7 +109,8 @@ Inox UI».
 - `IxToast` — a single floating notification
 - `IxToastProvider` — toast container, must wrap the root app
 - `IxModal` — a modal `<dialog>`. How it comes in, leaves, replaces another one and settles when its content changes is in `src/lib/modal-motion.ts`, once for everyone: a product does not animate a modal on its own
-- `IxAlert` — the notice of a form or a screen, for what does not belong to a field; without `message` it takes no space. `variant="ok"` is for what went well inside an `IxModal` that stays open: a toast ends up behind its backdrop, and raising it above does not work —its «×» reaches the modal, which closes—
+- `IxAlert` — the notice of a form or a screen, for what does not belong to a field; without `message` it takes no space. `variant="ok"` is for what went well inside an `IxModal` that stays open: a toast ends up behind its backdrop, and raising it above does not work —its «×» reaches the modal, which closes—; `warn` and `info` too. With `onclose` it carries its cross and calls it when touched —what happens to the focus is the consumer's call, because the button that had it disappears—. `err` and `warn` are announced as `alert`, `ok` and `info` as `status`
+- `IxConfirm` — the question before something not done by accident: no header, the title and one line centered, two text buttons sharing the width, the one that acts first; props `open` (bindable), `title`, `message`, `confirm`, `cancel?`, `danger?`, `busy?`, `onConfirm`. The focus starts on the one that does nothing
 
 ## Composables (Svelte context)
 
@@ -147,7 +148,9 @@ CSS components:
   ix-btn--sm/lg, ix-btn--full
   ix-btn-icon, ix-btn-icon--danger
   ix-badge, ix-badge--ok/warn/err/info/neutral
-  ix-alert, ix-alert--ok
+  ix-alert, ix-alert--ok/warn/info, ix-alert--dismissible, ix-alert__close
+  ix-confirm, ix-confirm--danger, ix-confirm__title/message/yes/no
+  ix-check
   ix-card
   ix-input, ix-select, ix-field, ix-label
   ix-toggle, ix-toggle-row
@@ -246,6 +249,26 @@ A few come from Google's **Material Icons** (Apache 2.0), filled, under the
 `material-` prefix: their `<path>` carries `fill="currentColor" stroke="none"`,
 which overrides the stroke `IxIcon` sets for Lucide. They are taken from
 `github.com/google/material-design-icons`, never redrawn.
+
+## The Bootstrap language
+
+Inox UI speaks two languages. Its own is the default. The second,
+**Bootstrap's**, lives in `style/bootstrap.scss`: optional, not in
+`main.scss`, and it applies inside an element with the `ix-bootstrap` class.
+It gives the **same components** Bootstrap 5's shape —measures, focus, modal,
+alert, checkbox, placeholders—, rebuilt and measured, never a copied file. It
+is a class and not a second set of components because the logic —focus,
+modal motion, a form's errors— is one, and two APIs for the same thing is
+what Inox UI exists to avoid.
+
+**The shape is Bootstrap's; the color stays the product's.** Every color
+comes from the `--ix-color-*` tokens, and what Bootstrap derives —a hover 15 %
+darker, a 25 % halo, an alert's fill— is derived the same way with
+`color-mix`. Font sizes are relative to the container: the product sets its
+base size there, as Bootstrap sets it on the body. Four tokens of its own, all
+optional and documented in the file's header. Anything a particular template
+adds on top of Bootstrap —its palette, its bar— is the product's, not this
+file's.
 
 ## Critical rule of universality
 
