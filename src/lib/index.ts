@@ -61,3 +61,4 @@ export { default as IxStatCard }  from './components/data/IxStatCard.svelte';
 export { default as IxToast }         from './components/IxToast.svelte';
 export { default as IxToastProvider } from './components/IxToastProvider.svelte';
 export { default as IxAlert }         from './components/IxAlert.svelte';
+export { default as IxConfirm }       from './components/IxConfirm.svelte';

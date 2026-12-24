@@ -1,8 +1,10 @@
 // ── Alert ─────────────────────────────────────────────────────
 // El aviso de un formulario o de una pantalla, para lo que no es de un campo:
 // la falta de un campo va debajo de él (.ix-field__error).
-// Variante: --ok, lo que salió bien en un modal que sigue abierto.
-// Tokens: --ix-color-{danger,success}{,-bg,-border}, --ix-r-md, --ix-font-ui
+// Variantes: --ok, lo que salió bien en un modal que sigue abierto; --warn y
+// --info. Con --dismissible lleva su cruz, .ix-alert__close.
+// Tokens: --ix-color-{danger,success,warning,info}{,-bg,-border}, --ix-r-md,
+//   --ix-r-sm, --ix-font-ui
 // Ejemplo:
 //   <p class="ix-alert" role="alert">No se pudo guardar. Probá de nuevo.</p>
 .ix-alert {
@@ -20,4 +22,39 @@
   background: var(--ix-color-success-bg);
   border-color: var(--ix-color-success-border);
   color: var(--ix-color-success);
+}
+.ix-alert--warn {
+  background: var(--ix-color-warning-bg);
+  border-color: var(--ix-color-warning-border);
+  color: var(--ix-color-warning);
+}
+.ix-alert--info {
+  background: var(--ix-color-info-bg);
+  border-color: var(--ix-color-info-border);
+  color: var(--ix-color-info);
+}
+
+.ix-alert--dismissible {
+  position: relative;
+  padding-right: calc(var(--ix-sp-3) + 28px);
+}
+
+// La cruz, dibujada y no la «×» de la letra, en el color del aviso: el dibujo
+// es una máscara sobre `currentColor`.
+.ix-alert__close {
+  position: absolute;
+  top: 50%;
+  right: var(--ix-sp-2);
+  width: 24px;
+  height: 24px;
+  padding: 0;
+  border: 0;
+  border-radius: var(--ix-r-sm);
+  background: currentColor;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M1 1l14 14M15 1 1 15' stroke='%23000' stroke-width='2' stroke-linecap='round'/%3E%3C/svg%3E") center / 10px no-repeat;
+  opacity: 0.7;
+  cursor: pointer;
+  transform: translateY(-50%);
+
+  @media (hover: hover) { &:hover { opacity: 1; } }
 }

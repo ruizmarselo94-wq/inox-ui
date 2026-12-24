@@ -24,6 +24,7 @@
     "./style/main.scss": "./style/main.scss",
     "./style/tokens.scss": "./style/tokens.scss",
     "./style/components.scss": "./style/components.scss",
+    "./style/bootstrap.scss": "./style/bootstrap.scss",
     "./style/themes/*": "./style/themes/*",
     "./style/fonts/*": "./style/fonts/*",
     "./style/components/*": "./style/components/*"

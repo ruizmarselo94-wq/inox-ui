@@ -1,0 +1,56 @@
+// ── Confirm ───────────────────────────────────────────────────
+// La pregunta antes de algo que no se hace sin querer (IxConfirm): un modal
+// sin encabezado, con el título y una línea al centro, y abajo dos botones de
+// texto que se reparten el ancho, partidos por una línea. Con --danger, el
+// título y el botón que hace van en el color de peligro.
+// Estructura: dialog.ix-modal.ix-confirm[--danger]
+//   > .ix-modal__body > .ix-confirm__title, .ix-confirm__message
+//   > .ix-modal__footer > .ix-confirm__yes, .ix-confirm__no
+// Tokens: --ix-color-primary/danger/secondary/border, --ix-r-sm,
+//   --ix-focus-ring
+dialog.ix-modal.ix-confirm {
+  .ix-modal__header { display: none; }
+  .ix-modal__body { padding: var(--ix-sp-6); text-align: center; }
+
+  .ix-modal__footer {
+    flex-wrap: nowrap;
+    gap: 0;
+    padding: 0;
+  }
+}
+
+.ix-confirm__title {
+  margin: 0 0 var(--ix-sp-2);
+  color: var(--ix-color-primary);
+  font-size: 1.25em;
+  font-weight: 500;
+  line-height: 1.2;
+}
+
+.ix-confirm--danger .ix-confirm__title { color: var(--ix-color-danger); }
+.ix-confirm__message { margin: 0; }
+
+.ix-confirm__yes,
+.ix-confirm__no {
+  flex: 1 1 50%;
+  min-height: 44px;
+  margin: 0;
+  padding: var(--ix-sp-2) var(--ix-sp-3);
+  border: 1px solid transparent;
+  border-radius: var(--ix-r-sm);
+  background: none;
+  font: inherit;
+  line-height: 1.5;
+  cursor: pointer;
+
+  &:disabled { opacity: 0.65; cursor: default; }
+  &:focus-visible { outline: 0; box-shadow: var(--ix-focus-ring); }
+}
+
+.ix-confirm__yes {
+  border-right-color: var(--ix-color-divider, var(--ix-color-border));
+  color: var(--ix-color-primary);
+}
+
+.ix-confirm--danger .ix-confirm__yes { color: var(--ix-color-danger); }
+.ix-confirm__no { color: var(--ix-color-secondary); }
