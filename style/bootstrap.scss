@@ -19,12 +19,14 @@
 // igual, con `color-mix`. Los tamaños de letra son relativos al contenedor: el
 // producto fija la letra base en él, como Bootstrap la fija en el body.
 //
-// Tres tokens propios de este lenguaje, todos opcionales:
+// Cuatro tokens propios de este lenguaje, todos opcionales:
 //   --ix-color-field-border   el borde de un campo (si no, --ix-color-border)
 //   --ix-color-field-addon    el bloque pegado a un campo, el del ojo
 //                             (si no, --ix-color-surface-alt)
 //   --ix-color-divider        la línea que parte el encabezado y el pie de un
 //                             modal (si no, --ix-color-border)
+//   --ix-color-check-border   el borde de la casilla sin marcar (si no,
+//                             --ix-color-border-interactive)
 // ============================================================
 
 .ix-bootstrap {
@@ -192,6 +194,8 @@
     border-radius: 0 var(--ix-r-sm) var(--ix-r-sm) 0;
     background: var(--ix-color-field-addon, var(--ix-color-surface-alt));
     color: var(--ix-color-text);
+    // El dibujo mide una letra, la del campo: un `<button>` no la hereda.
+    font-size: inherit;
 
     @media (hover: hover) { &:hover { color: var(--ix-color-text); } }
     svg { width: 1em; height: 1em; }
@@ -209,11 +213,12 @@
   // ── La casilla ─────────────────────────────────────────────
   // La de Bootstrap: 1em, esquinas de 0,25em, llena del primario con su tilde
   // blanca al marcarla, y el foco de los campos. El borde es el interactivo,
-  // el que llega al 3:1 que pide un control.
+  // el que llega al 3:1 que pide un control, salvo que el producto le dé uno
+  // propio.
   .ix-check {
     width: 1em;
     height: 1em;
-    border: 1px solid var(--ix-color-border-interactive, var(--ix-color-border));
+    border: 1px solid var(--ix-color-check-border, var(--ix-color-border-interactive, var(--ix-color-border)));
     border-radius: 0.25em;
     background: var(--ix-color-surface) center / contain no-repeat;
     appearance: none;
