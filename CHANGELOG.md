@@ -64,6 +64,9 @@ Llega a cada consumidor cuando mueve su pin, no antes.
   de alto, la perilla gris a la izquierda y, prendido, lleno del primario con
   la perilla blanca—, con el borde de la casilla (`--ix-color-check-border`) y
   el foco de los campos. Lo pidió la Configuración de Directo, en Didimio.
+- **`material-inventory-2`**, la caja de Material Icons, en el catálogo de
+  íconos: la de un catálogo de productos, de la misma familia que los otros
+  `material-*`. Lo pidió la pestaña Productos de Directo, en Didimio.
 - **`IxConfirm`**, la pregunta antes de algo que no se hace sin querer: el
   título y una línea al centro, y dos botones de texto que se reparten el
   ancho, el que hace primero; con `danger`, el título y ese botón en el color
