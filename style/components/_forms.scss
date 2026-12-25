@@ -3,7 +3,7 @@
 // Controles: .ix-input, .ix-select (con flecha custom), .ix-textarea.
 // Modificadores: [aria-invalid="true"] o .ix-input--error, :disabled (auto), :focus (auto).
 // Slots auxiliares: .ix-label, .ix-req (asterisco en color primario — señal de importancia, no de error),
-//   .ix-field__hint, .ix-field__error.
+//   .ix-field__hint, .ix-field__error, .ix-field__value (un valor que no se escribe).
 // Tokens: --ix-color-surface-alt/text/text-muted/border-focus/danger,
 //   --ix-color-border-interactive (con respaldo en --ix-color-border),
 //   --ix-r-sm, --ix-font-brand, --ix-font-mono, --ix-focus-ring
@@ -64,6 +64,20 @@
   // La clase queda para quien usa solo el CSS.
   &.ix-input--error,
   &[aria-invalid='true'] { border-color: var(--ix-color-danger); }
+}
+// Un valor que el formulario muestra y nadie escribe —un total, un precio que
+// se calcula de otro campo—, a la altura de un campo y sin su caja: se lee
+// como un dato, no como un campo trabado. Lo nombra un .ix-label, como a un
+// campo, y las cifras van tabulares, para que no bailen al cambiar.
+.ix-field__value {
+  margin: 0;
+  min-height: 44px;
+  padding: 7px 0;
+  border-block: 1px solid transparent;
+  font-size: var(--ix-font-size-field, var(--ix-font-size-md));
+  color: var(--ix-color-text);
+  font-variant-numeric: tabular-nums;
+  overflow-wrap: anywhere;
 }
 .ix-select { appearance: none; cursor: pointer; padding-right: calc(var(--ix-sp-3) + 20px); }
 

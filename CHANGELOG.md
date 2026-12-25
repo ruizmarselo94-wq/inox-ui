@@ -50,6 +50,12 @@ Llega a cada consumidor cuando mueve su pin, no antes.
   ese token en su tema.
 
 ### Added
+- **`.ix-field__value`, un valor que el formulario muestra y nadie escribe**
+  —un total, un precio que se calcula de otro campo—: dentro de un
+  `.ix-field`, bajo su `.ix-label`, a la altura de un campo y sin su caja.
+  Un campo de solo lectura parece trabado y se intenta escribir; esto se lee
+  como un dato. En el lenguaje de Bootstrap es su «form-control-plaintext».
+  Lo pidió Didimio, para el precio final de uno que se carga sin IVA.
 - **El lenguaje de Bootstrap, al lado del propio**: `style/bootstrap.scss`,
   opcional y fuera de `main.scss`, vale adentro de un elemento con la clase
   `ix-bootstrap` y les da a los mismos componentes la forma de Bootstrap 5

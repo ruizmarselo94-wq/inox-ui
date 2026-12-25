@@ -164,6 +164,16 @@
     @media (prefers-reduced-motion: reduce) { transition: none; }
   }
 
+  // El valor que no se escribe, como el «form-control-plaintext»: el alto y el
+  // renglón del campo, sin la caja, así queda a la par del campo de al lado.
+  .ix-field__value {
+    min-height: calc(1.5em + 0.875rem);
+    padding: 0.375rem 0;
+    line-height: 1.5;
+
+    @media (pointer: coarse) { --ix-font-size-field: 16px; }
+  }
+
   // Con error, el rojo también en el halo.
   .ix-input[aria-invalid='true']:focus,
   .ix-select[aria-invalid='true']:focus,
