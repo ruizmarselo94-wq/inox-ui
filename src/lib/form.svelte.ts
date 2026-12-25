@@ -57,7 +57,12 @@ export function useForm(options: FormOptions = {}) {
 
   async function focusFirst(form: HTMLFormElement): Promise<HTMLElement | null> {
     await tick();
-    const field = form.querySelector<HTMLElement>('[aria-invalid="true"]');
+    const marked = form.querySelector<HTMLElement>('[aria-invalid="true"]');
+    // Un grupo de opciones no recibe el foco: lo recibe la opción que está en
+    // el orden del Tab, la elegida o la primera.
+    const field = marked?.getAttribute('role') === 'radiogroup'
+      ? marked.querySelector<HTMLElement>('[role="radio"][tabindex="0"]')
+      : marked;
     // El <dialog> recién abierto pone el foco en su primer botón en el cuadro
     // siguiente: sin esperarlo, el foco vuelve a la «×».
     requestAnimationFrame(() => field?.focus());

@@ -64,9 +64,11 @@ Llega a cada consumidor cuando mueve su pin, no antes.
   de alto, la perilla gris a la izquierda y, prendido, lleno del primario con
   la perilla blanca—, con el borde de la casilla (`--ix-color-check-border`) y
   el foco de los campos. Lo pidió la Configuración de Directo, en Didimio.
-- **`material-inventory-2`**, la caja de Material Icons, en el catálogo de
-  íconos: la de un catálogo de productos, de la misma familia que los otros
-  `material-*`. Lo pidió la pestaña Productos de Directo, en Didimio.
+- **`IxChoice` con una falta**: `invalid` marca el grupo con `aria-invalid` y
+  el borde de cada opción en el color de peligro, como un campo, y `useForm`
+  le pasa el foco a la opción que está en el orden del Tab —un grupo no lo
+  recibe—. La falta va debajo, con su id en `describedby`. Lo pidió el IVA de
+  un producto nuevo de Didimio, que no arranca con ninguno elegido.
 - **`IxConfirm`**, la pregunta antes de algo que no se hace sin querer: el
   título y una línea al centro, y dos botones de texto que se reparten el
   ancho, el que hace primero; con `danger`, el título y ese botón en el color

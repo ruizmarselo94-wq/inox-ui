@@ -20,6 +20,9 @@
     label: string;
     /** El id de lo que la explica: una falta que va debajo del grupo. */
     describedby?: string;
+    /** Falta elegir —o lo elegido no vale—: el grupo se marca como un campo
+     *  con error, y `useForm` le pasa el foco como a cualquier campo. */
+    invalid?: boolean;
     class?: string;
     onchange?: (value: string) => void;
   }
@@ -29,6 +32,7 @@
     value = $bindable(),
     label,
     describedby,
+    invalid = false,
     class: extraClass = '',
     onchange,
   }: Props = $props();
@@ -111,6 +115,7 @@
   role="radiogroup"
   aria-label={label}
   aria-describedby={describedby}
+  aria-invalid={invalid ? 'true' : undefined}
 >
   {#each options as o, i (o.value)}
     <button

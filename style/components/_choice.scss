@@ -44,6 +44,9 @@
     &:hover { background: var(--ix-color-surface-alt); }
   }
 
+  // Con una falta, el borde en el color de peligro, como un campo.
+  .ix-choice[aria-invalid='true'] & { border-color: var(--ix-color-danger); }
+
   &[aria-checked='true'] {
     background: var(--ix-color-primary);
     border-color: var(--ix-color-primary);
