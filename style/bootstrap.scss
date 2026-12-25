@@ -3,7 +3,7 @@
 //
 // El segundo lenguaje de Inox UI, al lado del propio: los mismos componentes
 // con la forma de Bootstrap 5 —sus medidas, su foco, su modal, su aviso, su
-// casilla, su interruptor y sus marcadores de carga—, rehecha desde cero y medida, sin copiar
+// casilla, su interruptor, su insignia y sus marcadores de carga—, rehecha desde cero y medida, sin copiar
 // ningún archivo suyo. Bootstrap es MIT (© The Bootstrap Authors).
 //
 // Es opcional y no entra en `main.scss`. Se carga aparte y vale adentro de un
@@ -350,6 +350,28 @@
     @media (hover: hover) { &:hover { background-color: transparent; opacity: 0.75; } }
     &:focus-visible { outline: 0; box-shadow: var(--ix-focus-ring); opacity: 1; }
   }
+
+  // ── La insignia ────────────────────────────────────────────
+  // El «badge» de Bootstrap con su «bg-*»: lleno, la letra blanca a 0,75 de la
+  // del texto, en una línea, con las esquinas de un botón. En el lenguaje
+  // propio es una píldora tenue; acá, un rótulo que se ve de lejos. 600 y no
+  // el 700 de Bootstrap: Inox UI no trae esa letra.
+  .ix-badge {
+    padding: 0.35em 0.65em;
+    border: 0;
+    border-radius: var(--ix-r-md);
+    background: var(--ix-color-text-muted);
+    color: #FFFFFF;
+    font-family: inherit;
+    font-size: 0.75em;
+    font-weight: 600;
+    line-height: 1;
+  }
+
+  .ix-badge--ok   { background: var(--ix-color-success); }
+  .ix-badge--warn { background: var(--ix-color-warning); }
+  .ix-badge--err  { background: var(--ix-color-danger); }
+  .ix-badge--info { background: var(--ix-color-info); }
 
   // ── El modal ───────────────────────────────────────────────
   // 500 px —300 el chico—, esquinas de 0,5rem y sin sombra; el encabezado y

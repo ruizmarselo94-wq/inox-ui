@@ -50,6 +50,11 @@ Llega a cada consumidor cuando mueve su pin, no antes.
   ese token en su tema.
 
 ### Added
+- **`IxBadge` en el lenguaje de Bootstrap**: dentro de `ix-bootstrap`, la
+  insignia es la `.badge` de Bootstrap con su `bg-*` —llena, la letra blanca a
+  0,75 de la del texto, las esquinas de un botón—, del color de cada variante.
+  Afuera sigue la píldora tenue de siempre. Lo pidió Didimio, para el estado
+  del stock en su lista de productos.
 - **`.ix-field__value`, un valor que el formulario muestra y nadie escribe**
   —un total, un precio que se calcula de otro campo—: dentro de un
   `.ix-field`, bajo su `.ix-label`, a la altura de un campo y sin su caja.
