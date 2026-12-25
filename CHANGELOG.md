@@ -33,6 +33,10 @@ Llega a cada consumidor cuando mueve su pin, no antes.
   de tu tema. El modo Directo de Didimio lo hace.
 
 ### Changed
+- **Un error o una advertencia quedan ocho segundos a la vista**, el doble que
+  una confirmación o un dato. Lo que pide hacer algo dice más y se lee entero:
+  con cuatro, como un «guardado», se iba antes de terminar de leerlo. Mientras
+  se lo apunta o tiene el foco sigue sin irse, como antes.
 - **El borde de `.ix-input`, `.ix-select`, `.ix-textarea` y `.ix-stepper__btn`
   pasa a `--ix-color-border-interactive`**, con respaldo en
   `--ix-color-border`, y el del stepper al apuntarlo, a su `-strong`. Su

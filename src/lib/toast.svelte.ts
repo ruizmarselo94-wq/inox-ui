@@ -9,8 +9,10 @@ interface ToastEntry {
   message: string;
 }
 
-/** Cuánto queda a la vista un aviso que nadie mira de cerca. */
-const LIFETIME_MS = 4000;
+/** Cuánto queda a la vista un aviso que nadie mira de cerca. Lo que pide hacer
+ *  algo —un error, una advertencia— dice más y se lee entero, así que dura el
+ *  doble que una confirmación, que se entiende de un vistazo. */
+const LIFETIME_MS: Record<ToastKind, number> = { ok: 4000, info: 4000, warn: 8000, err: 8000 };
 
 function createToastContext() {
   let toasts = $state<ToastEntry[]>([]);
@@ -23,9 +25,9 @@ function createToastContext() {
     timers.delete(id);
   }
 
-  function start(id: number) {
+  function start(id: number, kind: ToastKind) {
     stop(id);
-    timers.set(id, setTimeout(() => dismiss(id), LIFETIME_MS));
+    timers.set(id, setTimeout(() => dismiss(id), LIFETIME_MS[kind]));
   }
 
   function dismiss(id: number) {
@@ -43,13 +45,13 @@ function createToastContext() {
 
   function release() {
     held = false;
-    for (const { id } of toasts) start(id);
+    for (const { id, kind } of toasts) start(id, kind);
   }
 
   function push(kind: ToastKind, message: string) {
     const id = nextId++;
     toasts = [...toasts, { id, kind, message }];
-    if (!held) start(id);
+    if (!held) start(id, kind);
   }
 
   return {

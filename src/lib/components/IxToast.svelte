@@ -18,7 +18,7 @@
 
 <!-- El contenedor anuncia lo que entra, sin cortar lo que el lector esté
      diciendo; solo un error interrumpe. Mientras se lo apunta o tiene el foco,
-     un aviso no se va: cuatro segundos no le alcanzan a todo el mundo. -->
+     un aviso no se va: cuatro u ocho segundos no le alcanzan a todo el mundo. -->
 <div
   class="ix-toast-container"
   role="region"
