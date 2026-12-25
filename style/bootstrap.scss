@@ -3,7 +3,7 @@
 //
 // El segundo lenguaje de Inox UI, al lado del propio: los mismos componentes
 // con la forma de Bootstrap 5 —sus medidas, su foco, su modal, su aviso, su
-// casilla y sus marcadores de carga—, rehecha desde cero y medida, sin copiar
+// casilla, su interruptor y sus marcadores de carga—, rehecha desde cero y medida, sin copiar
 // ningún archivo suyo. Bootstrap es MIT (© The Bootstrap Authors).
 //
 // Es opcional y no entra en `main.scss`. Se carga aparte y vale adentro de un
@@ -240,6 +240,60 @@
 
     @media (prefers-reduced-motion: reduce) { transition: none; }
   }
+
+  // ── El interruptor ─────────────────────────────────────────
+  // El «form-switch» de Bootstrap, en IxToggle: dos letras de ancho y una de
+  // alto, redondo, con la perilla gris a la izquierda; prendido, lleno del
+  // primario con la perilla blanca a la derecha. El borde es el de la casilla,
+  // el que llega al 3:1 de un control.
+  .ix-toggle {
+    width: 2em;
+    height: 1em;
+  }
+
+  .ix-toggle__track {
+    width: 2em;
+    height: 1em;
+    border: 1px solid var(--ix-color-check-border, var(--ix-color-border-interactive, var(--ix-color-border)));
+    border-radius: 2em;
+    background: var(--ix-color-surface);
+    transition: background-color 0.15s ease-in-out, border-color 0.15s ease-in-out, box-shadow 0.15s ease-in-out;
+
+    @media (prefers-reduced-motion: reduce) { transition: none; }
+  }
+
+  // La perilla ocupa tres cuartos del alto de adentro, centrada.
+  .ix-toggle__thumb {
+    top: calc((1em - 2px) * 0.125);
+    left: calc((1em - 2px) * 0.125);
+    width: calc((1em - 2px) * 0.75);
+    height: calc((1em - 2px) * 0.75);
+    background: rgba(0, 0, 0, 0.25);
+    box-shadow: none;
+    transition: transform 0.15s ease-in-out, background-color 0.15s ease-in-out;
+
+    @media (prefers-reduced-motion: reduce) { transition: none; }
+  }
+
+  .ix-toggle:has(.ix-toggle__input:checked) .ix-toggle__track {
+    border-color: var(--ix-color-primary);
+    background: var(--ix-color-primary);
+  }
+
+  .ix-toggle:has(.ix-toggle__input:checked) .ix-toggle__thumb {
+    background: var(--ix-color-primary-text);
+    transform: translateX(1em);
+  }
+
+  // El foco, el de los campos: el borde aclarado y el halo, sin la línea.
+  .ix-toggle:has(.ix-toggle__input:focus-visible) { outline: 0; }
+
+  .ix-toggle:has(.ix-toggle__input:focus-visible) .ix-toggle__track {
+    border-color: color-mix(in srgb, var(--ix-color-primary) 50%, #FFFFFF);
+    box-shadow: var(--ix-focus-ring);
+  }
+
+  .ix-toggle:has(.ix-toggle__input:checked:focus-visible) .ix-toggle__track { border-color: var(--ix-color-primary); }
 
   // ── El aviso ───────────────────────────────────────────────
   // El «alert» de Bootstrap: su fondo es el color aclarado un 80 %, el borde
