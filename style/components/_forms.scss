@@ -99,22 +99,6 @@
   &:has(select:disabled)::after { opacity: 0.5; }
   &:has(select:focus)::after    { border-top-color: var(--ix-color-border-focus); }
 }
-// Un rango en un solo control (IxRange): «[desde] a [hasta]», dos campos
-// nativos de fecha o de hora con la palabra en el medio. Cada campo se encoge
-// hasta lo que necesita, así un teléfono los deja en una fila.
-.ix-range {
-  display: flex;
-  align-items: center;
-  gap: var(--ix-sp-2);
-
-  .ix-input { flex: 1 1 0; min-width: 0; }
-}
-.ix-range__joiner {
-  flex: none;
-  font-family: var(--ix-font-ui);
-  color: var(--ix-color-text-muted);
-}
-
 // Wrapper para password con botón mostrar/ocultar (IxInput revealable).
 .ix-input-reveal {
   position: relative;

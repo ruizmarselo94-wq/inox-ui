@@ -51,14 +51,12 @@ Llega a cada consumidor cuando mueve su pin, no antes.
 
 ### Added
 
-- **`IxRange`, un rango en un solo control**: «[desde] a [hasta]», de fechas
-  o de horas, con los campos nativos —el teléfono abre su propio selector—.
-  Lo pidió un formulario de Didimio que tenía cuatro campos sueltos para dos
-  rangos («Desde el día», «Hasta el día», «Desde las», «Hasta las»): ahora
-  son dos filas. Cada extremo lleva su `name` y su falta, así el formulario
-  marca el que está mal. En el lenguaje de Bootstrap es su `input-group`,
-  con la palabra del medio en su bloque; en el propio, dos campos con la
-  palabra entre ellos.
+- **`IxInput` con `type="date"` y `type="time"`**: los campos nativos, con
+  la forma de los demás —el teléfono abre su propio selector—. Lo pidió un
+  formulario de Didimio con «Desde el día», «Hasta el día», «Desde las» y
+  «Hasta las»: cada campo con su nombre y su ayuda se entiende más que dos
+  rangos de dos puntas, que fue el primer intento (`IxRange`, que entró a
+  `main` en `60a6e01` y sale acá sin haber tenido otro consumidor).
 - **`IxBadge` en el lenguaje de Bootstrap**: dentro de `ix-bootstrap`, la
   insignia es la `.badge` de Bootstrap con su `bg-*` —llena, la letra blanca a
   0,75 de la del texto, las esquinas de un botón—, del color de cada variante.

@@ -6,7 +6,9 @@
     label?: string;
     placeholder?: string;
     value?: string;
-    type?: 'text' | 'email' | 'password' | 'number' | 'search' | 'tel' | 'url';
+    /** `date` y `time` son los nativos: el teléfono abre su propio selector, y
+     * el valor viaja como `aaaa-mm-dd` o `hh:mm`. */
+    type?: 'text' | 'email' | 'password' | 'number' | 'search' | 'tel' | 'url' | 'date' | 'time';
     /** Sólo `type="number"`: límites y paso del control nativo. Sin ellos el
      * input acepta cualquier número (negativos incluidos). */
     min?: number;

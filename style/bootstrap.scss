@@ -181,30 +181,6 @@
     box-shadow: 0 0 0 0.25rem color-mix(in srgb, var(--ix-color-danger) 25%, transparent);
   }
 
-  // El rango, como el «input-group» de Bootstrap con dos campos: pegados, y
-  // la palabra en su bloque en el medio. El campo enfocado pasa adelante.
-  .ix-range {
-    align-items: stretch;
-    gap: 0;
-
-    .ix-input {
-      border-radius: var(--ix-r-sm) 0 0 var(--ix-r-sm);
-
-      &:last-child { border-radius: 0 var(--ix-r-sm) var(--ix-r-sm) 0; }
-      &:focus { position: relative; z-index: 1; }
-    }
-  }
-
-  .ix-range__joiner {
-    display: flex;
-    align-items: center;
-    margin: 0 -1px;
-    padding: 0.375rem 0.75rem;
-    border: 1px solid var(--ix-color-field-border, var(--ix-color-border));
-    background: var(--ix-color-field-addon, var(--ix-color-surface-alt));
-    color: var(--ix-color-text);
-  }
-
   // La contraseña, como el «input-group» de Bootstrap: el ojo en su bloque
   // pegado a la derecha del campo. El campo enfocado pasa adelante y su halo
   // tapa el borde del bloque.
