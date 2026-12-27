@@ -181,6 +181,10 @@
     box-shadow: 0 0 0 0.25rem color-mix(in srgb, var(--ix-color-danger) 25%, transparent);
   }
 
+  // El botón de ícono en rojo es el «btn-outline-danger» de Bootstrap: el
+  // borde y el ícono en rojo, sin fondo, y lleno de rojo al pasar el mouse.
+  .ix-btn-icon--danger { background: transparent; }
+
   // La contraseña, como el «input-group» de Bootstrap: el ojo en su bloque
   // pegado a la derecha del campo. El campo enfocado pasa adelante y su halo
   // tapa el borde del bloque.
