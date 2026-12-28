@@ -221,6 +221,15 @@
     svg { width: 1em; height: 1em; }
   }
 
+  // El «input-group-text» de Bootstrap: el borde del campo, el fondo del
+  // bloque del ojo y la letra del campo, en su color.
+  .ix-input-group__text {
+    padding: 0.375rem 0.75rem;
+    border-color: var(--ix-color-field-border, var(--ix-color-border));
+    background: var(--ix-color-field-addon, var(--ix-color-surface-alt));
+    color: var(--ix-color-text);
+  }
+
   // Lo que no es un botón de Inox UI —un enlace, el ojo— se enfoca como en
   // Bootstrap: con el anillo del navegador. Con `:where`, para que el foco
   // propio de cada componente le gane.

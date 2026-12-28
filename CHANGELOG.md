@@ -51,6 +51,13 @@ Llega a cada consumidor cuando mueve su pin, no antes.
 
 ### Added
 
+- **`IxInput` con `prefix` y `suffix`**: lo que va pegado al campo, el «input
+  group» de Bootstrap —la moneda antes del número, la unidad después—, así la
+  etiqueta dice «Precio final» y no «Precio final (₲)». Para un lector de
+  pantalla la unidad sigue en el nombre del campo. En el lenguaje Bootstrap es
+  su «input-group-text», con el fondo del bloque del ojo
+  (`--ix-color-field-addon`); en el propio, el borde del campo y la letra
+  apagada. Lo pidió Didimio para el precio de un combo.
 - **`IxInput` con `type="date"` y `type="time"`**: los campos nativos, con
   la forma de los demás —el teléfono abre su propio selector—. Lo pidió un
   formulario de Didimio con «Desde el día», «Hasta el día», «Desde las» y

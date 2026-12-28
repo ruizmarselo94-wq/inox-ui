@@ -126,6 +126,35 @@
   &:focus-visible { border-radius: var(--ix-r-xs); }
 }
 
+// Lo que va pegado al campo —la moneda antes, la unidad después—, el «input
+// group» de Bootstrap: IxInput con `prefix` o `suffix`. Un bloque del alto del
+// campo, con su mismo borde, que se lee como parte de lo que se escribe. El
+// campo enfocado pasa adelante y su anillo tapa el borde del bloque.
+.ix-input-group {
+  display: flex;
+  align-items: stretch;
+
+  .ix-input {
+    flex: 1;
+    min-width: 0;
+    &:focus { position: relative; z-index: 1; }
+  }
+  > :not(:first-child) { margin-left: -1px; border-top-left-radius: 0; border-bottom-left-radius: 0; }
+  > :not(:last-child) { border-top-right-radius: 0; border-bottom-right-radius: 0; }
+}
+.ix-input-group__text {
+  display: flex;
+  flex: none;
+  align-items: center;
+  padding: 0 var(--ix-sp-3);
+  border: 1px solid var(--ix-color-border-interactive, var(--ix-color-border));
+  border-radius: var(--ix-r-sm);
+  background: var(--ix-color-field-addon, var(--ix-color-surface));
+  color: var(--ix-color-text-muted);
+  font-size: var(--ix-font-size-field, var(--ix-font-size-md));
+  white-space: nowrap;
+}
+
 // Stepper numérico — IxInput con stepper=true envuelve el input entre botones
 // −/+ y oculta las flechas nativas de <input type=number> (feas e inconsistentes
 // entre navegadores). El input mantiene su comportamiento de teclado.

@@ -43,6 +43,12 @@
     autofocus?: boolean;
     /** En campos `password`, agrega un botón mostrar/ocultar. */
     revealable?: boolean;
+    /** Lo que va pegado al campo, el «input group» de Bootstrap: la moneda
+     * antes del número (`prefix="₲"`), la unidad después (`suffix="kg"`). Se
+     * ve como parte de lo que se escribe, y la etiqueta queda sin ella; para
+     * un lector de pantalla sigue en el nombre del campo. */
+    prefix?: string;
+    suffix?: string;
     class?: string;
     oninput?: (e: Event & { currentTarget: HTMLInputElement }) => void;
     onchange?: (e: Event & { currentTarget: HTMLInputElement }) => void;
@@ -71,6 +77,8 @@
     spellcheck,
     autofocus = false,
     revealable = false,
+    prefix,
+    suffix,
     class: extraClass = '',
     oninput,
     onchange,
@@ -110,6 +118,7 @@
   }
 
   const inputId = $derived(id ?? `ix-input-${uid}`);
+  const unit = $derived([prefix, suffix].filter(Boolean).join(' '));
   const wrapperCls = $derived(
     ['ix-field', error ? 'ix-field--error' : '', extraClass].filter(Boolean).join(' '),
   );
@@ -144,7 +153,7 @@
 <div class={wrapperCls}>
   {#if label}
     <label class="ix-label" for={inputId}>
-      {label}{#if required}<span class="ix-req" aria-hidden="true">*</span>{/if}
+      {label}{#if unit}<span class="ix-sr-only"> ({unit})</span>{/if}{#if required}<span class="ix-req" aria-hidden="true">*</span>{/if}
     </label>
   {/if}
 
@@ -210,6 +219,12 @@
         aria-label="Aumentar"
         tabindex="-1"
       >+</button>
+    </div>
+  {:else if unit}
+    <div class="ix-input-group">
+      {#if prefix}<span class="ix-input-group__text" aria-hidden="true">{prefix}</span>{/if}
+      {@render control()}
+      {#if suffix}<span class="ix-input-group__text" aria-hidden="true">{suffix}</span>{/if}
     </div>
   {:else}
     {@render control()}
