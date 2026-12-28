@@ -153,7 +153,7 @@
 <div class={wrapperCls}>
   {#if label}
     <label class="ix-label" for={inputId}>
-      {label}{#if unit}<span class="ix-sr-only"> ({unit})</span>{/if}{#if required}<span class="ix-req" aria-hidden="true">*</span>{/if}
+      {label}{#if unit}<span class="ix-sr-only">{` (${unit})`}</span>{/if}{#if required}<span class="ix-req" aria-hidden="true">*</span>{/if}
     </label>
   {/if}
 
