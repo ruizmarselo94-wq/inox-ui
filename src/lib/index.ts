@@ -44,6 +44,7 @@ export { default as IxSelect }    from './components/forms/IxSelect.svelte';
 export { default as IxToggle }    from './components/forms/IxToggle.svelte';
 export { default as IxToggleRow } from './components/forms/IxToggleRow.svelte';
 export { default as IxChip }      from './components/forms/IxChip.svelte';
+export { default as IxTag }       from './components/forms/IxTag.svelte';
 export { default as IxChoice }    from './components/forms/IxChoice.svelte';
 
 // ── Layout ────────────────────────────────────────────────────────────────────

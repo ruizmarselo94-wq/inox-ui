@@ -239,6 +239,28 @@
     box-shadow: none;
   }
 
+  // ── La ficha con su cruz ───────────────────────────────────
+  // Bootstrap no la trae: se arma con lo suyo, como el tema de Bootstrap 5
+  // de select2 —el fondo y el borde del «input group», la cruz de
+  // `.btn-close`, apagada a la mitad y más fuerte al apuntarla—.
+  .ix-tag {
+    min-height: 0;
+    padding: 0.125rem 0.25rem 0.125rem 0.5rem;
+    border-color: var(--ix-color-field-border, var(--ix-color-border));
+    border-radius: 0.25rem;
+    background: var(--ix-color-field-addon, var(--ix-color-surface-alt));
+    font-size: 0.875em;
+  }
+
+  .ix-tag__remove {
+    color: var(--ix-color-text);
+    opacity: 0.5;
+
+    @media (hover: hover) { &:hover:not(:disabled) { background: transparent; color: var(--ix-color-text); opacity: 0.85; } }
+    &:active:not(:disabled) { background: transparent; opacity: 0.85; }
+    &:focus-visible { outline: 0; box-shadow: var(--ix-focus-ring); opacity: 1; }
+  }
+
   // ── La casilla ─────────────────────────────────────────────
   // La de Bootstrap: 1em, esquinas de 0,25em, llena del primario con su tilde
   // blanca al marcarla, y el foco de los campos. El borde es el interactivo,

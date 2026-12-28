@@ -1,0 +1,54 @@
+// ── Tag ───────────────────────────────────────────────────────
+// Una ficha con algo elegido y su cruz para sacarlo. IxTag renderiza:
+//   <span class="ix-tag"><span class="ix-tag__text">Fanta</span>
+//     <button class="ix-tag__remove" aria-label="Quitar Fanta">×</button></span>
+// El borde es el de un control (3:1): la ficha se lee como una pieza y la
+// cruz, como suya. La cruz se ve de 20px y su blanco crece con un `::after`
+// que no mueve el renglón; con el dedo, más.
+// Tokens: --ix-color-border-interactive, --ix-color-surface-alt,
+//   --ix-color-text/-muted, --ix-color-border, --ix-r-sm, --ix-t-fast
+// El foco es el anillo que hereda todo lo enfocable.
+.ix-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  max-width: 100%;
+  min-height: 28px;
+  padding: 0 2px 0 var(--ix-sp-2);
+  border: 1px solid var(--ix-color-border-interactive, var(--ix-color-border));
+  border-radius: var(--ix-r-sm);
+  background: var(--ix-color-surface-alt);
+  color: var(--ix-color-text);
+  font-size: var(--ix-font-size-sm);
+  line-height: 1.3;
+  vertical-align: middle;
+}
+
+// Un nombre largo se parte adentro de su ficha, nunca la saca de la celda.
+.ix-tag__text { overflow-wrap: anywhere; }
+
+.ix-tag__remove {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  width: 20px;
+  height: 20px;
+  padding: 0;
+  border: 0;
+  border-radius: var(--ix-r-sm);
+  background: transparent;
+  color: var(--ix-color-text-muted);
+  cursor: pointer;
+  transition: color var(--ix-t-fast), background var(--ix-t-fast);
+
+  &::after { content: ''; position: absolute; inset: -4px; }
+  @media (pointer: coarse) { &::after { inset: -10px -6px; } }
+
+  @media (hover: hover) {
+    &:hover:not(:disabled) { background: var(--ix-color-border); color: var(--ix-color-text); }
+  }
+  &:active:not(:disabled) { background: var(--ix-color-border); color: var(--ix-color-text); }
+  &:disabled { opacity: 0.5; cursor: not-allowed; }
+}

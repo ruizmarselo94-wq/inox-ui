@@ -51,6 +51,13 @@ Llega a cada consumidor cuando mueve su pin, no antes.
 
 ### Added
 
+- **`IxTag`: una ficha con algo elegido y su cruz para sacarlo**, como las
+  opciones de una parte de un combo o los destinatarios de un envío. No se
+  prende ni se apaga, que es lo de `IxChip`: está, y la cruz la saca. La cruz
+  va adentro y al final, como en Bootstrap 5, Gmail o Carbon: suelta entre dos
+  nombres se leía como un separador. En el lenguaje Bootstrap se arma con el
+  fondo y el borde del «input group» y la cruz de `.btn-close`, como el tema
+  de Bootstrap 5 de select2. Lo pidió Didimio para las opciones de un combo.
 - **`IxInput` con `prefix` y `suffix`**: lo que va pegado al campo, el «input
   group» de Bootstrap —la moneda antes del número, la unidad después—, así la
   etiqueta dice «Precio final» y no «Precio final (₲)». Para un lector de
