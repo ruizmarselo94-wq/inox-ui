@@ -1,5 +1,5 @@
 <script lang="ts">
-  import { onMount, type Snippet } from 'svelte';
+  import { onMount } from 'svelte';
   import IxIcon from '../primitives/IxIcon.svelte';
 
   interface Props {
@@ -49,9 +49,6 @@
      * un lector de pantalla sigue en el nombre del campo. */
     prefix?: string;
     suffix?: string;
-    /** Lo que va pegado al final y se toca, como el «Search» de un buscador
-     * de Bootstrap: un `IxBtn`, con los bordes unidos al campo. */
-    append?: Snippet;
     class?: string;
     oninput?: (e: Event & { currentTarget: HTMLInputElement }) => void;
     onchange?: (e: Event & { currentTarget: HTMLInputElement }) => void;
@@ -82,7 +79,6 @@
     revealable = false,
     prefix,
     suffix,
-    append,
     class: extraClass = '',
     oninput,
     onchange,
@@ -224,12 +220,11 @@
         tabindex="-1"
       >+</button>
     </div>
-  {:else if unit || append}
+  {:else if unit}
     <div class="ix-input-group">
       {#if prefix}<span class="ix-input-group__text" aria-hidden="true">{prefix}</span>{/if}
       {@render control()}
       {#if suffix}<span class="ix-input-group__text" aria-hidden="true">{suffix}</span>{/if}
-      {@render append?.()}
     </div>
   {:else}
     {@render control()}
