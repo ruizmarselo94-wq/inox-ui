@@ -61,8 +61,9 @@ Llega a cada consumidor cuando mueve su pin, no antes.
   dorado lo define.
 - **`IxInput` acepta un botón pegado al final** (`append`), como el «Search»
   de un buscador de Bootstrap: el `IxBtn` que se le pase queda en el mismo
-  grupo que la moneda o la unidad, con los bordes unidos al campo. Lo pide la
-  lista de clientes de Didimio.
+  grupo que la moneda o la unidad, con los bordes unidos al campo —el lado
+  pegado sin esquinas también en el lenguaje Bootstrap, donde el radio del
+  botón le ganaba al del grupo—. Lo pide la lista de clientes de Didimio.
 - **`IxTag`: una ficha con algo elegido y su cruz para sacarlo**, como las
   opciones de una parte de un combo o los destinatarios de un envío. No se
   prende ni se apaga, que es lo de `IxChip`: está, y la cruz la saca. La cruz

@@ -194,6 +194,18 @@
   // La contraseña, como el «input-group» de Bootstrap: el ojo en su bloque
   // pegado a la derecha del campo. El campo enfocado pasa adelante y su halo
   // tapa el borde del bloque.
+  // Un botón pegado al campo (IxInput con `append`) cuadra su lado pegado,
+  // como el «input group» de Bootstrap: el radio de arriba le ganaba a la
+  // regla del grupo, del mismo peso y cargada antes.
+  .ix-input-group > .ix-btn:not(:first-child) {
+    border-top-left-radius: 0;
+    border-bottom-left-radius: 0;
+  }
+  .ix-input-group > .ix-btn:not(:last-child) {
+    border-top-right-radius: 0;
+    border-bottom-right-radius: 0;
+  }
+
   .ix-input-reveal {
     align-items: stretch;
 
