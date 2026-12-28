@@ -59,7 +59,8 @@ Llega a cada consumidor cuando mueve su pin, no antes.
   `main` en `60a6e01` y sale acá sin haber tenido otro consumidor).
 - **`IxBtnIcon danger` en el lenguaje de Bootstrap**: su «btn-outline-danger»,
   el borde y el ícono en rojo y sin fondo, como el tacho con que una tabla
-  quita una fila; afuera de `ix-bootstrap` sigue con su fondo tenue.
+  quita una fila, y lleno de rojo con el ícono blanco al pasar el mouse o al
+  tocarlo; afuera de `ix-bootstrap` sigue con su fondo tenue.
 - **`IxBadge` en el lenguaje de Bootstrap**: dentro de `ix-bootstrap`, la
   insignia es la `.badge` de Bootstrap con su `bg-*` —llena, la letra blanca a
   0,75 de la del texto, las esquinas de un botón—, del color de cada variante.
