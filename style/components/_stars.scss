@@ -1,0 +1,25 @@
+// ── Stars ─────────────────────────────────────────────────────
+// Una calificación de solo lectura. IxStars renderiza:
+//   <span class="ix-stars" role="img" aria-label="4 de 5 estrellas">
+//     <svg class="ix-stars__star ix-stars__star--on">…</svg> …</span>
+// Las estrellas son llenas, las que tiene y las que no: lo que cambia es el
+// color, y por eso el número va siempre en palabras —el lector de pantalla y
+// el globo—, nunca dicho solo por el color.
+// Tokens: --ix-color-rating (las que tiene; si el producto no lo define, el
+//   de advertencia) y --ix-color-rating-off (las demás; si no, el borde).
+//   Son optativos y no están en tokens.scss: el producto que quiera su propio
+//   dorado lo define, el que no, sigue con los de siempre.
+.ix-stars {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--ix-stars-gap, 2px);
+  line-height: 1;
+  vertical-align: middle;
+}
+
+.ix-stars__star {
+  flex-shrink: 0;
+  fill: var(--ix-color-rating-off, var(--ix-color-border));
+}
+
+.ix-stars__star--on { fill: var(--ix-color-rating, var(--ix-color-warning)); }

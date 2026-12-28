@@ -51,6 +51,14 @@ Llega a cada consumidor cuando mueve su pin, no antes.
 
 ### Added
 
+- **`IxStars`: una calificación de solo lectura**, cuántas de cinco
+  estrellas, como la de un cliente según lo que compra. No es un control: es
+  una imagen con su número en palabras —«4 de 5 estrellas»—, para el lector de
+  pantalla y el globo, porque las estrellas llenas y las apagadas se
+  distinguen solo por el color. Sus colores son dos tokens optativos con
+  respaldo, `--ix-color-rating` (el de advertencia) y `--ix-color-rating-off`
+  (el borde), y la separación, `--ix-stars-gap`: el producto que quiera su
+  dorado lo define.
 - **`IxTag`: una ficha con algo elegido y su cruz para sacarlo**, como las
   opciones de una parte de un combo o los destinatarios de un envío. No se
   prende ni se apaga, que es lo de `IxChip`: está, y la cruz la saca. La cruz
